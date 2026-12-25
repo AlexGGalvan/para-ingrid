@@ -13,8 +13,8 @@
     <link rel="stylesheet" href="styles.css">
     <!-- Sin los estilos de los regalos, sus fotos a tamaño original tapan el árbol. -->
     <style>.christmas__gifts { display: none; }</style>
-    <link rel="stylesheet" href="navidad.css?v=ringo-1">
-    <script src="navidad.js?v=olivo-3" defer></script>
+    <link rel="stylesheet" href="navidad.css?v=notas-1">
+    <script src="navidad.js?v=notas-1" defer></script>
     <title>Para Ingrid</title>
 </head>
 
@@ -116,6 +116,7 @@
                             <img src="assets/abeto.webp?v=2" width="1086" height="1448" fetchpriority="high"
                                 alt="Un abeto con lazos rojos y luces doradas sobre la nieve.">
                             <div class="christmas__lights" aria-hidden="true"></div>
+                            <div class="christmas__prayer" role="status" hidden>Me pediste que también orara por eso. Quiero que sepas que lo tengo presente.</div>
                             <button type="button" class="christmas__dove" aria-label="Hacer volar a la paloma"
                                 data-hint="Toca la paloma para verla volar">
                                 <img src="assets/paloma.webp" alt="Paloma de la paz" width="720" height="480">
@@ -134,25 +135,31 @@
                             </button>
                             <div class="christmas__gifts" role="group" aria-label="Regalos bajo el árbol">
                                 <button type="button" class="gift gift--elephant" aria-haspopup="dialog" data-hint="Toca el elefante. ¿Quién es?">
-                                    <img src="assets/elefante.webp" alt="Elefante de peluche" data-name="Ethan">
+                                    <img src="assets/elefante.webp" alt="Elefante de peluche" data-name="Ethan"
+                                        data-note="Hay nombres que tienen un lugar muy especial en el corazón. Y este pequeño elefantito tiene uno de ellos.">
                                 </button>
                                 <button type="button" class="gift gift--panda" aria-haspopup="dialog" data-hint="¿Quién es el panda?">
-                                    <img src="assets/panda.webp" alt="Panda de peluche" data-name="Ingrid">
+                                    <img src="assets/panda.webp" alt="Panda de peluche" data-name="Ingrid"
+                                        data-note="Siempre que veo un panda me acuerdo de ti. Por cierto, si buscas bien, hay otro pandita escondido en este árbol.">
                                 </button>
                                 <button type="button" class="gift gift--sloth" aria-haspopup="dialog" data-hint="¿Quién es el perezoso?">
-                                    <img src="assets/perezoso.webp" alt="Perezoso de peluche" data-name="Alejandro">
+                                    <img src="assets/perezoso.webp" alt="Perezoso de peluche" data-name="Alejandro"
+                                        data-note="Sí, ese soy yo. Logré llegar a tiempo para Navidad porque empecé a caminar en enero.">
                                 </button>
                                 <button type="button" class="gift gift--penguin" aria-haspopup="dialog" data-hint="¿Cómo se llama el pingüino?">
-                                    <img src="assets/ringo.webp" alt="Pingüino de peluche" data-name="Ringo">
+                                    <img src="assets/ringo.webp" alt="Pingüino de peluche" data-name="Ringo"
+                                        data-note="El único que puede quedarse sin batería social y seguir sonriendo. Y, por supuesto, siempre lleva a su pandita consigo.">
                                 </button>
                                 <button type="button" class="gift gift--bouquet" aria-haspopup="dialog" data-hint="Mira las rosas de cerca">
-                                    <img src="assets/ramo-rosas.webp" alt="Ramo de rosas" data-detail="Blancas y color durazno">
+                                    <img src="assets/ramo-rosas.webp" alt="Ramo de rosas"
+                                        data-note="Cada vez que te regalaba rosas, elegía cuidadosamente su color. Esta vez elegí estos colores porque lo que más deseo para ti es paz y tranquilidad.">
                                 </button>
                                 <button type="button" class="gift gift--album" aria-haspopup="dialog" data-hint="Descubre el álbum">
-                                    <img src="assets/dias-contigo.jpg" alt="Días Contigo" data-detail="Majo y Dan">
+                                    <img src="assets/dias-contigo.jpg" alt="Días Contigo" data-detail="Majo y Dan"
+                                        data-note="Hay canciones que se convierten en recuerdos y otras que se convierten en oraciones. Qué bonito cuando una canción puede ser ambas cosas.">
                                 </button>
                                 <button type="button" class="christmas__envelope" aria-label="Abrir carta para Ingrid"
-                                    aria-haspopup="dialog" aria-controls="christmas-letter">
+                                    aria-haspopup="dialog" aria-controls="christmas-letter" data-hint="Abre la carta">
                                     <svg viewBox="0 0 140 98" aria-hidden="true" focusable="false">
                                         <defs>
                                             <linearGradient id="letter-paper" x2="0" y2="1">
@@ -189,10 +196,12 @@
                                     </svg>
                                 </button>
                                 <button type="button" class="gift gift--ice" aria-haspopup="dialog" data-hint="Mira los helados de cerca">
-                                    <img src="assets/santa-clara.webp" alt="Helados Santa Clara">
+                                    <img src="assets/santa-clara.webp" alt="Helados Santa Clara"
+                                        data-note="Hay pequeñas cosas que uno aprende a recordar cuando conoce a alguien. Y entre todas las heladerías del mundo, sabía perfectamente cuál debía poner aquí.">
                                 </button>
                                 <button type="button" class="gift gift--gacha" aria-haspopup="dialog" data-hint="Descubre la cajita">
-                                    <img src="assets/gachapon.webp" alt="Cajita de gachapón" data-detail="Hello Kitty and Friends">
+                                    <img src="assets/gachapon.webp" alt="Cajita de Miniso" data-detail="Hello Kitty and Friends"
+                                        data-note="Aunque la sorpresa estaba dentro de la cajita, para mí lo bonito empezaba desde que empezabas a abrirla.">
                                 </button>
                             </div>
                         </div>
@@ -224,8 +233,24 @@
                                 <button type="submit" aria-label="Cerrar" autofocus>×</button>
                             </form>
                             <div class="gift-view__art"></div>
-                            <h2 id="gift-title"></h2>
-                            <p id="gift-detail"></p>
+                            <div class="gift-view__copy">
+                                <h2 id="gift-title"></h2>
+                                <div class="gift-view__subtitle"></div>
+                                <p id="gift-detail"></p>
+                            </div>
+                        </dialog>
+                        <dialog class="christmas-farewell" aria-labelledby="farewell-title" aria-describedby="farewell-message">
+                            <form method="dialog">
+                                <button type="submit" aria-label="Cerrar despedida" autofocus>×</button>
+                            </form>
+                            <div class="christmas-farewell__star" aria-hidden="true"></div>
+                            <div class="christmas-farewell__copy">
+                                <div id="farewell-message">
+                                    <p>Gracias por detenerte un ratito aquí. Espero que hayas encontrado alguna razón para sonreír.</p>
+                                    <p>Que Dios te cuide mucho, Ingrid.</p>
+                                </div>
+                                <h2 id="farewell-title">Feliz Navidad. <span>🤍</span></h2>
+                            </div>
                         </dialog>
                         <button class="christmas__snow-switch" type="button" aria-label="Nieve animada" aria-pressed="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"

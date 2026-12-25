@@ -6,6 +6,10 @@
 
   const star = scene.querySelector(".christmas__star");
   const dove = scene.querySelector(".christmas__dove");
+  const prayer = scene.querySelector(".christmas__prayer");
+  const envelope = scene.querySelector(".christmas__envelope");
+  const letter = scene.querySelector("#christmas-letter");
+  const farewell = scene.querySelector(".christmas-farewell");
   const hint = scene.querySelector(".christmas__hint");
   const lights = scene.querySelector(".christmas__lights");
   const snow = scene.querySelector(".christmas__snow");
@@ -38,40 +42,69 @@
     const on = scene.classList.toggle("is-lit");
     star.setAttribute("aria-pressed", String(on));
     star.dataset.hint = on ? "Toca la estrella para atenuar la luz" : "Ilumina el árbol con la estrella";
+    if (on) {
+      showInSky("Que Dios ilumine tu camino, incluso en aquellos días en los que resulte difícil ver hacia dónde vas.", 8000);
+    } else {
+      clearSky();
+    }
   });
 
   const viewer = scene.querySelector(".gift-view");
   const art = viewer.querySelector(".gift-view__art");
   const title = viewer.querySelector("#gift-title");
+  const subtitle = viewer.querySelector(".gift-view__subtitle");
   const detail = viewer.querySelector("#gift-detail");
 
   function showGift(image) {
     const name = image.dataset.name;
     title.textContent = name || image.alt;
     title.classList.toggle("gift-view__name", Boolean(name));
-    detail.textContent = name ? image.alt : image.dataset.detail || "";
+    subtitle.textContent = image.dataset.detail || "";
+    detail.textContent = image.dataset.note;
     const copy = image.cloneNode();
     copy.alt = "";
     art.replaceChildren(copy);
     viewer.showModal();
+    viewer.scrollTop = 0;
   }
 
-  scene.querySelectorAll(".gift").forEach(gift => {
+  const gifts = scene.querySelectorAll(".gift");
+  gifts.forEach(gift => {
     gift.addEventListener("click", () => showGift(gift.querySelector("img")));
   });
 
-  // Las pistas cambian al explorar, sin temporizador ni un orden obligatorio.
-  const suggestions = Array.from(scene.querySelectorAll("[data-hint]"));
+  envelope.addEventListener("click", () => {
+    letter.showModal();
+    letter.querySelector("article").scrollTop = 0;
+  });
+
+  // La carta se sugiere al final, pero se puede explorar en cualquier orden.
+  const suggestions = [dove, star, ...gifts, envelope];
   const seen = new Set();
   let suggested;
+  let finished = false;
+
   function suggestNext() {
-    if (seen.size === suggestions.length) seen.clear();
     suggested?.classList.remove("is-suggested");
     suggested = suggestions.find(item => !seen.has(item));
-    suggested.classList.add("is-suggested");
-    hint.querySelector("span").textContent = suggested.dataset.hint;
+    suggested?.classList.add("is-suggested");
+    hint.querySelector("span").textContent = suggested ? suggested.dataset.hint : "Ver la estrella fugaz";
     hint.hidden = false;
   }
+
+  function showFarewell() {
+    finished = true;
+    farewell.showModal();
+  }
+
+  // Espera a que termine el último mensaje o se cierre la última nota.
+  function finishIfReady() {
+    if (finished || suggested || scene.querySelector("dialog[open]") || verse.hasChildNodes()) return;
+    if (scene.getClientRects().length && !document.hidden) showFarewell();
+  }
+
+  viewer.addEventListener("close", finishIfReady);
+  letter.addEventListener("close", finishIfReady);
 
   // Reina-Valera 1909, con acentuación actual.
   const verses = [
@@ -84,16 +117,31 @@
   ];
   const verse = scene.querySelector(".christmas__verse");
   let nextVerse = 0;
-  let verseTimer;
+  let skyTimer;
+
+  function clearSky() {
+    clearTimeout(skyTimer);
+    prayer.hidden = true;
+    verse.replaceChildren();
+    finishIfReady();
+  }
+
+  function showInSky(message, duration, reference) {
+    clearTimeout(skyTimer);
+    prayer.hidden = !reference || seen.has(dove);
+    verse.textContent = message;
+    if (reference) {
+      const citation = document.createElement("cite");
+      citation.textContent = reference;
+      verse.prepend(citation);
+    }
+    skyTimer = setTimeout(clearSky, duration);
+  }
 
   function showVerse() {
     const [reference, text] = verses[nextVerse];
     nextVerse = (nextVerse + 1) % verses.length;
-    const citation = document.createElement("cite");
-    citation.textContent = reference;
-    verse.replaceChildren(citation, "«" + text + "»");
-    clearTimeout(verseTimer);
-    verseTimer = setTimeout(() => verse.replaceChildren(), 12000);
+    showInSky("«" + text + "»", 12000, reference);
   }
 
   function resetFlight() {
@@ -120,17 +168,15 @@
   });
   motion.addEventListener("change", updateDove);
   updateDove();
-  hint.addEventListener("click", () => suggested.click());
+  hint.addEventListener("click", () => {
+    if (suggested) suggested.click();
+    else showFarewell();
+  });
   suggestions.forEach(item => item.addEventListener("click", () => {
     seen.add(item);
     suggestNext();
+    if (item !== dove && item !== star) clearSky();
   }));
-
-  const letter = scene.querySelector("#christmas-letter");
-  scene.querySelector(".christmas__envelope").addEventListener("click", () => {
-    letter.showModal();
-    letter.querySelector("article").scrollTop = 0;
-  });
 
   scene.querySelectorAll("dialog").forEach(dialog => {
     dialog.addEventListener("click", event => {

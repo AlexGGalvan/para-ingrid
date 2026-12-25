@@ -95,6 +95,49 @@
   to { opacity: 1; }
 }
 
+.christmas__verse:not(:has(cite)) {
+  font-size: clamp(1rem, min(4.9vw, 3.25cqh), 1.8rem);
+}
+
+@media (min-height: 591px), (orientation: portrait) {
+  .christmas__verse:not(:has(cite)) {
+    max-width: 38em;
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 630px) {
+  .christmas__verse:not(:has(cite)) { padding-inline: 2.4rem; }
+}
+
+.christmas__prayer {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(88vw, 22rem);
+  padding: .7em 1em;
+  background: linear-gradient(135deg, #102f5af5, #041533f5);
+  box-shadow: 0 6px 30px #04143366;
+  border: 1px solid #ffe7a572;
+  border-radius: 1rem;
+  font: 600 clamp(1.05rem, 2.6cqh, 1.35rem)/1.28 "Cormorant Garamond", Georgia, serif;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (min-aspect-ratio: 3/2), (orientation: landscape) and (max-height: 590px) {
+  .christmas__prayer {
+    top: 35%;
+    left: calc(50% + 47vw);
+    transform: translate(-100%, -50%);
+    width: min(30vw, 22rem);
+  }
+}
+
 .christmas__fir {
   position: absolute;
   bottom: var(--tree-bottom);
@@ -383,8 +426,10 @@ html:has(.christmas dialog[open]) {
 }
 
 .gift-view {
-  width: min(90vw, 25rem);
-  padding: 2.75rem 1rem 2rem;
+  width: min(92vw, 27rem);
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+  padding: 2.5rem clamp(1.1rem, 5vw, 2rem) 1.65rem;
   border: 1px solid #ffe9ac85;
   border-radius: 1.5rem;
   background: radial-gradient(ellipse at 50% 38%, #294c83, #0c2451 62%, #061331);
@@ -413,7 +458,7 @@ html:has(.christmas dialog[open]) {
 
 .gift-view__art {
   margin: 0 auto;
-  width: min(74%, 44svh);
+  width: min(72%, 33svh);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -422,6 +467,10 @@ html:has(.christmas dialog[open]) {
 
 .gift-view__art img {
   width: 100%;
+}
+
+.gift-view__art:has(img[src$="gachapon.webp"]) {
+  overflow: clip;
 }
 
 .gift-view__art img[src$="gachapon.webp"] {
@@ -439,14 +488,165 @@ html:has(.christmas dialog[open]) {
   font: 400 clamp(2.8rem, 12vw, 4rem)/1 "Allura", "Navidad Serif", serif;
 }
 
-.gift-view p:not(:empty) {
-  margin: .7rem 0 0;
-  font: 600 .86rem/1.4 system-ui, sans-serif;
-  letter-spacing: .08em;
-  color: #f7eddb;
+.gift-view__subtitle:not(:empty) {
+  margin-top: .6rem;
+  font: 600 .75rem/1.4 system-ui, sans-serif;
+  letter-spacing: .07em;
+  color: #ffdb9d;
 }
 
-.gift-view p:empty { display: none; }
+.gift-view p {
+  margin: 0;
+  font: 400 italic clamp(1.16rem, 2.65svh, 1.37rem)/1.38 "Cormorant Garamond", Georgia, serif;
+  color: #fff9ed;
+  text-wrap: balance;
+}
+
+.gift-view p::before {
+  content: "✦";
+  display: block;
+  width: 6rem;
+  margin: .65rem auto;
+  background: linear-gradient(to right, transparent, #fada9380 35%, transparent 35% 65%, #fada9380 65%, transparent) center / 100% 1px no-repeat;
+  font: .86rem/1 Georgia, serif;
+  color: #ffde93;
+}
+
+@media (orientation: landscape) and (max-height: 610px) {
+  .gift-view[open] {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 35% 1fr;
+    gap: 1.25rem;
+    width: min(95vw, 43rem);
+    padding: 1.25rem 3rem 1.25rem 1rem;
+  }
+  .gift-view form { display: contents; }
+  .gift-view__art { width: 100%; }
+  .gift-view h2 { margin-top: 0; }
+  .gift-view .gift-view__name { font-size: 2.8rem; }
+}
+
+/* La estrella cruza el cielo antes de que se lea la despedida. */
+#menu-view:has(.christmas-farewell[open]) .menu-nav,
+.christmas:has(.christmas-farewell[open]) :is(h1, .christmas__verse, .christmas__hint, .christmas__prayer, .christmas__snow-switch) {
+  visibility: hidden;
+}
+
+.christmas .christmas-farewell {
+  width: 100%;
+  max-width: none;
+  max-height: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  color: #fff9e8;
+  background: transparent;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.christmas-farewell[open] {
+  display: grid;
+  place-items: center;
+}
+
+.christmas-farewell form { display: contents; }
+
+.christmas .christmas-farewell form button {
+  top: max(.8rem, env(safe-area-inset-top));
+  right: max(.8rem, env(safe-area-inset-right));
+}
+
+.christmas .christmas-farewell::backdrop {
+  background: radial-gradient(ellipse, #020c29ed 5%, #021339c9 55%, #0312356e);
+  backdrop-filter: none;
+}
+
+.christmas-farewell__copy {
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  width: min(100%, 32rem);
+  font: 600 clamp(1.28rem, min(5.8vw, 4.4svh), 1.8rem)/1.4 "Cormorant Garamond", Georgia, serif;
+  text-shadow: 0 2px 8px #061134;
+  text-wrap: balance;
+}
+
+.christmas-farewell__copy::before {
+  content: "✦";
+  display: block;
+  font: 2rem/1 Georgia, serif;
+  color: #fff9d1;
+  text-shadow: 0 0 8px #ffd27a, 0 0 22px #fd9b20;
+  margin-bottom: .65em;
+}
+
+.christmas-farewell__copy p { margin: 0 0 .8em; }
+
+.christmas-farewell__copy h2 {
+  margin: .5em 0 0;
+  color: #ffdf98;
+  font: 400 clamp(2rem, min(11vw, 10svh), 4rem)/1.15 "Allura", "Navidad Serif", serif;
+}
+
+.christmas-farewell__copy h2 span {
+  font-size: .6em;
+  vertical-align: .1em;
+}
+
+.christmas-farewell__star {
+  position: absolute;
+  top: 23%;
+  left: 50%;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 6px #ffd27a) drop-shadow(0 0 16px #edab4a);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.christmas-farewell__star::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #fff9d1;
+  clip-path: polygon(50% 0, 60% 39%, 90% 50%, 60% 61%, 50% 100%, 40% 61%, 10% 50%, 40% 39%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .christmas__prayer:not([hidden]) {
+    animation: verse-appear .8s .65s backwards;
+  }
+  .christmas-farewell[open] .christmas-farewell__star {
+    animation: shooting-star 1.65s ease-in-out both;
+  }
+  .christmas-farewell[open] .christmas-farewell__star::after {
+    content: "";
+    position: absolute;
+    right: 50%;
+    top: 50%;
+    height: 3px;
+    width: min(36vw, 22rem);
+    transform-origin: right;
+    background: linear-gradient(90deg, transparent, #ffdf9c 90%, white);
+    animation: stardust 1.65s both;
+  }
+  .christmas-farewell[open] .christmas-farewell__copy {
+    animation: verse-appear 1.5s 1.25s backwards;
+  }
+}
+
+@keyframes shooting-star {
+  0% { transform: translate(-55vw, 9vw) rotate(-10deg) scale(.4); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: translate(60vw, -11vw) rotate(-10deg) scale(1.25); opacity: 0; }
+}
+
+@keyframes stardust {
+  0%, 100% { transform: scaleX(0); opacity: 0; }
+  38% { transform: scaleX(1); opacity: 1; }
+}
 
 .christmas-letter {
   width: min(92vw, 41rem);
