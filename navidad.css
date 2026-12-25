@@ -289,10 +289,16 @@
   -webkit-user-drag: none;
 }
 
-.gift--elephant { --x: 27%; --tilt: -4deg; }
+.gift--elephant { --x: 16%; --tilt: -4deg; }
 .gift--elephant img { transform: scaleX(-1); }
-.gift--panda { --x: 50%; }
-.gift--sloth { --x: 72%; --tilt: 4deg; }
+.gift--panda { --x: 39.5%; }
+.gift--sloth { --x: 61%; --tilt: 2deg; }
+.christmas .gift--penguin {
+  --x: 83%;
+  --tilt: 5deg;
+  bottom: 29%;
+  width: 25%;
+}
 
 .christmas .gift--bouquet {
   --x: 110%;
@@ -334,10 +340,10 @@
 }
 
 .christmas .gift--gacha {
-  --x: 89%;
+  --x: 93%;
   --tilt: 3deg;
-  width: 18%;
-  bottom: 1%;
+  width: 17%;
+  bottom: -4%;
   aspect-ratio: 64 / 72;
 }
 
@@ -346,7 +352,7 @@
   .christmas .christmas__envelope { --x: 27%; width: 18%; }
   .christmas .gift--ice { --x: 46%; width: 20%; }
   .christmas .gift--bouquet { --x: 68.5%; width: 25%; }
-  .christmas .gift--gacha { --x: 90%; width: 17%; }
+  .christmas .gift--gacha { --x: 91%; width: 16%; }
 }
 
 /* Silueta de la cajita en la fotografía original de 1000 × 1000. */
@@ -828,6 +834,15 @@ html:has(.christmas dialog[open]) {
     min-width: 44px;
   }
 
+  .christmas .gift--album {
+    bottom: 0;
+  }
+
+  .christmas .christmas__envelope {
+    min-height: min(44px, 62%);
+    bottom: -9%;
+  }
+
   .christmas h1,
   .christmas__verse {
     top: 40%;
@@ -852,6 +867,19 @@ html:has(.christmas dialog[open]) {
     white-space: normal;
     text-align: center;
     width: 27%;
+  }
+}
+
+@media (max-height: 590px) and (orientation: landscape) and (max-aspect-ratio: 3/2) {
+  .christmas__fir {
+    bottom: 17%;
+    width: 43cqh;
+  }
+
+  .christmas .christmas__hint {
+    left: calc(50% - 1.6rem);
+    width: calc(100% - 6rem);
+    bottom: 1%;
   }
 }
 
