@@ -161,6 +161,7 @@
   position: relative;
   width: 100%;
   height: auto;
+  pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
   filter: drop-shadow(0 5px 5px #03153066);
@@ -179,6 +180,44 @@
 .christmas button:focus-visible {
   outline: 2px solid ivory;
   outline-offset: 5px;
+}
+
+/* La propia rama nevada cubre al pandita. El área táctil incluye las orejas. */
+.christmas .christmas__panda {
+  position: absolute;
+  left: 14.5%;
+  top: 52%;
+  translate: -50% -50%;
+  width: 14%;
+  min-width: 44px;
+  aspect-ratio: 1;
+  border: 0;
+  background: none;
+}
+
+.christmas__panda img {
+  width: 100%;
+  max-width: max(32px, 6.6cqh);
+  translate: 0 26%;
+  rotate: -12deg;
+  clip-path: inset(0 0 48%);
+  filter: drop-shadow(0 2px 2px #04163888);
+  pointer-events: none;
+}
+
+.christmas__panda:focus-visible,
+.christmas__panda.is-peeking {
+  z-index: 1;
+}
+
+.christmas__panda.is-peeking img {
+  animation: panda-peek .65s ease-out both;
+}
+
+@keyframes panda-peek {
+  0% { clip-path: inset(0 0 60%); }
+  60% { transform: translate(-12%, -42%) scale(1.22) rotate(13deg); }
+  85%, 100% { transform: translate(-10%, -32%) scale(1.18) rotate(6deg); clip-path: inset(0); }
 }
 
 .christmas__star {

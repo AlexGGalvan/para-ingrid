@@ -73,6 +73,19 @@
     gift.addEventListener("click", () => showGift(gift.querySelector("img")));
   });
 
+  // Es opcional y no forma parte de las pistas ni de la despedida.
+  const panda = scene.querySelector(".christmas__panda");
+  panda.addEventListener("click", async () => {
+    if (panda.classList.contains("is-peeking")) return;
+    const image = panda.querySelector("img");
+    if (!motion.matches) {
+      panda.classList.add("is-peeking");
+      await Promise.allSettled(image.getAnimations().map(animation => animation.finished));
+      panda.classList.remove("is-peeking");
+    }
+    if (panda.getClientRects().length && !scene.querySelector("dialog[open]")) showGift(image);
+  });
+
   envelope.addEventListener("click", () => {
     letter.showModal();
     letter.querySelector("article").scrollTop = 0;
