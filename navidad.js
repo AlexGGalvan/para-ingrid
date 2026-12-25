@@ -6,6 +6,7 @@
 
   const star = scene.querySelector(".christmas__star");
   const hint = scene.querySelector(".christmas__hint");
+  const initialHint = hint.textContent;
   const lights = scene.querySelector(".christmas__lights");
   const snow = scene.querySelector(".christmas__snow");
   const snowSwitch = scene.querySelector(".christmas__snow-switch");
@@ -36,7 +37,39 @@
   star.addEventListener("click", () => {
     const on = scene.classList.toggle("is-lit");
     star.setAttribute("aria-pressed", String(on));
-    hint.textContent = on ? "Atenuar las luces" : "Toca la estrella";
+    hint.textContent = on ? "Atenuar las luces" : initialHint;
+  });
+
+  const viewer = scene.querySelector(".gift-view");
+  const art = viewer.querySelector(".gift-view__art");
+  const title = viewer.querySelector("#gift-title");
+  const detail = viewer.querySelector("#gift-detail");
+
+  scene.querySelectorAll(".gift").forEach(gift => {
+    gift.addEventListener("click", () => {
+      const image = gift.querySelector("img");
+      title.textContent = image.alt;
+      detail.textContent = image.dataset.detail || "";
+      const copy = image.cloneNode();
+      copy.alt = "";
+      art.replaceChildren(copy);
+      viewer.showModal();
+    });
+  });
+
+  const letter = scene.querySelector("#christmas-letter");
+  scene.querySelector(".christmas__envelope").addEventListener("click", () => {
+    letter.showModal();
+    letter.querySelector("article").scrollTop = 0;
+  });
+
+  scene.querySelectorAll("dialog").forEach(dialog => {
+    dialog.addEventListener("click", event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
   });
 
   function setSnow(enabled) {

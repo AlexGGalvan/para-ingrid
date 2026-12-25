@@ -1,4 +1,4 @@
-/* Portada de Navidad. La copa, las luces y los futuros adornos
+/* Portada de Navidad. La copa, las luces y los regalos
    comparten las coordenadas de la ilustración del abeto. */
 .christmas {
   position: relative;
@@ -57,7 +57,7 @@
 .christmas__fir::before {
   content: "";
   position: absolute;
-  inset: 85% -8% -4%;
+  inset: 85% -20% -8%;
   background: radial-gradient(ellipse, #101634eb 10%, #0b1a45a8 41%, transparent 69%);
   filter: blur(4px);
 }
@@ -127,6 +127,284 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
+}
+
+/* Los peluches se sientan detrás de los tres regalos más pequeños. */
+.christmas__gifts {
+  position: absolute;
+  left: 50%;
+  bottom: -3%;
+  translate: -50% 0;
+  width: min(119%, 94vw);
+  aspect-ratio: 3.2;
+  pointer-events: none;
+}
+
+.christmas .gift,
+.christmas .christmas__envelope {
+  position: absolute;
+  bottom: 23%;
+  width: 26%;
+  left: var(--x);
+  translate: -50% 0;
+  rotate: var(--tilt, 0deg);
+  border: 0;
+  background: none;
+  border-radius: 16%;
+  pointer-events: auto;
+  transform-origin: bottom;
+  transition: transform .24s ease, filter .24s ease;
+  filter: drop-shadow(0 3px 3px #08122aab);
+}
+
+.gift img {
+  display: block;
+  width: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.gift--elephant { --x: 27%; --tilt: -4deg; }
+.gift--elephant img { transform: scaleX(-1); }
+.gift--panda { --x: 50%; }
+.gift--sloth { --x: 72%; --tilt: 4deg; }
+
+.christmas .gift--album {
+  --x: 10.5%;
+  --tilt: -7deg;
+  width: 17.5%;
+  bottom: 4%;
+}
+
+.gift--album img {
+  border-radius: 3%;
+  box-shadow: -2px 2px #b88f5b, -3px 3px 2px #3f2c2c;
+}
+
+.christmas .gift--ice {
+  --x: 60%;
+  width: 23%;
+  bottom: -6%;
+}
+
+.christmas .christmas__envelope {
+  --x: 33%;
+  --tilt: -8deg;
+  bottom: -6%;
+  width: 21%;
+  min-height: 44px;
+  border-radius: 5px;
+}
+
+.christmas__envelope svg {
+  display: block;
+  width: 100%;
+}
+
+.christmas .gift--gacha {
+  --x: 89%;
+  --tilt: 3deg;
+  width: 18%;
+  bottom: 1%;
+  aspect-ratio: 64 / 72;
+}
+
+/* Silueta de la cajita en la fotografía original de 1000 × 1000. */
+img[src$="gachapon.webp"] {
+  clip-path: polygon(21% 23%, 23% 21%, 35% 17.3%, 84.3% 21%, 84.2% 82%, 35.4% 88.5%, 21.5% 81.5%);
+}
+
+.gift--gacha img {
+  position: absolute;
+  width: 156.25%;
+  left: -32.8%;
+  top: -23.6%;
+}
+
+:is(.gift, .christmas__envelope):is(:focus-visible, :active) {
+  filter: drop-shadow(0 0 6px #ffd372);
+}
+
+@media (hover: hover) {
+  :is(.gift, .christmas__envelope):hover {
+    filter: drop-shadow(0 0 6px #ffd372);
+    transform: translateY(-5%) scale(1.07);
+  }
+}
+
+html:has(.christmas dialog[open]) {
+  overflow: hidden;
+}
+
+.gift-view {
+  width: min(90vw, 25rem);
+  padding: 2.75rem 1rem 2rem;
+  border: 1px solid #ffe9ac85;
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at 50% 38%, #294c83, #0c2451 62%, #061331);
+  color: #fff1c4;
+  text-align: center;
+  box-shadow: 0 1rem 5rem #0007;
+  cursor: default;
+}
+
+.christmas dialog::backdrop {
+  background: #020b25b8;
+  backdrop-filter: blur(6px);
+}
+
+.christmas dialog form button {
+  position: absolute;
+  right: .55rem;
+  top: .55rem;
+  border: 1px solid #ffeabb55;
+  background: #07193988;
+  width: 44px;
+  height: 44px;
+  font: 1.7rem/1 Georgia, serif;
+  z-index: 1;
+}
+
+.gift-view__art {
+  margin: 0 auto;
+  width: min(74%, 44svh);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 .8rem 1rem #0209238c);
+}
+
+.gift-view__art img {
+  width: 100%;
+}
+
+.gift-view__art img[src$="gachapon.webp"] {
+  transform: scale(1.35) translate(-2.6%, -3%);
+}
+
+.gift-view h2 {
+  margin: 1rem 0 0;
+  font-size: clamp(1.8rem, 7vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.gift-view p:not(:empty) {
+  margin: .7rem 0 0;
+  font: 500 .8rem "Montserrat", sans-serif;
+  letter-spacing: .08em;
+  color: #f7eddb;
+}
+
+.gift-view p:empty { display: none; }
+
+.christmas-letter {
+  width: min(92vw, 41rem);
+  max-width: none;
+  max-height: 90dvh;
+  padding: 0 0 12px;
+  background: radial-gradient(ellipse at 50% 35%, #fffef6, #fff8e9 72%, #f8e9ce);
+  color: #392d29;
+  border: 1px solid #eac991;
+  border-radius: 12px;
+  box-shadow: 0 18px 68px #030b23a6;
+  cursor: auto;
+}
+
+.christmas-letter[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.christmas-letter::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #c69b5e80;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.christmas-letter article {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-inline: 10px;
+  padding: 0 calc(clamp(1.6rem, 6vw, 3.5rem) - 10px) .75rem;
+  scrollbar-width: thin;
+  scrollbar-color: #bf9c6c transparent;
+  font-size: clamp(1.22rem, 2.8vw, 1.35rem);
+  line-height: 1.48;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.christmas-letter article:focus-visible {
+  outline: 2px solid #9b6234;
+  outline-offset: -9px;
+}
+
+.christmas-letter__sprig {
+  position: absolute;
+  top: 1.05rem;
+  left: 1.05rem;
+  width: clamp(3rem, 10vw, 4.5rem);
+}
+
+.christmas-letter h2 {
+  margin: min(2rem, 4dvh) auto 1rem;
+  color: #82332c;
+  font: 400 clamp(2rem, min(10vw, 9dvh), 3.4rem)/1.1 "Allura", "Navidad Serif", serif;
+  text-align: center;
+}
+
+.christmas-letter p {
+  margin: 0;
+}
+
+.christmas-letter p + p {
+  margin-top: .85em;
+}
+
+.christmas-letter__end {
+  margin: .85em auto 0;
+  line-height: 1;
+  text-align: center;
+  color: #ae7736;
+  width: 7rem;
+  background: linear-gradient(to right, transparent, #bf9654 34%, transparent 34% 66%, #bf9654 66%, transparent) center / 100% 1px no-repeat;
+}
+
+.christmas .christmas-letter form button {
+  top: .75rem;
+  right: .75rem;
+  color: #783728;
+  background: #fff8e9;
+  border-color: #dcc399;
+  box-shadow: 0 2px 4px #87591d10;
+}
+
+.christmas .christmas-letter button:focus-visible {
+  outline-color: #82332c;
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-letter[open] {
+    animation: letter-unfold .35s ease-out;
+  }
+
+  .gift-view[open] .gift-view__art {
+    animation: gift-appear .46s cubic-bezier(.25, 1.4, .5, 1);
+  }
+}
+
+@keyframes letter-unfold {
+  from { opacity: 0; transform: translateY(1.5rem) scale(.96); }
+}
+
+@keyframes gift-appear {
+  from { transform: translateY(12%) scale(.8) rotate(-5deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 
 .christmas__lights i {
@@ -313,12 +591,17 @@
     right: max(.8rem, env(safe-area-inset-right));
     bottom: max(.8rem, env(safe-area-inset-bottom));
   }
+
+  .christmas__hint {
+    font-size: min(.66rem, 2.8vw);
+    letter-spacing: .08em;
+    gap: .45rem;
+  }
 }
 
-@media (max-width: 370px) {
-  .christmas__hint {
-    gap: .4rem;
-    letter-spacing: .09em;
+@media (max-width: 385px), (max-height: 590px) and (orientation: landscape) {
+  .christmas__hint::before, .christmas__hint::after {
+    content: none;
   }
 }
 
@@ -335,7 +618,7 @@
 
 @media (max-height: 590px) and (orientation: landscape) {
   .christmas {
-    --tree-bottom: 6%;
+    --tree-bottom: 8%;
     background-size: 100% 100%;
   }
 
@@ -357,10 +640,13 @@
   }
 
   .christmas__hint {
-    left: 21%;
+    left: 20%;
     bottom: 5%;
-    font-size: .62rem;
-    gap: .4rem;
+    font-size: min(.58rem, 1.35vw);
+    letter-spacing: .06em;
+    white-space: normal;
+    text-align: center;
+    width: 28%;
   }
 }
 

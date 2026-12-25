@@ -110,8 +110,8 @@
                         <div class="christmas__snow" aria-hidden="true"></div>
                         <h1 id="cap-hero-title">Feliz Navidad, Ingrid</h1>
                         <div class="christmas__fir">
-                            <img src="assets/abeto.webp" width="1086" height="1448" fetchpriority="high"
-                                alt="Un abeto con lazos rojos, luces doradas y regalos sobre la nieve.">
+                            <img src="assets/abeto.webp?v=2" width="1086" height="1448" fetchpriority="high"
+                                alt="Un abeto con lazos rojos y luces doradas sobre la nieve.">
                             <div class="christmas__lights" aria-hidden="true"></div>
                             <button class="christmas__star" id="tree-star" type="button"
                                 aria-label="Iluminar el árbol" aria-pressed="false">
@@ -124,8 +124,88 @@
                                     <path fill="#fffde5" d="M50 22 54 47 83 41 55 54 67 77 50 58 33 77 45 54 17 41 46 47Z"/>
                                 </svg>
                             </button>
+                            <div class="christmas__gifts" role="group" aria-label="Regalos bajo el árbol">
+                                <button type="button" class="gift gift--elephant" aria-haspopup="dialog">
+                                    <img src="assets/elefante.webp" alt="Elefante de peluche">
+                                </button>
+                                <button type="button" class="gift gift--panda" aria-haspopup="dialog">
+                                    <img src="assets/panda.webp" alt="Panda de peluche">
+                                </button>
+                                <button type="button" class="gift gift--sloth" aria-haspopup="dialog">
+                                    <img src="assets/perezoso.webp" alt="Perezoso de peluche">
+                                </button>
+                                <button type="button" class="gift gift--album" aria-haspopup="dialog">
+                                    <img src="assets/dias-contigo.jpg" alt="Días Contigo" data-detail="Majo y Dan">
+                                </button>
+                                <button type="button" class="christmas__envelope" aria-label="Abrir carta para Ingrid"
+                                    aria-haspopup="dialog" aria-controls="christmas-letter">
+                                    <svg viewBox="0 0 140 98" aria-hidden="true" focusable="false">
+                                        <defs>
+                                            <linearGradient id="letter-paper" x2="0" y2="1">
+                                                <stop stop-color="#fffae7"/>
+                                                <stop offset="1" stop-color="#f1ce93"/>
+                                            </linearGradient>
+                                            <radialGradient id="letter-wax" cx=".35" cy=".25" r=".78">
+                                                <stop stop-color="#ff7551"/>
+                                                <stop offset=".5" stop-color="#c22d24"/>
+                                                <stop offset=".9" stop-color="#84151d"/>
+                                                <stop offset="1" stop-color="#dc4a32"/>
+                                            </radialGradient>
+                                            <g id="letter-sprig">
+                                                <path d="M1 46Q8 13 52 4" fill="none" stroke="#886636" stroke-width="1.6"/>
+                                                <path fill="#28594a" d="M6 33Q-2 21 4 9Q12 21 6 33M14 21Q9 10 18 1Q22 11 14 21M21 16Q32 15 37 23Q26 25 21 16M33 9Q44 7 50 14Q40 17 33 9M41 6Q50 -1 63 1Q55 9 41 6"/>
+                                                <path fill="#508066" d="M5 37Q14 29 24 34Q15 41 5 37M9 28Q16 19 27 26Q18 31 9 28M25 13Q26 4 37 0Q36 9 25 13"/>
+                                                <g fill="#ad3232">
+                                                    <circle cx="16" cy="24" r="3.6"/>
+                                                    <circle cx="22" cy="19" r="3.7"/>
+                                                    <circle cx="23" cy="27" r="3.5"/>
+                                                </g>
+                                                <path d="M15 23h.5M21 18h.5M22 26h.5" stroke="#f6ac73" stroke-width="2" stroke-linecap="round"/>
+                                            </g>
+                                        </defs>
+                                        <rect x="1" y="2" width="138" height="94" rx="5" fill="#ebc38a" stroke="#b67c47" stroke-width="2"/>
+                                        <path fill="url(#letter-paper)" stroke="#bc8852" d="M2 93 66 40Q70 36 74 40L138 93Q137 96 133 96H7Q2 96 2 93Z"/>
+                                        <path fill="#b47d44" d="M2 10 64 66Q70 70 76 66L138 10V5H2Z"/>
+                                        <path fill="url(#letter-paper)" stroke="#c89b62" d="M2 6Q2 2 7 2H133Q138 2 138 6L76 61Q70 66 64 61Z"/>
+                                        <use href="#letter-sprig" transform="translate(6 54) scale(.8)"/>
+                                        <circle cx="70" cy="57" r="18" fill="#8b512d" opacity=".5"/>
+                                        <circle cx="70" cy="54" r="18" fill="url(#letter-wax)" stroke="#8e2116"/>
+                                        <circle cx="70" cy="54" r="13" fill="none" stroke="#ffa275" stroke-width="1.2"/>
+                                        <path fill="#ffe6a7" d="m70 43 2.7 7.6 8 .3-6.3 5 2.2 7.7-6.6-4.5-6.6 4.5 2.2-7.7-6.3-5 8-.3Z"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="gift gift--ice" aria-haspopup="dialog">
+                                    <img src="assets/santa-clara.webp" alt="Helados Santa Clara">
+                                </button>
+                                <button type="button" class="gift gift--gacha" aria-haspopup="dialog">
+                                    <img src="assets/gachapon.webp" alt="Cajita de gachapón" data-detail="Hello Kitty and Friends">
+                                </button>
+                            </div>
                         </div>
-                        <label class="christmas__hint" for="tree-star">Toca la estrella</label>
+                        <label class="christmas__hint" for="tree-star">Toca la estrella o un regalo</label>
+                        <dialog class="christmas-letter" id="christmas-letter" aria-labelledby="christmas-letter-title">
+                            <form method="dialog">
+                                <button type="submit" aria-label="Cerrar carta" autofocus>×</button>
+                            </form>
+                            <svg class="christmas-letter__sprig" viewBox="-2 -2 68 50" aria-hidden="true" focusable="false">
+                                <use href="#letter-sprig"/>
+                            </svg>
+                            <h2 id="christmas-letter-title">Para Ingrid</h2>
+                            <article tabindex="0" aria-labelledby="christmas-letter-title">
+                                <p>Créeme que todo lo que hay en esta página es cierto. No ha habido un solo día en el que no me haya arrepentido de haberte mentido y del daño que te causé.</p>
+                                <p>Para mí también es difícil verte, no porque no quiera hacerlo, sino porque muchas veces me invade la culpa de haber tenido algo tan bonito contigo y haberlo perdido por mis propias decisiones. Es difícil aceptar que fui yo mismo quien lastimó aquello que tanto quería cuidar.</p>
+                                <p>Sé que mi arrepentimiento no cambia lo que pasó ni borra el dolor que te causé. Tampoco pretendo que estas palabras lo hagan. Solo quiero que sepas que nunca he sido indiferente a lo que sucedió y que, si algo he escrito en esta página, ha sido desde la sinceridad de mi corazón.</p>
+                                <div class="christmas-letter__end" aria-hidden="true">✦</div>
+                            </article>
+                        </dialog>
+                        <dialog class="gift-view" aria-labelledby="gift-title" aria-describedby="gift-detail">
+                            <form method="dialog">
+                                <button type="submit" aria-label="Cerrar" autofocus>×</button>
+                            </form>
+                            <div class="gift-view__art"></div>
+                            <h2 id="gift-title"></h2>
+                            <p id="gift-detail"></p>
+                        </dialog>
                         <button class="christmas__snow-switch" type="button" aria-label="Nieve animada" aria-pressed="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
