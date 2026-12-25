@@ -13,8 +13,8 @@
     <link rel="stylesheet" href="styles.css">
     <!-- Sin los estilos de los regalos, sus fotos a tamaño original tapan el árbol. -->
     <style>.christmas__gifts { display: none; }</style>
-    <link rel="stylesheet" href="navidad.css?v=regalos-1">
-    <script src="navidad.js?v=regalos-1" defer></script>
+    <link rel="stylesheet" href="navidad.css?v=olivo-3">
+    <script src="navidad.js?v=olivo-3" defer></script>
     <title>Para Ingrid</title>
 </head>
 
@@ -110,12 +110,18 @@
                 <section class="menu-chapter menu-chapter--hero is-active" id="cap-hero" data-tab role="tabpanel" aria-labelledby="cap-hero-title">
                     <div class="christmas">
                         <div class="christmas__snow" aria-hidden="true"></div>
+                        <div class="christmas__verse" role="status" aria-atomic="true"></div>
                         <h1 id="cap-hero-title">Feliz Navidad, Ingrid</h1>
                         <div class="christmas__fir">
                             <img src="assets/abeto.webp?v=2" width="1086" height="1448" fetchpriority="high"
                                 alt="Un abeto con lazos rojos y luces doradas sobre la nieve.">
                             <div class="christmas__lights" aria-hidden="true"></div>
-                            <button class="christmas__star" id="tree-star" type="button"
+                            <button type="button" class="christmas__dove" aria-label="Hacer volar a la paloma"
+                                data-hint="Toca la paloma para verla volar">
+                                <img src="assets/paloma.webp" alt="Paloma de la paz" width="720" height="480">
+                                <span class="christmas__wings" aria-hidden="true"></span>
+                            </button>
+                            <button class="christmas__star" id="tree-star" type="button" data-hint="Ilumina el árbol con la estrella"
                                 aria-label="Iluminar el árbol" aria-pressed="false">
                                 <svg viewBox="0 0 100 96" aria-hidden="true" focusable="false">
                                     <path fill="#ffcf58" stroke="#fff0a8" stroke-width="2" stroke-linejoin="round"
@@ -127,16 +133,19 @@
                                 </svg>
                             </button>
                             <div class="christmas__gifts" role="group" aria-label="Regalos bajo el árbol">
-                                <button type="button" class="gift gift--elephant" aria-haspopup="dialog">
-                                    <img src="assets/elefante.webp" alt="Elefante de peluche">
+                                <button type="button" class="gift gift--elephant" aria-haspopup="dialog" data-hint="Toca el elefante. ¿Quién es?">
+                                    <img src="assets/elefante.webp" alt="Elefante de peluche" data-name="Ethan">
                                 </button>
-                                <button type="button" class="gift gift--panda" aria-haspopup="dialog">
-                                    <img src="assets/panda.webp" alt="Panda de peluche">
+                                <button type="button" class="gift gift--panda" aria-haspopup="dialog" data-hint="¿Quién es el panda?">
+                                    <img src="assets/panda.webp" alt="Panda de peluche" data-name="Ingrid">
                                 </button>
-                                <button type="button" class="gift gift--sloth" aria-haspopup="dialog">
-                                    <img src="assets/perezoso.webp" alt="Perezoso de peluche">
+                                <button type="button" class="gift gift--sloth" aria-haspopup="dialog" data-hint="¿Quién es el perezoso?">
+                                    <img src="assets/perezoso.webp" alt="Perezoso de peluche" data-name="Alejandro">
                                 </button>
-                                <button type="button" class="gift gift--album" aria-haspopup="dialog">
+                                <button type="button" class="gift gift--bouquet" aria-haspopup="dialog" data-hint="Mira las rosas de cerca">
+                                    <img src="assets/ramo-rosas.webp" alt="Ramo de rosas" data-detail="Blancas y color durazno">
+                                </button>
+                                <button type="button" class="gift gift--album" aria-haspopup="dialog" data-hint="Descubre el álbum">
                                     <img src="assets/dias-contigo.jpg" alt="Días Contigo" data-detail="Majo y Dan">
                                 </button>
                                 <button type="button" class="christmas__envelope" aria-label="Abrir carta para Ingrid"
@@ -176,15 +185,22 @@
                                         <path fill="#ffe6a7" d="m70 43 2.7 7.6 8 .3-6.3 5 2.2 7.7-6.6-4.5-6.6 4.5 2.2-7.7-6.3-5 8-.3Z"/>
                                     </svg>
                                 </button>
-                                <button type="button" class="gift gift--ice" aria-haspopup="dialog">
+                                <button type="button" class="gift gift--ice" aria-haspopup="dialog" data-hint="Mira los helados de cerca">
                                     <img src="assets/santa-clara.webp" alt="Helados Santa Clara">
                                 </button>
-                                <button type="button" class="gift gift--gacha" aria-haspopup="dialog">
+                                <button type="button" class="gift gift--gacha" aria-haspopup="dialog" data-hint="Descubre la cajita">
                                     <img src="assets/gachapon.webp" alt="Cajita de gachapón" data-detail="Hello Kitty and Friends">
                                 </button>
                             </div>
                         </div>
-                        <label class="christmas__hint" for="tree-star">Toca la estrella o un regalo</label>
+                        <button class="christmas__hint" type="button" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5.8 9a5 5 0 1 1 8.4-1.2"/>
+                                <path d="M8.5 14V6a1.5 1.5 0 0 1 3 0v5.4l1.1-.6a2 2 0 0 1 2.2.2l1 .8c1.1-.6 2.2-.2 2.9.7l1.4.8c.8.5.8 1.9.5 3.2L19 22H9l-5-7c-1.3-2 .7-3.4 2.2-2.4l2.3 1.8"/>
+                            </svg>
+                            <span></span>
+                        </button>
                         <dialog class="christmas-letter" id="christmas-letter" aria-labelledby="christmas-letter-title">
                             <form method="dialog">
                                 <button type="submit" aria-label="Cerrar carta" autofocus>×</button>

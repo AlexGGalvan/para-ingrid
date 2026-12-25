@@ -5,8 +5,8 @@
   if (!scene) return;
 
   const star = scene.querySelector(".christmas__star");
+  const dove = scene.querySelector(".christmas__dove");
   const hint = scene.querySelector(".christmas__hint");
-  const initialHint = hint.textContent;
   const lights = scene.querySelector(".christmas__lights");
   const snow = scene.querySelector(".christmas__snow");
   const snowSwitch = scene.querySelector(".christmas__snow-switch");
@@ -20,7 +20,7 @@
     [[314,774],[358,784],[389,796],[421,823],[464,848],[498,861],[531,867],[567,865],[595,856],[620,846],[657,837],[695,825],[734,814],[776,792],[803,766],[821,750]],
     [[213,917],[227,928],[253,942],[282,954],[312,955],[365,931],[400,959],[430,989],[468,1018],[508,1037],[555,1054],[602,1069],[665,1066],[708,1054],[747,1034],[775,1006],[805,970]]
   ];
-  const picture = scene.querySelector(".christmas__fir img");
+  const picture = scene.querySelector(".christmas__fir > img");
   const width = Number(picture.getAttribute("width"));
   const height = Number(picture.getAttribute("height"));
   strands.forEach((strand, row) => {
@@ -37,7 +37,7 @@
   star.addEventListener("click", () => {
     const on = scene.classList.toggle("is-lit");
     star.setAttribute("aria-pressed", String(on));
-    hint.textContent = on ? "Atenuar las luces" : initialHint;
+    star.dataset.hint = on ? "Toca la estrella para atenuar la luz" : "Ilumina el árbol con la estrella";
   });
 
   const viewer = scene.querySelector(".gift-view");
@@ -45,17 +45,86 @@
   const title = viewer.querySelector("#gift-title");
   const detail = viewer.querySelector("#gift-detail");
 
+  function showGift(image) {
+    const name = image.dataset.name;
+    title.textContent = name || image.alt;
+    title.classList.toggle("gift-view__name", Boolean(name));
+    detail.textContent = name ? image.alt : image.dataset.detail || "";
+    const copy = image.cloneNode();
+    copy.alt = "";
+    art.replaceChildren(copy);
+    viewer.showModal();
+  }
+
   scene.querySelectorAll(".gift").forEach(gift => {
-    gift.addEventListener("click", () => {
-      const image = gift.querySelector("img");
-      title.textContent = image.alt;
-      detail.textContent = image.dataset.detail || "";
-      const copy = image.cloneNode();
-      copy.alt = "";
-      art.replaceChildren(copy);
-      viewer.showModal();
-    });
+    gift.addEventListener("click", () => showGift(gift.querySelector("img")));
   });
+
+  // Las pistas cambian al explorar, sin temporizador ni un orden obligatorio.
+  const suggestions = Array.from(scene.querySelectorAll("[data-hint]"));
+  const seen = new Set();
+  let suggested;
+  function suggestNext() {
+    if (seen.size === suggestions.length) seen.clear();
+    suggested?.classList.remove("is-suggested");
+    suggested = suggestions.find(item => !seen.has(item));
+    suggested.classList.add("is-suggested");
+    hint.querySelector("span").textContent = suggested.dataset.hint;
+    hint.hidden = false;
+  }
+
+  // Reina-Valera 1909, con acentuación actual.
+  const verses = [
+    ["Números 6:26", "Jehová alce a ti su rostro, y ponga en ti paz."],
+    ["Salmos 56:3", "En el día que temo, yo en ti confío."],
+    ["Salmos 147:3", "Él sana a los quebrantados de corazón, y liga sus heridas."],
+    ["Salmos 23:1", "Jehová es mi pastor; nada me faltará."],
+    ["1 Tesalonicenses 5:17", "Orad sin cesar."],
+    ["Salmos 121:2", "Mi socorro viene de Jehová, que hizo los cielos y la tierra."]
+  ];
+  const verse = scene.querySelector(".christmas__verse");
+  let nextVerse = 0;
+  let verseTimer;
+
+  function showVerse() {
+    const [reference, text] = verses[nextVerse];
+    nextVerse = (nextVerse + 1) % verses.length;
+    const citation = document.createElement("cite");
+    citation.textContent = reference;
+    verse.replaceChildren(citation, "«" + text + "»");
+    clearTimeout(verseTimer);
+    verseTimer = setTimeout(() => verse.replaceChildren(), 12000);
+  }
+
+  function resetFlight() {
+    dove.classList.remove("is-flying");
+  }
+
+  function updateDove() {
+    resetFlight();
+    dove.dataset.hint = motion.matches ? "Toca la paloma y lee un versículo" : "Toca la paloma para verla volar";
+    dove.setAttribute("aria-label", motion.matches ? "Leer un versículo" : "Hacer volar a la paloma y leer un versículo");
+    suggestNext();
+  }
+
+  dove.addEventListener("click", () => {
+    if (dove.classList.contains("is-flying")) return;
+    showVerse();
+    if (!motion.matches) dove.classList.add("is-flying");
+  });
+  dove.addEventListener("animationend", event => {
+    if (event.animationName === "dove-flight") resetFlight();
+  });
+  dove.addEventListener("animationcancel", event => {
+    if (event.animationName === "dove-flight") resetFlight();
+  });
+  motion.addEventListener("change", updateDove);
+  updateDove();
+  hint.addEventListener("click", () => suggested.click());
+  suggestions.forEach(item => item.addEventListener("click", () => {
+    seen.add(item);
+    suggestNext();
+  }));
 
   const letter = scene.querySelector("#christmas-letter");
   scene.querySelector(".christmas__envelope").addEventListener("click", () => {
