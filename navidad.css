@@ -131,6 +131,7 @@
 
 /* Los peluches se sientan detrás de los tres regalos más pequeños. */
 .christmas__gifts {
+  display: block;
   position: absolute;
   left: 50%;
   bottom: -3%;
