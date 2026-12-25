@@ -11,6 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="navidad.css">
+    <script src="navidad.js" defer></script>
     <title>Para Ingrid</title>
 </head>
 
@@ -104,22 +106,35 @@
             </nav>
             <div class="verses-column">
                 <section class="menu-chapter menu-chapter--hero is-active" id="cap-hero" data-tab role="tabpanel" aria-labelledby="cap-hero-title">
-                    <article class="home-letter" aria-labelledby="cap-hero-title">
-                        <header class="home-letter__landscape">
-                            <img src="assets/sendero.webp" width="2172" height="724" alt="" fetchpriority="high">
-                            <h1 id="cap-hero-title">Para Ingrid</h1>
-                        </header>
-                        <div class="home-letter__text">
-                            <p class="home-letter__opening">Si estás leyendo esto, es porque decidiste entrar una vez más a esta página.</p>
-                            <p>Hay tantas cosas que quisiera contarte, y espero que algún día se nos conceda el tiempo de hacerlo. Aunque ambos sabemos que el tiempo no nos pertenece y que hay cosas que tampoco nos corresponde decidir.</p>
-                            <p>Últimamente he aprendido a no apresurar aquello que he puesto en manos de Dios, a dejar de seguir mis propios pensamientos y a confiar en Su dirección, incluso cuando no comprendo el camino.</p>
-                            <p>Me da gusto saber que seguimos compartiendo un lugar en nuestra iglesia, y deseo de corazón que las circunstancias te permitan estar en comunión con nosotros más seguido.</p>
-                            <p>Tengo fe en que Dios cuidará de tu corazón, así como lo ha hecho con el mío, y que, independientemente de aquello que tenga preparado para nosotros, Su voluntad siempre será mejor que cualquiera de nuestros deseos.</p>
-                            <p>No sé qué nos depara el mañana, pero cada día encuentro más paz en no tener que saberlo.</p>
-                            <p>Te sigo teniendo presente en mis oraciones.</p>
-                            <p class="home-letter__farewell">Cuídate mucho, Ingrid.</p>
+                    <div class="christmas">
+                        <div class="christmas__snow" aria-hidden="true"></div>
+                        <h1 id="cap-hero-title">Feliz Navidad, Ingrid</h1>
+                        <div class="christmas__fir">
+                            <img src="assets/abeto.webp" width="1086" height="1448" fetchpriority="high"
+                                alt="Un abeto con lazos rojos, luces doradas y regalos sobre la nieve.">
+                            <div class="christmas__lights" aria-hidden="true"></div>
+                            <button class="christmas__star" id="tree-star" type="button"
+                                aria-label="Iluminar el árbol" aria-pressed="false">
+                                <svg viewBox="0 0 100 96" aria-hidden="true" focusable="false">
+                                    <path fill="#ffcf58" stroke="#fff0a8" stroke-width="2" stroke-linejoin="round"
+                                        d="M50 3 63 34 97 37 71 59 79 92 50 74 21 92 29 59 3 37 37 34Z"/>
+                                    <path fill="#fff9c2" d="M50 3 50 52 37 34ZM97 37 50 52 63 34ZM21 92 50 52 50 74Z"/>
+                                    <path fill="#ea8e26" d="M79 92 50 52 71 59ZM3 37 50 52 29 59Z"/>
+                                    <path fill="#ffed88" d="M3 37 50 52 37 34ZM79 92 50 52 50 74Z"/>
+                                    <path fill="#fffde5" d="M50 22 54 47 83 41 55 54 67 77 50 58 33 77 45 54 17 41 46 47Z"/>
+                                </svg>
+                            </button>
                         </div>
-                    </article>
+                        <label class="christmas__hint" for="tree-star">Toca la estrella</label>
+                        <button class="christmas__snow-switch" type="button" aria-label="Nieve animada" aria-pressed="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path id="snow-axis" d="M12 2V22 M9 4 12 7 15 4 M9 20 12 17 15 20"/>
+                                <use href="#snow-axis" transform="rotate(60 12 12)"/>
+                                <use href="#snow-axis" transform="rotate(120 12 12)"/>
+                            </svg>
+                        </button>
+                    </div>
 
                 <div class="menu-verse-carousel" id="menu-verse-carousel" data-index="0"
                     aria-roledescription="carrusel" aria-label="Versículos bíblicos">

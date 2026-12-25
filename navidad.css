@@ -1,0 +1,376 @@
+/* Portada de Navidad. La copa, las luces y los futuros adornos
+   comparten las coordenadas de la ilustración del abeto. */
+.christmas {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 calc(50% - 50vw) 3rem;
+  height: 100vh;
+  height: 100svh;
+  min-height: 22rem;
+  container-type: size;
+  background: #061740 url("assets/valle.webp") center / cover no-repeat;
+  cursor: default;
+  color: #fff4cf;
+  --tree-bottom: 10%;
+}
+
+.christmas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 81%, #051a4833 89%, #041334de 100%);
+  z-index: -1;
+}
+
+@font-face {
+  font-family: "Navidad Serif";
+  src: local("Georgia"), local("Times New Roman"), local("Times"), local("Roboto"), local("Arial");
+  size-adjust: 76%;
+}
+
+.christmas h1 {
+  position: absolute;
+  top: max(7.2rem, 14.5%);
+  transform: translateY(-50%);
+  width: 100%;
+  margin: 0;
+  padding-inline: 1rem;
+  font-family: "Allura", "Navidad Serif", serif;
+  font-size: clamp(2.25rem, min(10vw, 9.2svh), 6.8rem);
+  font-weight: 400;
+  line-height: 1.12;
+  text-shadow: 0 0 22px #ffca655c, 0 2px 5px #071636;
+}
+
+.christmas__fir {
+  position: absolute;
+  bottom: var(--tree-bottom);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94%, 48svh);
+  width: min(94%, 48cqh);
+  aspect-ratio: 3 / 4;
+}
+
+.christmas__fir::before {
+  content: "";
+  position: absolute;
+  inset: 85% -8% -4%;
+  background: radial-gradient(ellipse, #101634eb 10%, #0b1a45a8 41%, transparent 69%);
+  filter: blur(4px);
+}
+
+.christmas__fir > img {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 5px 5px #03153066);
+}
+
+.christmas button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.christmas button:focus-visible {
+  outline: 2px solid ivory;
+  outline-offset: 5px;
+}
+
+.christmas__star {
+  position: absolute;
+  top: 1%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 20%;
+  aspect-ratio: 1;
+  border: 0;
+  background: transparent;
+}
+
+.christmas__star::before {
+  content: "";
+  position: absolute;
+  inset: -78%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #fff4bd, #ffbc435c 32%, #ffb33317 65%, transparent);
+  animation: christmas-glow 3.5s ease-in-out infinite alternate;
+}
+
+.christmas__star svg {
+  width: 100%;
+  filter: drop-shadow(0 0 7px #ffcc49);
+  transition: transform .45s ease, filter .45s ease;
+}
+
+.christmas__star:is(:hover, :focus-visible) svg {
+  transform: scale(1.09) rotate(6deg);
+}
+
+.christmas__star[aria-pressed="true"] svg {
+  filter: drop-shadow(0 0 10px #ffffa5) brightness(1.18);
+}
+
+.christmas__lights,
+.christmas__snow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.christmas__lights i {
+  position: absolute;
+  translate: -50% -50%;
+  width: 7%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, #fffef0 7%, #ffef9b 12%, #ffb52ebb 23%, #ff981837 53%, transparent);
+  opacity: .7;
+  animation: christmas-glow 2.7s ease-in-out infinite alternate;
+  transition: scale .6s ease, opacity .45s;
+}
+
+.christmas__lights i:nth-child(3n) {
+  animation-duration: 1.9s;
+}
+
+.christmas.is-lit .christmas__lights i {
+  scale: 1.58;
+  opacity: 1;
+  animation: none;
+  transition-delay: var(--delay);
+}
+
+@keyframes christmas-glow {
+  from { opacity: .25; }
+  to { opacity: 1; }
+}
+
+.christmas__snow {
+  z-index: 1;
+  opacity: .86;
+  transition: opacity .45s;
+}
+
+.christmas__snow i {
+  position: absolute;
+  bottom: 100%;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px #fff9;
+  aspect-ratio: 1;
+  animation: christmas-fall linear infinite;
+}
+
+.christmas__snow i:nth-child(6n) {
+  filter: blur(1.5px);
+}
+
+@keyframes christmas-fall {
+  from { transform: translate(0, -1rem); }
+  50% { transform: translate(2rem, 50cqh); }
+  to { transform: translate(-1rem, calc(100cqh + 1rem)); }
+}
+
+.christmas__snow-switch {
+  position: absolute;
+  z-index: 1;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  width: 2.8rem;
+  height: 2.8rem;
+  background: #041a46a6;
+  border: 1px solid #ffefc273;
+}
+
+.christmas__snow-switch svg {
+  width: 1.45rem;
+}
+
+.christmas__snow-switch[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  width: 1.65rem;
+  height: 2px;
+  transform: rotate(-45deg);
+  box-shadow: 0 1px 1px #051638;
+}
+
+.christmas:has(.christmas__snow-switch[aria-pressed="false"]) .christmas__snow {
+  visibility: hidden;
+}
+
+.christmas:has(.christmas__snow-switch[aria-pressed="false"]) .christmas__snow i {
+  animation-play-state: paused;
+}
+
+.christmas__hint {
+  position: absolute;
+  bottom: max(1.15%, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  cursor: pointer;
+  color: #fff3ca;
+  text-shadow: 0 1px 5px #07132a;
+  font: 500 clamp(.67rem, 1.35svh, .85rem) "Montserrat", sans-serif;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.christmas__hint::before,
+.christmas__hint::after {
+  content: "✦";
+  font-size: 1rem;
+}
+
+#menu-view:has(#cap-hero.is-active) .menu-nav {
+  position: absolute;
+}
+
+#menu-view:has(#cap-hero.is-active) :is(.menu-nav__list, .menu-nav__toggle) {
+  background: #071939b8;
+  border-color: #ffeabf55;
+  box-shadow: 0 5px 20px #03133647;
+}
+
+#menu-view:has(#cap-hero.is-active) .menu-nav__link {
+  color: #fff4db;
+  white-space: nowrap;
+}
+
+#menu-view:has(#cap-hero.is-active) .menu-nav__link.is-active {
+  background: #f8e4b5;
+  color: #152446;
+  box-shadow: none;
+}
+
+@media (max-aspect-ratio: 4/3) {
+  .christmas {
+    background-image: url("assets/valle-tablet.webp");
+    background-size: 100% 100%;
+  }
+}
+
+@media (max-aspect-ratio: 2/3) {
+  .christmas {
+    background-image: url("assets/valle-movil.webp");
+    background-size: 100% 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  #menu-view:has(#cap-hero.is-active) .menu-nav {
+    top: calc(.75rem + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    right: calc(.75rem + env(safe-area-inset-right, 0px));
+  }
+
+  #menu-view:has(#cap-hero.is-active) .menu-nav__toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  #menu-view:has(#cap-hero.is-active) .menu-nav__toggle-bar {
+    background: #ffefc9;
+  }
+
+  #menu-view:has(#cap-hero.is-active) .menu-nav__list {
+    order: 1;
+    visibility: hidden;
+  }
+
+  #menu-view:has(#cap-hero.is-active) .menu-nav[data-open="true"] .menu-nav__list {
+    visibility: visible;
+  }
+
+  .christmas {
+    --tree-bottom: 12%;
+  }
+
+  .christmas h1 {
+    top: max(calc(3.8rem + env(safe-area-inset-top)), 13.5%);
+    font-size: min(11vw, 8svh);
+  }
+
+  .christmas__snow-switch {
+    right: max(.8rem, env(safe-area-inset-right));
+    bottom: max(.8rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 370px) {
+  .christmas__hint {
+    gap: .4rem;
+    letter-spacing: .09em;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 730px) {
+  .christmas h1 {
+    top: 6rem;
+    font-size: min(3.4rem, 8svh);
+  }
+
+  .christmas__fir {
+    width: 44cqh;
+  }
+}
+
+@media (max-height: 590px) and (orientation: landscape) {
+  .christmas {
+    --tree-bottom: 6%;
+    background-size: 100% 100%;
+  }
+
+  .christmas__fir {
+    width: 50cqh;
+  }
+
+  .christmas__star {
+    min-width: 44px;
+  }
+
+  .christmas h1 {
+    top: 40%;
+    width: 34%;
+    left: 4%;
+    padding: 0;
+    font-size: min(6.5vw, 10cqh);
+    text-wrap: balance;
+  }
+
+  .christmas__hint {
+    left: 21%;
+    bottom: 5%;
+    font-size: .62rem;
+    gap: .4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas *, .christmas *::before {
+    transition: none !important;
+  }
+
+  .christmas__lights i,
+  .christmas__star::before {
+    animation: none;
+  }
+}
