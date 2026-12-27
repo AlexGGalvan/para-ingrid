@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#112d27">
+  <title>El vestidor de Ingrid</title>
+  <link rel="stylesheet" href="guardarropa.css?v=cena-1">
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="hanger" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2.2m0 0L2.6 17a1 1 0 0 0 .5 2h17.8a1 1 0 0 0 .5-2Z"/></symbol>
+    <symbol id="parcel" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5V13"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M16 5h6m-3-3v6M3 17l4-4 4 4 5-6 5 5"/><circle cx="8" cy="8" r="1.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <main class="room">
+    <nav class="rooms" aria-label="Habitaciones">
+      <a href="index.html" class="pill room-back" aria-label="Volver a la sala"><svg aria-hidden="true"><use href="#back"/></svg><span>Volver a la sala</span><span>Sala</span></a>
+      <a href="cocina.html" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0M2 17h20M4 20h16M12 8V5m-2 0h4"/></svg>Cocina</a>
+    </nav>
+    <button id="orders" class="pill"><svg><use href="#parcel"/></svg>Mis pedidos</button>
+    <header>
+      <p class="eyebrow">Nochevieja</p>
+      <h1>El vestidor <i>de Ingrid</i></h1>
+      <p class="hint">Toca un peluche para abrir su armario</p>
+    </header>
+    <div id="friends"></div>
+  </main>
+  <dialog id="modal" aria-labelledby="title">
+    <button id="close" class="round" aria-label="Cerrar"><svg><use href="#cross"/></svg></button>
+    <button id="return" class="round" aria-label="Volver"><svg><use href="#back"/></svg></button>
+    <div class="sheet">
+      <header class="heading">
+        <p class="eyebrow" id="intro"></p>
+        <h2 id="title"></h2>
+      </header>
+      <section id="closet" hidden>
+        <div class="mirror">
+          <div id="model"></div>
+          <p id="lookName" aria-live="polite"></p>
+        </div>
+        <div class="panel">
+          <div class="labelRow">
+            <h3>Conjuntos</h3>
+            <button id="reset" class="link">Restablecer</button>
+          </div>
+          <div id="sets" class="choices"></div>
+          <div class="labelRow">
+            <h3>Accesorios</h3>
+            <button id="personal" role="switch" aria-checked="false" hidden>
+              <img alt=""><span></span>
+            </button>
+          </div>
+          <div id="pins" class="choices"></div>
+          <div id="adjust" hidden>
+            <label>Tamaño<input id="size" type="range" min="11" max="42" step="1"></label>
+            <button id="move" class="link">Cambiar de lado</button>
+          </div>
+          <p class="tip" id="tip">Elige un adorno para combinarlo con la ropa.</p>
+          <button class="reference" id="custom">
+            <svg><use href="#photo"/></svg>
+            <span><b>Pedir una prenda con Foto</b><small>Manda a Alejandro al tianguis a buscarla</small></span>
+            <span aria-hidden="true">›</span>
+          </button>
+            <small class="sharing">Alejandro podrá ver el conjunto que guardes.</small>
+            <button id="wear" class="primary"><svg><use href="#check"/></svg>Guardar conjunto</button>
+        </div>
+      </section>
+      <form id="request" class="panel" hidden>
+        <p>¿Qué le buscamos? Elige una foto de la prenda que te gustaría.</p>
+        <label class="upload">
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp">
+          <img id="preview" alt="Prenda elegida" hidden>
+          <svg id="photoIcon"><use href="#photo"/></svg>
+          <b id="pick">Elegir foto</b>
+          <small>JPG, PNG o WebP · Hasta 8 MB</small>
+        </label>
+        <button type="button" class="link" id="remove" hidden>Quitar foto</button>
+        <label>Tipo de prenda<select id="slot"></select></label>
+        <label>Detalles <small>(opcional)</small><textarea id="notes" maxlength="500" rows="2" placeholder="Me encantaría en verde, con botones dorados…"></textarea></label>
+        <p class="tip">Al hacer el pedido, Alejandro recibirá la foto y los detalles en privado.</p>
+        <div class="actions">
+          <button class="secondary" id="draft" type="button">Guardar borrador</button>
+          <button class="primary" id="submit">Hacer pedido</button>
+        </div>
+      </form>
+      <section id="history" class="panel" hidden>
+        <h3>Borradores</h3>
+        <p class="tip">Tus ideas se quedan aquí hasta que hagas el pedido.</p>
+        <div id="drafts"></div>
+        <h3>Pedidos enviados</h3>
+        <p class="tip">Aquí aparecen los pedidos de este navegador.</p>
+        <div id="sent"></div>
+      </section>
+      <section id="receipt" class="panel" hidden>
+        <img id="courier" alt="Alejandro, el repartidor">
+        <p>Alejandro ya va de camino al tianguis con tu foto.</p>
+        <p>Va a paso de perezoso, ¡pero va! 🦥</p>
+        <button id="seeOrders" class="primary">Ver mis pedidos</button>
+      </section>
+      <p id="error" role="alert" hidden></p>
+    </div>
+  </dialog>
+  <div id="notice" role="status"></div>
+  <script src="nochevieja.js?v=1"></script>
+  <script src="guardarropa.js?v=cena-1"></script>
+</body>
+</html>

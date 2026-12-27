@@ -56,9 +56,7 @@
   const detail = viewer.querySelector("#gift-detail");
 
   function showGift(image) {
-    const name = image.dataset.name;
-    title.textContent = name || image.alt;
-    title.classList.toggle("gift-view__name", Boolean(name));
+    title.textContent = image.alt;
     subtitle.textContent = image.dataset.detail || "";
     detail.textContent = image.dataset.note;
     const copy = image.cloneNode();
@@ -71,19 +69,6 @@
   const gifts = scene.querySelectorAll(".gift");
   gifts.forEach(gift => {
     gift.addEventListener("click", () => showGift(gift.querySelector("img")));
-  });
-
-  // Es opcional y no forma parte de las pistas ni de la despedida.
-  const panda = scene.querySelector(".christmas__panda");
-  panda.addEventListener("click", async () => {
-    if (panda.classList.contains("is-peeking")) return;
-    const image = panda.querySelector("img");
-    if (!motion.matches) {
-      panda.classList.add("is-peeking");
-      await Promise.allSettled(image.getAnimations().map(animation => animation.finished));
-      panda.classList.remove("is-peeking");
-    }
-    if (panda.getClientRects().length && !scene.querySelector("dialog[open]")) showGift(image);
   });
 
   envelope.addEventListener("click", () => {
@@ -203,14 +188,14 @@
   function setSnow(enabled) {
     snowSwitch.setAttribute("aria-pressed", String(enabled));
     if (!enabled || snow.childElementCount) return;
-    const count = Math.min(110, Math.max(45, Math.round(window.innerWidth / 10)));
+    const count = Math.min(40, Math.max(14, Math.round(snow.clientWidth / 5)));
     for (let i = 0; i < count; i++) {
       const flake = document.createElement("i");
       const duration = 9 + Math.random() * 18;
       flake.style.animationDuration = duration + "s";
       flake.style.animationDelay = -Math.random() * duration + "s";
       flake.style.left = Math.random() * 100 + "%";
-      flake.style.width = 1 + 5 * (27 - duration) / 18 + "px";
+      flake.style.width = 1 + 2 * (27 - duration) / 18 + "px";
       flake.style.opacity = 0.28 + Math.random() * 0.6;
       snow.append(flake);
     }

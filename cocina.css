@@ -1,0 +1,417 @@
+* { box-sizing: border-box }
+:root {
+  color: #fff2d1;
+  background: #0f2119;
+  font: 16px/1.25 Georgia, serif;
+}
+body, h1, h2, p { margin: 0 }
+[hidden] { display: none !important }
+button, a {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 3px solid #ffe9a1; outline-offset: 3px }
+svg {
+  width: 1.35em;
+  height: 1.35em;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Las medidas de la puerta y de la barra corresponden a cada ilustración. */
+.kitchen {
+  --scene: url('assets/cocina/cocina.webp');
+  --x: 12.65cqw;
+  --y: 21.4cqh;
+  --w: 14.65cqw;
+  --h: 41.3cqh;
+  --wood: 62.7cqh;
+  --depth: 24cqh;
+  height: 100vh;
+  height: 100svh;
+  min-height: 320px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: size;
+  background: var(--scene) center / 100% 100% no-repeat;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  inset: 2cqh 2.5% auto;
+  text-align: center;
+}
+h1, .note {
+  font-family: Allura, 'Palatino Linotype', Georgia, serif;
+  font-weight: 400;
+}
+h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65%;
+  font-size: min(5cqw, 7.5cqh);
+  text-shadow: 0 2px 5px #071a11, 0 0 16px #f4ba6744;
+}
+.pill, #close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  background: #102e28f5;
+  border: solid 1px #efcb88;
+  border-radius: 32px;
+  padding: .65em 1.1em;
+  min-height: 44px;
+  font: 600 clamp(.8rem, 1.8cqh, 1rem)/1.2 system-ui, sans-serif;
+  box-shadow: 0 4px 12px #200f0770, inset 0 0 0 3px #102d28, inset 0 0 0 4px #eedeac4d;
+}
+.pill svg, #close { color: #ffdc96 }
+.actions {
+  position: absolute;
+  inset: calc(var(--wood) + var(--depth) + 1cqh) 0 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content);
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem .8rem;
+  padding-inline: 2%;
+}
+#toggle {
+  color: #173325;
+  background: linear-gradient(#fff0c2,#edbf75);
+  border-color: #fff4cf;
+  box-shadow: 0 4px 14px #230e0888, inset 0 0 0 3px #f6d798, inset 0 0 0 4px #95602170;
+  padding-inline: 1.5em;
+  font-size: clamp(.92rem, 2cqh, 1.1rem);
+  font-weight: 700;
+}
+#toggle svg { color: inherit }
+#tip {
+  grid-column: 1 / -1;
+  font: 500 clamp(.74rem, 1.6cqh, 1rem)/1.2 system-ui, sans-serif;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 1px 4px black;
+}
+#craving { max-width: 22rem; text-wrap: balance }
+#craving svg { flex-shrink: 0 }
+#shopping {
+  width: min(92vw, 26rem);
+  max-height: 94dvh;
+  border: 2px solid #dbaa5e;
+  border-radius: 1.5rem;
+  padding: 2.6rem 1.4rem 1.45rem;
+  text-align: center;
+  background: linear-gradient(145deg, #fff8e5, #f8e7c5);
+  color: #163e32;
+  box-shadow: 0 1rem 5rem #160a06a1;
+}
+#shopping::backdrop { background: #081912b5; backdrop-filter: blur(4px) }
+#shopping h2 { font-size: clamp(1.5rem, 6vw, 2rem); margin-bottom: .85rem }
+#shopping .pill { color: #fff2d1 }
+#shopping label, #receipt p { display: block; font: 500 .98rem/1.4 system-ui, sans-serif; text-wrap: balance }
+#dish {
+  resize: vertical;
+  display: block;
+  width: 100%;
+  padding: .8rem;
+  border: 1px solid #b79058;
+  border-radius: .85rem;
+  margin: 1rem 0;
+  font: 1rem/1.4 system-ui, sans-serif;
+  background: #fffdf6;
+  color: #163e32;
+}
+#dismiss { position: absolute; right: .3rem; top: .12rem; width: 44px; height: 44px; font-size: 1.8rem }
+#shopping :focus-visible { outline-color: #996628; outline-offset: 1px }
+#shopping :disabled { opacity: .65; cursor: progress }
+#problem { font: .9rem/1.35 system-ui, sans-serif; color: #8d2618; margin-bottom: .8rem }
+#receipt img { width: 36%; max-height: 25svh; object-fit: contain }
+#sentDish { display: block; margin: .45rem 0 1.2rem; font-size: 1.25rem; overflow-wrap: anywhere; white-space: pre-wrap }
+#notice { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+
+/* La puerta gira sobre la bisagra derecha. Detrás quedan los estantes iluminados. */
+#fridge {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  border-radius: 22% 22% 2% 2% / 12% 12% 2% 2%;
+  perspective: 80cqw;
+}
+#fridge[aria-expanded=true] {
+  border: none;
+  background: #f5d390 url('assets/cocina/refri.webp') center / 100% 100% no-repeat;
+  box-shadow: inset 0 0 0 3px #d1af79, inset 0 0 1em #4e2406a1;
+}
+.door {
+  position: absolute;
+  inset: 0;
+  background: var(--scene) calc(-1 * var(--x)) calc(-1 * var(--y)) / 100cqw 100cqh no-repeat;
+  transform-origin: right center;
+  backface-visibility: hidden;
+  border-radius: inherit;
+}
+#fridge[aria-expanded=true] .door { transform: rotateY(100deg) }
+.note {
+  position: absolute;
+  top: 16%;
+  left: 30%;
+  width: 53%;
+  padding: .5em 0 .3em;
+  background: linear-gradient(155deg, #ffefc1, #fff9dd 75%, #efd197);
+  color: #4b321d;
+  line-height: .92;
+  font-size: min(2.3cqw, 4.1cqh);
+  rotate: 7deg;
+  box-shadow: .07em .14em .18em #64350359;
+}
+.note::before {
+  content: '';
+  position: absolute;
+  top: -.18em;
+  left: 43%;
+  width: .46em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ffae88, #b8230d 38%, #680e04 80%);
+  box-shadow: 0 .08em .08em #48150788;
+}
+.door::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  top: 42%;
+  width: max(18px, 12%);
+  aspect-ratio: 1;
+  background: #fff6b2;
+  clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0 50%, 38% 37%);
+}
+
+/* El interior se amplía junto al refri sin ocultar la barra. */
+#inside {
+  position: absolute;
+  inset: 11cqh auto auto 30%;
+  width: min(60cqw, 90cqh);
+  height: calc(var(--wood) - 12cqh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #163c35;
+  background: #fff2d6;
+  border: 2px solid #edc586;
+  border-radius: min(2rem, 4cqh);
+  padding: 0 clamp(6px, 1.5cqh, 16px) clamp(7px, 1.6cqh, 16px);
+  box-shadow: inset 0 0 0 3px #fff9e9, inset 0 -3px 9px #9451259c, 0 8px 30px #1a0d07a3;
+}
+.rim {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(48px, 6.3cqh, 75px);
+  position: relative;
+}
+h2 { font: italic 400 clamp(1.14rem, 3.4cqh, 2rem)/1.15 Georgia, serif }
+#close {
+  position: absolute;
+  right: 0;
+  min-height: 40px;
+  width: 40px;
+  padding: 0;
+}
+#shelves {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  min-height: 0;
+  border-radius: .9rem;
+  overflow: hidden;
+  border: 1px solid #a98a52;
+  background: linear-gradient(90deg, #b5c9c0, #fffef0 18%, #fffcee 82%, #b5c9c0);
+}
+#shelves button {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: .15rem .18rem .38rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .15em;
+  text-wrap: balance;
+  font: 650 clamp(.72rem, 1.7cqh, .96rem)/1.1 system-ui, sans-serif;
+  background: linear-gradient(#657f734d, transparent 24%, transparent 85%, #859f976b);
+  box-shadow: inset 0 -2px 0 #70948d, inset 0 -5px 0 #f9ffff;
+}
+#shelves button:focus-visible { outline-color: #234733; outline-offset: -4px }
+#shelves button[aria-pressed=true] { background-color: #ccdfbc }
+#shelves button[aria-pressed=true]::after {
+  content: '✓';
+  position: absolute;
+  top: 8%;
+  right: 7%;
+  display: grid;
+  place-items: center;
+  background: #1b513b;
+  color: #ffefba;
+  width: 1.55em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #20391f55;
+}
+.plate {
+  display: block;
+  background: url('assets/cocina/platos.webp') no-repeat;
+  background-size: 300% 300%;
+  aspect-ratio: 3/2;
+  filter: drop-shadow(0 .22em .12em #37140773);
+}
+#shelves .plate { height: 68%; min-height: 0; max-width: 98% }
+/* Un máximo de cinco por fila y la última siempre centrada. */
+#counter {
+  --columns: 1;
+  --rows: 1;
+  --plate-width: calc(1.46 * var(--depth) / var(--rows));
+  position: absolute;
+  top: var(--wood);
+  height: var(--depth);
+  width: min(82cqw, var(--columns) * var(--plate-width));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+}
+#counter button {
+  width: calc(100% / var(--columns) - .1px);
+  aspect-ratio: 3/2;
+  border-radius: 50%;
+  filter: drop-shadow(0 .4em .3em #3815066b);
+}
+#counter .plate { width: 100% }
+#counter[data-count="2"] { --columns: 2 }
+#counter[data-count="3"] { --columns: 3 }
+#counter[data-count="4"] { --columns: 4 }
+#counter[data-count="5"] { --columns: 5 }
+#counter[data-count="6"] { --columns: 3; --rows: 2 }
+#counter:is([data-count="7"], [data-count="8"]) { --columns: 4; --rows: 2 }
+#counter[data-count="9"] { --columns: 5; --rows: 2 }
+
+@media (max-aspect-ratio: 4/3) {
+  .kitchen {
+    --scene: url('assets/cocina/cocina-tablet.webp');
+    --x: 11.15cqw;
+    --y: 31.2cqh;
+    --w: 16.8cqw;
+    --h: 29.4cqh;
+    --wood: 60.7cqh;
+    --depth: 22.8cqh;
+  }
+  h1 { top: 7cqh; width: 100%; font-size: min(7.4cqw, 7cqh) }
+  #inside { top: 9cqh; height: 51cqh; width: 68%; }
+  .kitchen:has(#inside:not([hidden])) h1 { visibility: hidden }
+  #counter[data-count="5"] { --columns: 3; --rows: 2 }
+  .actions { gap: .4rem }
+}
+@media (max-aspect-ratio: 7/10) {
+  .kitchen {
+    --scene: url('assets/cocina/cocina-movil.webp');
+    --x: 9.65cqw;
+    --y: 33.55cqh;
+    --w: 19.6cqw;
+    --h: 25.9cqh;
+    --wood: 59.5cqh;
+    --depth: 24.4cqh;
+  }
+  .note { font-size: 3.5cqw }
+  .door::after { left: 3%; top: 36% }
+  h1 { top: 10cqh; font-size: 9.5cqw; line-height: 1.1 }
+  #counter[data-count="1"] { max-width: 57cqw }
+  #counter:is([data-count="3"], [data-count="4"]) { --columns: 2; --rows: 2 }
+  #counter:is([data-count="7"], [data-count="8"], [data-count="9"]) { --columns: 3; --rows: 3 }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .kitchen { min-height: 560px }
+  #inside { inset: max(62px, 9cqh) 3% auto; width: auto; height: calc(var(--wood) - max(68px, 10cqh)) }
+  #shelves button { font-size: clamp(.68rem, 3.2cqw, .85rem) }
+  #shelves .plate { height: min(68%, 17cqw) }
+  .actions { gap: .35rem }
+  #toggle, #craving { padding: .45rem .6rem; font-size: clamp(.72rem,3.1vw,.88rem); min-height: 46px; gap: .3rem }
+  #toggle { white-space: nowrap }
+  #craving { max-width: 16rem; border-radius: 1.1rem }
+  #tip { font-size: clamp(.68rem, 2.95vw, .8rem) }
+}
+@media (max-width: 359px) {
+  #craving svg { display: none }
+}
+@media (min-width: 360px) and (max-width: 680px) and (orientation: portrait) {
+  #inside { left: 30.5%; right: 1.5%; padding-inline: 5px }
+  #shelves button { font-size: clamp(.68rem, 2.8cqw, .84rem) }
+  #shelves .plate { height: min(65%, 13cqw) }
+  h2 { font-size: 4.45cqw; margin-right: 30px }
+}
+@media (orientation: landscape) and (max-height: 570px) {
+  #counter { height: calc(var(--depth) - 12px); --plate-width: calc(1.46 * (var(--depth) - 12px) / var(--rows)) }
+  header { top: 1cqh }
+  h1 { font-size: min(4.8cqw, 7cqh); top: 0 }
+  #inside { width: min(66cqw, 132cqh); top: 13cqh; height: calc(var(--wood) - 14cqh) }
+  .rim { min-height: 0; position: static }
+  #close { right: .2rem; top: .15rem; z-index: 1; width: 36px; min-height: 36px }
+  h2 { display: none }
+  #shelves { margin-top: 6px; margin-right: 34px }
+  #shelves button { flex-direction: row; font-size: .67rem; padding: 0 .1rem .2rem }
+  #shelves .plate { flex-shrink: 0; width: min(42%, 16cqh); height: auto }
+  #shelves button[aria-pressed=true]::after { top: 0; left: 0; right: auto }
+  .actions { inset: auto 0 .4cqh; gap: .5rem }
+  .pill, #toggle { font-size: .8rem; min-height: 40px; padding: .45rem .8rem }
+  #craving { max-width: 18rem; font-size: .7rem; padding-block: .2rem }
+  #tip { position: absolute; bottom: 100%; width: 100%; font-size: .7rem; text-shadow: 0 0 4px #240b02, 0 1px 2px black }
+}
+@media (hover:hover) {
+  .pill:hover, #close:hover { filter: brightness(1.2) }
+  #fridge:hover .door { filter: brightness(1.08) }
+  #shelves button:hover { background-color: #e5efcf }
+  #counter button:hover { transform: translateY(-4%) scale(1.04) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .door { transition: transform .45s ease-in-out }
+  .door::after { animation: glint 2.3s ease-in-out infinite }
+  #inside { animation: open .34s ease-out both; transform-origin: 0 65% }
+  #counter button { animation: serve .35s ease-out backwards }
+}
+@media (max-width: 610px) and (orientation: landscape) and (max-height: 570px) {
+  #shelves .plate { width: 32% }
+  #shelves button { font-size: .62rem }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 359px) and (orientation: portrait) {
+  #inside { animation-delay: .28s }
+}
+@keyframes glint {
+  0%, 100% { scale: .65; opacity: .7 }
+  45% { scale: 1.15; rotate: 90deg }
+}
+@keyframes open {
+  from { opacity: 0; transform: scale(.75) }
+}
+@keyframes serve {
+  from { opacity: 0; translate: 0 -25%; scale: .65 }
+}

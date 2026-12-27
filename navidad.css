@@ -1,5 +1,6 @@
-/* Portada de Navidad. La copa, las luces y los regalos
-   comparten las coordenadas de la ilustración del abeto. */
+/* El árbol y los regalos comparten el mismo punto de apoyo en el suelo. */
+#cap-hero.is-active { animation: none; }
+
 .christmas {
   position: relative;
   isolation: isolate;
@@ -9,19 +10,41 @@
   height: 100svh;
   min-height: 22rem;
   container-type: size;
-  background: #061740 url("assets/valle.webp") center / cover no-repeat;
+  background: #10291f url("assets/sala.webp") center / 100% 100% no-repeat;
   cursor: default;
   color: #fff4cf;
-  --tree-bottom: 10%;
+  --tree-center: 34cqw;
+  --tree-bottom: 30%;
+  --fire-x: 88%;
+  --fire-y: 54%;
 }
 
+.christmas::before,
 .christmas::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(transparent 81%, #051a4833 89%, #041334de 100%);
   z-index: -1;
+}
+
+.christmas::before {
+  background: radial-gradient(ellipse 14% 25% at var(--fire-x) var(--fire-y), #ffbd516b, transparent);
+  mix-blend-mode: screen;
+}
+
+.christmas::after {
+  background: linear-gradient(transparent 78%, #210e0961 93%, #1c1009a8);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .christmas::before { animation: fireplace 2.7s ease-in-out infinite alternate; }
+}
+
+@keyframes fireplace {
+  0%, 64% { opacity: .28; }
+  32%, 81% { opacity: .74; }
+  41%, 100% { opacity: .5; }
 }
 
 @font-face {
@@ -33,7 +56,7 @@
 .christmas h1,
 .christmas__verse {
   position: absolute;
-  top: max(7.2rem, 14.5%);
+  top: max(7.2rem, 15.5%);
   transform: translateY(-50%);
   width: 100%;
   margin: 0;
@@ -44,10 +67,11 @@
 
 .christmas h1 {
   font-family: "Allura", "Navidad Serif", serif;
-  font-size: clamp(2.25rem, min(10vw, 9.2svh), 6.8rem);
+  font-size: clamp(2.25rem, min(7vw, 9.2svh), 6.8rem);
   font-weight: 400;
-  line-height: 1.12;
-  text-shadow: 0 0 22px #ffca655c, 0 2px 5px #071636;
+  line-height: 1;
+  text-wrap: balance;
+  text-shadow: 0 0 22px #ffca655c, 0 2px 5px #071b11;
   transition: opacity .4s;
 }
 
@@ -60,7 +84,7 @@
   font: 600 clamp(1.1rem, min(5.4vw, 3.5cqh), 2rem)/1.15 "Cormorant Garamond", Georgia, serif;
   color: #fff9e7;
   text-wrap: balance;
-  text-shadow: 0 2px 5px #031334, 0 0 12px #061740;
+  text-shadow: 0 2px 5px #0d1a11, 0 0 12px #0b2117;
 }
 
 .christmas__verse cite {
@@ -118,7 +142,7 @@
   transform: translate(-50%, -50%);
   width: min(88vw, 22rem);
   padding: .7em 1em;
-  background: linear-gradient(135deg, #102f5af5, #041533f5);
+  background: linear-gradient(135deg, #234c3df5, #0b281ff5);
   box-shadow: 0 6px 30px #04143366;
   border: 1px solid #ffe7a572;
   border-radius: 1rem;
@@ -132,7 +156,7 @@
 @media (min-aspect-ratio: 3/2), (orientation: landscape) and (max-height: 590px) {
   .christmas__prayer {
     top: 35%;
-    left: calc(50% + 47vw);
+    left: 74%;
     transform: translate(-100%, -50%);
     width: min(30vw, 22rem);
   }
@@ -141,19 +165,19 @@
 .christmas__fir {
   position: absolute;
   bottom: var(--tree-bottom);
-  left: 50%;
+  left: var(--tree-center);
   transform: translateX(-50%);
-  width: min(94%, 48svh);
-  width: min(94%, 48cqh);
+  width: min(62vw, 31svh);
+  width: min(62vw, 31cqh);
   aspect-ratio: 3 / 4;
 }
 
 .christmas__fir::before {
   content: "";
   position: absolute;
-  inset: 85% -20% -8%;
-  background: radial-gradient(ellipse, #101634eb 10%, #0b1a45a8 41%, transparent 69%);
-  filter: blur(4px);
+  inset: 87% -8% -1%;
+  background: radial-gradient(ellipse, #190905ed 4%, #290f0899 38%, transparent 69%);
+  filter: blur(2px);
 }
 
 .christmas__fir > img {
@@ -164,7 +188,7 @@
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
-  filter: drop-shadow(0 5px 5px #03153066);
+  filter: brightness(.95) drop-shadow(4px 6px 6px #210e0994);
 }
 
 .christmas button {
@@ -182,50 +206,13 @@
   outline-offset: 5px;
 }
 
-/* La propia rama nevada cubre al pandita. El área táctil incluye las orejas. */
-.christmas .christmas__panda {
-  position: absolute;
-  left: 14.5%;
-  top: 52%;
-  translate: -50% -50%;
-  width: 14%;
-  min-width: 44px;
-  aspect-ratio: 1;
-  border: 0;
-  background: none;
-}
-
-.christmas__panda img {
-  width: 100%;
-  max-width: max(32px, 6.6cqh);
-  translate: 0 26%;
-  rotate: -12deg;
-  clip-path: inset(0 0 48%);
-  filter: drop-shadow(0 2px 2px #04163888);
-  pointer-events: none;
-}
-
-.christmas__panda:focus-visible,
-.christmas__panda.is-peeking {
-  z-index: 1;
-}
-
-.christmas__panda.is-peeking img {
-  animation: panda-peek .65s ease-out both;
-}
-
-@keyframes panda-peek {
-  0% { clip-path: inset(0 0 60%); }
-  60% { transform: translate(-12%, -42%) scale(1.22) rotate(13deg); }
-  85%, 100% { transform: translate(-10%, -32%) scale(1.18) rotate(6deg); clip-path: inset(0); }
-}
-
 .christmas__star {
   position: absolute;
   top: 1%;
   left: 50%;
   translate: -50% -50%;
   width: 20%;
+  min-width: 44px;
   aspect-ratio: 1;
   border: 0;
   background: transparent;
@@ -315,43 +302,42 @@
   80%  { background-position: 100% 100%; translate: 0 9%; }
 }
 
+/* La paloma gira antes de la ventana, según la distancia del árbol al borde. */
 @keyframes dove-flight {
   0%, 100% { transform: none; }
-  6%  { transform: translate(-6cqw,-4cqh) rotate(14deg); }
-  13% { transform: translate(-17cqw,-9cqh) rotate(11deg) scale(.95); }
-  20% { transform: translate(-29cqw,-12cqh) rotate(5deg) scale(.9); }
-  27% { transform: translate(-40cqw,-12.4cqh) scale(.83); }
-  34% { transform: translate(-48cqw,-11cqh) rotate(-13deg) scale(.76); }
-  39% { transform: translate(-51cqw,-8cqh) rotate(-24deg) scale(.64,.75); }
-  43% { transform: translate(-52cqw,-5cqh) scale(.36,.76); }
-  46% { transform: translate(-51cqw,-3cqh) scale(-.55,.78); }
-  51% { transform: translate(-46cqw,-2cqh) scale(-.82,.82); }
-  58% { transform: translate(-35cqw,-4cqh) rotate(-8deg) scale(-.87,.87); }
-  68% { transform: translate(-16cqw,-10cqh) rotate(-8deg) scale(-.94,.94); }
-  75% { transform: translate(-3cqw,-12cqh) rotate(-2deg) scale(-.95,.95); }
+  6%  { transform: translate(calc(-.12 * var(--tree-center)),-4cqh) rotate(14deg); }
+  13% { transform: translate(calc(-.33 * var(--tree-center)),-9cqh) rotate(11deg) scale(.95); }
+  20% { transform: translate(calc(-.56 * var(--tree-center)),-12cqh) rotate(5deg) scale(.9); }
+  27% { transform: translate(calc(-.77 * var(--tree-center)),-12.4cqh) scale(.83); }
+  34% { transform: translate(calc(-.92 * var(--tree-center)),-11cqh) rotate(-13deg) scale(.76); }
+  39% { transform: translate(calc(-.98 * var(--tree-center)),-8cqh) rotate(-24deg) scale(.64,.75); }
+  43% { transform: translate(calc(-1 * var(--tree-center)),-5cqh) scale(.36,.76); }
+  46% { transform: translate(calc(-.98 * var(--tree-center)),-3cqh) scale(-.55,.78); }
+  51% { transform: translate(calc(-.88 * var(--tree-center)),-2cqh) scale(-.82,.82); }
+  58% { transform: translate(calc(-.67 * var(--tree-center)),-4cqh) rotate(-8deg) scale(-.87,.87); }
+  68% { transform: translate(calc(-.31 * var(--tree-center)),-10cqh) rotate(-8deg) scale(-.94,.94); }
+  75% { transform: translate(calc(-.06 * var(--tree-center)),-12cqh) rotate(-2deg) scale(-.95,.95); }
   81% { transform: translate(5cqw,-11cqh) rotate(9deg) scale(-.95,.95); }
   87% { transform: translate(9cqw,-8cqh) rotate(22deg) scale(-.55,.98); }
   91% { transform: translate(9cqw,-5cqh) rotate(-20deg) scale(.65,1); }
   96% { transform: translate(4cqw,-2cqh) rotate(-10deg); }
 }
 
-/* Los peluches se sientan detrás de los regalos más pequeños. */
 .christmas__gifts {
   display: block;
   position: absolute;
-  left: 50%;
-  bottom: -1.5%;
-  translate: -50% 0;
-  width: min(119%, 94vw);
-  aspect-ratio: 3.2;
+  left: var(--tree-center);
+  bottom: var(--tree-bottom);
+  translate: -50% 46%;
+  width: min(74cqw, max(40cqh, 17rem));
+  aspect-ratio: 4.5;
   pointer-events: none;
 }
 
 .christmas .gift,
 .christmas .christmas__envelope {
   position: absolute;
-  bottom: 23%;
-  width: 26%;
+  bottom: 0;
   left: var(--x);
   translate: -50% 0;
   rotate: var(--tilt, 0deg);
@@ -361,7 +347,7 @@
   pointer-events: auto;
   transform-origin: bottom;
   transition: transform .24s ease, filter .24s ease;
-  filter: drop-shadow(0 3px 3px #08122aab);
+  filter: drop-shadow(0 3px 3px #210806b8);
 }
 
 .gift img {
@@ -371,29 +357,18 @@
   -webkit-user-drag: none;
 }
 
-.gift--elephant { --x: 16%; --tilt: -4deg; }
-.gift--elephant img { transform: scaleX(-1); }
-.gift--panda { --x: 39.5%; }
-.gift--sloth { --x: 61%; --tilt: 2deg; }
-.christmas .gift--penguin {
-  --x: 83%;
-  --tilt: 5deg;
-  bottom: 29%;
-  width: 25%;
-}
-
 .christmas .gift--bouquet {
-  --x: 110%;
+  --x: 68.5%;
   --tilt: 8deg;
-  width: 31%;
-  bottom: -6%;
+  width: 25%;
+  bottom: 3%;
 }
 
 .christmas .gift--album {
-  --x: 10.5%;
+  --x: 9%;
   --tilt: -7deg;
-  width: 17.5%;
-  bottom: 4%;
+  width: 16%;
+  bottom: 18%;
 }
 
 .gift--album img {
@@ -402,16 +377,15 @@
 }
 
 .christmas .gift--ice {
-  --x: 60%;
-  width: 23%;
-  bottom: -6%;
+  --x: 46%;
+  width: 20%;
+  bottom: 8%;
 }
 
 .christmas .christmas__envelope {
-  --x: 33%;
+  --x: 27%;
   --tilt: -8deg;
-  bottom: -6%;
-  width: 21%;
+  width: 18%;
   min-height: 44px;
   border-radius: 5px;
 }
@@ -422,19 +396,11 @@
 }
 
 .christmas .gift--gacha {
-  --x: 93%;
+  --x: 91%;
   --tilt: 3deg;
-  width: 17%;
-  bottom: -4%;
+  width: 16%;
+  bottom: 13%;
   aspect-ratio: 64 / 72;
-}
-
-@media (max-aspect-ratio: 1/1) {
-  .christmas .gift--album { --x: 9%; width: 16%; }
-  .christmas .christmas__envelope { --x: 27%; width: 18%; }
-  .christmas .gift--ice { --x: 46%; width: 20%; }
-  .christmas .gift--bouquet { --x: 68.5%; width: 25%; }
-  .christmas .gift--gacha { --x: 91%; width: 16%; }
 }
 
 /* Silueta de la cajita en la fotografía original de 1000 × 1000. */
@@ -471,7 +437,7 @@ html:has(.christmas dialog[open]) {
   padding: 2.5rem clamp(1.1rem, 5vw, 2rem) 1.65rem;
   border: 1px solid #ffe9ac85;
   border-radius: 1.5rem;
-  background: radial-gradient(ellipse at 50% 38%, #294c83, #0c2451 62%, #061331);
+  background: radial-gradient(ellipse at 50% 38%, #3e6953, #173d31 62%, #0b291e);
   color: #fff1c4;
   text-align: center;
   box-shadow: 0 1rem 5rem #0007;
@@ -479,7 +445,7 @@ html:has(.christmas dialog[open]) {
 }
 
 .christmas dialog::backdrop {
-  background: #020b25b8;
+  background: #03150fb8;
   backdrop-filter: blur(6px);
 }
 
@@ -488,7 +454,7 @@ html:has(.christmas dialog[open]) {
   right: .55rem;
   top: .55rem;
   border: 1px solid #ffeabb55;
-  background: #07193988;
+  background: #112f2388;
   width: 44px;
   height: 44px;
   font: 1.7rem/1 Georgia, serif;
@@ -521,10 +487,6 @@ html:has(.christmas dialog[open]) {
   font-size: clamp(1.8rem, 7vw, 2.25rem);
   font-weight: 600;
   line-height: 1.1;
-}
-
-.gift-view .gift-view__name {
-  font: 400 clamp(2.8rem, 12vw, 4rem)/1 "Allura", "Navidad Serif", serif;
 }
 
 .gift-view__subtitle:not(:empty) {
@@ -563,12 +525,11 @@ html:has(.christmas dialog[open]) {
   .gift-view form { display: contents; }
   .gift-view__art { width: 100%; }
   .gift-view h2 { margin-top: 0; }
-  .gift-view .gift-view__name { font-size: 2.8rem; }
 }
 
 /* La estrella cruza el cielo antes de que se lea la despedida. */
 #menu-view:has(.christmas-farewell[open]) .menu-nav,
-.christmas:has(.christmas-farewell[open]) :is(h1, .christmas__verse, .christmas__hint, .christmas__prayer, .christmas__snow-switch) {
+.christmas:has(.christmas-farewell[open]) :is(h1, .christmas__verse, .christmas__actions, .christmas__prayer, .christmas__snow-switch) {
   visibility: hidden;
 }
 
@@ -824,7 +785,9 @@ html:has(.christmas dialog[open]) {
 }
 
 .christmas__snow {
-  z-index: 1;
+  z-index: -1;
+  inset: 3% 81% 48% 5%;
+  clip-path: polygon(49% 0, 80% 7%, 100% 27%, 100% 100%, 69% 100%, 58% 86%, 0 80%, 43% 10%);
   opacity: .86;
   transition: opacity .45s;
 }
@@ -845,8 +808,8 @@ html:has(.christmas dialog[open]) {
 
 @keyframes christmas-fall {
   from { transform: translate(0, -1rem); }
-  50% { transform: translate(2rem, 50cqh); }
-  to { transform: translate(-1rem, calc(100cqh + 1rem)); }
+  50% { transform: translate(.6rem, 25cqh); }
+  to { transform: translate(-.3rem, calc(50cqh + 1rem)); }
 }
 
 .christmas__snow-switch {
@@ -856,7 +819,7 @@ html:has(.christmas dialog[open]) {
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   width: 2.8rem;
   height: 2.8rem;
-  background: #041a46a6;
+  background: #0b291fdf;
   border: 1px solid #ffefc273;
 }
 
@@ -882,27 +845,51 @@ html:has(.christmas dialog[open]) {
   animation-play-state: paused;
 }
 
-.christmas .christmas__hint {
+.christmas__actions {
   position: absolute;
-  bottom: 1.1%;
-  left: 50%;
-  transform: translateX(-50%);
-  min-height: 42px;
-  padding: .55rem 1rem;
-  border: 1px solid #ffe6ac70;
-  border-radius: 2rem;
-  background: #061b43d1;
+  bottom: max(2%, env(safe-area-inset-bottom));
+  inset-inline: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .65rem;
-  cursor: pointer;
-  color: #fff3ca;
-  text-shadow: 0 1px 5px #07132a;
-  font: 600 clamp(.9rem, 1.7svh, 1rem)/1.3 system-ui, sans-serif;
-  white-space: nowrap;
+  gap: .8rem;
+  pointer-events: none;
 }
 
+.christmas .christmas__hint,
+.christmas__room {
+  pointer-events: auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: .65rem 1.25rem;
+  border-radius: 2rem;
+  border: 1px solid #efca86;
+  box-shadow: 0 4px 12px #24100873;
+  gap: .65rem;
+  cursor: pointer;
+  font: 600 clamp(.9rem, 1.7svh, 1rem)/1.3 system-ui, sans-serif;
+}
+
+.christmas .christmas__hint {
+  background: #0d3027ed;
+  color: #fff3ca;
+}
+
+.christmas__room {
+  background: linear-gradient(#ffedbc, #edc076);
+  color: #162c1d;
+  border-color: #fff3cc;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px #341b0999, inset 0 0 0 3px #f6d798, inset 0 0 0 4px #95602170;
+}
+
+.christmas__room svg { width: 1.4rem; }
+.christmas__room svg:last-child { width: 1rem; }
+.christmas__room:focus-visible { outline: 2px solid ivory; outline-offset: 4px; }
+.christmas__room:is(:hover, :focus-visible) { filter: brightness(1.1); }
 .christmas .christmas__hint[hidden] { display: none; }
 .christmas__hint svg { width: 1.25rem; flex-shrink: 0; }
 
@@ -941,7 +928,7 @@ html:has(.christmas dialog[open]) {
 }
 
 #menu-view:has(#cap-hero.is-active) :is(.menu-nav__list, .menu-nav__toggle) {
-  background: #071939b8;
+  background: #0f2c23e0;
   border-color: #ffeabf55;
   box-shadow: 0 5px 20px #03133647;
 }
@@ -953,21 +940,33 @@ html:has(.christmas dialog[open]) {
 
 #menu-view:has(#cap-hero.is-active) .menu-nav__link.is-active {
   background: #f8e4b5;
-  color: #152446;
+  color: #12392a;
   box-shadow: none;
 }
 
 @media (max-aspect-ratio: 4/3) {
   .christmas {
-    background-image: url("assets/valle-tablet.webp");
-    background-size: 100% 100%;
+    background-image: url("assets/sala-tablet.webp");
+    --tree-center: 38cqw;
+    --fire-y: 56%;
+  }
+  .christmas__snow {
+    inset: 17% 80% 49% 7%;
+    clip-path: polygon(38% 0, 80% 10%, 100% 32%, 100% 100%, 0 100%, 0 55%);
   }
 }
 
 @media (max-aspect-ratio: 2/3) {
   .christmas {
-    background-image: url("assets/valle-movil.webp");
-    background-size: 100% 100%;
+    background-image: url("assets/sala-movil.webp");
+    --tree-center: 42cqw;
+    --tree-bottom: 31%;
+    --fire-x: 97%;
+    --fire-y: 56%;
+  }
+  .christmas__snow {
+    inset: 21% 79% 48% 6%;
+    clip-path: polygon(35% 0, 75% 9%, 100% 24%, 100% 100%, 10% 99%, 0 54%);
   }
 }
 
@@ -996,50 +995,58 @@ html:has(.christmas dialog[open]) {
     visibility: visible;
   }
 
-  .christmas {
-    --tree-bottom: 12%;
-  }
-
   .christmas h1,
   .christmas__verse {
     top: max(calc(3.8rem + env(safe-area-inset-top)), 13.5%);
   }
 
-  .christmas h1 {
-    font-size: min(11vw, 8svh);
-  }
-
   .christmas__snow-switch {
-    right: max(.8rem, env(safe-area-inset-right));
-    bottom: max(.8rem, env(safe-area-inset-bottom));
+    right: auto;
+    left: calc(.75rem + env(safe-area-inset-left));
+    top: calc(.75rem + env(safe-area-inset-top));
+    bottom: auto;
   }
 
   .christmas .christmas__hint {
     font-size: clamp(.73rem, 3.4vw, .9rem);
     gap: .45rem;
     padding-inline: .7rem;
-    max-width: calc(100% - 5rem);
     white-space: normal;
   }
 }
 
-@media (max-width: 480px) {
-  .christmas .christmas__hint {
-    left: calc(50% - 1.6rem);
-    width: calc(100% - 6rem);
-    bottom: max(.6rem, env(safe-area-inset-bottom));
+@media (max-width: 600px) and (orientation: portrait) {
+  .christmas {
+    min-height: calc(35rem + env(safe-area-inset-top) + env(safe-area-inset-bottom));
+  }
+  .christmas h1 {
+    top: max(calc(3.8rem + env(safe-area-inset-top) + 1em), 15%);
+    font-size: min(11vw, 6.5cqh);
   }
 }
 
-@media (max-height: 740px) and (orientation: portrait) {
-  .christmas {
-    min-height: 32rem;
+@media (max-width: 850px) and (min-height: 591px), (max-width: 600px) and (orientation: portrait) {
+  .christmas__actions {
+    bottom: calc(.65rem + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(2, min(46vw, 12rem));
+    gap: .35rem .5rem;
   }
-
-  .christmas__fir {
-    width: min(94%, 46cqh);
-    bottom: max(13%, calc(3.75rem + env(safe-area-inset-bottom)));
+  .christmas .christmas__hint {
+    grid-column: 1 / -1;
+    min-height: 40px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    text-shadow: 0 1px 4px #250a00, 0 0 7px #250a00;
   }
+  .christmas__room {
+    min-height: 46px;
+    padding-inline: .35rem;
+    gap: .35rem;
+    font-size: clamp(.76rem, 3.5vw, .92rem);
+  }
+  .christmas__room svg:last-child { width: .8rem; }
 }
 
 @media (min-width: 761px) and (max-height: 730px) {
@@ -1052,74 +1059,51 @@ html:has(.christmas dialog[open]) {
     font-size: min(3.4rem, 8svh);
   }
 
-  .christmas__fir {
-    width: 44cqh;
-    bottom: 12%;
-  }
 }
 
 @media (max-height: 590px) and (orientation: landscape) {
   .christmas {
-    --tree-bottom: 8%;
-    background-size: 100% 100%;
+    --tree-center: 50cqw;
+    --tree-bottom: 28%;
+    min-height: 18rem;
   }
 
   .christmas__fir {
-    width: 50cqh;
-    bottom: var(--tree-bottom);
-  }
-
-  .christmas__star {
-    min-width: 44px;
-  }
-
-  .christmas .gift--album {
-    bottom: 0;
-  }
-
-  .christmas .christmas__envelope {
-    min-height: min(44px, 62%);
-    bottom: -9%;
+    width: min(31cqh, 24vw);
   }
 
   .christmas h1,
   .christmas__verse {
     top: 40%;
-    width: 34%;
-    left: 4%;
+    width: 32%;
+    left: 3%;
     padding: 0;
+    text-shadow: 0 1px 3px #090e09, 0 0 8px #07180a;
   }
 
   .christmas h1 {
-    font-size: min(6.5vw, 10cqh);
-    text-wrap: balance;
+    font-size: min(4.8vw, 10cqh);
   }
 
   .christmas__verse {
     top: 54%;
   }
 
+  .christmas__gifts { width: min(40cqw, max(40cqh, 14rem)); }
+  .christmas__actions { justify-content: space-between; inset-inline: 2%; bottom: 4%; }
+  .christmas__room,
   .christmas .christmas__hint {
-    left: 17%;
-    bottom: 5%;
-    font-size: .72rem;
-    white-space: normal;
-    text-align: center;
-    width: 27%;
+    width: 28%;
+    min-height: 44px;
+    font-size: clamp(.72rem, 1.65vw, .92rem);
+    padding: .4rem;
+    gap: .35rem;
   }
+  .christmas__snow-switch { left: .75rem; top: .75rem; right: auto; bottom: auto; }
 }
 
-@media (max-height: 590px) and (orientation: landscape) and (max-aspect-ratio: 3/2) {
-  .christmas__fir {
-    bottom: 17%;
-    width: 43cqh;
-  }
-
-  .christmas .christmas__hint {
-    left: calc(50% - 1.6rem);
-    width: calc(100% - 6rem);
-    bottom: 1%;
-  }
+@media (max-height: 590px) and (min-width: 761px) and (max-width: 880px) {
+  .christmas__snow-switch { top: 4.7rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
