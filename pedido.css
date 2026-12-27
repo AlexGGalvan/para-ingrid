@@ -172,6 +172,60 @@
 }
 .order-item:not(.has-items) button::before { content: ""; position: absolute; inset: 0; }
 .room-order label { display: block; margin-top: .8rem; font-weight: 650; }
+.order-delivery {
+  margin: .8rem 0 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.order-delivery legend { padding: 0; font-weight: 650; }
+.order-delivery > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  margin-top: .35rem;
+}
+.order-delivery label {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 54px;
+  margin: 0;
+  padding: .5rem;
+  border: 1px solid #ceb684;
+  border-radius: .8rem;
+  background: #fffdf7;
+  font: 500 .78rem/1.25 system-ui, sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.order-delivery label:has(:checked) {
+  border-color: #276043;
+  box-shadow: inset 0 0 0 1px #276043;
+  background: #eaf0df;
+}
+.order-delivery strong { display: block; font-size: .91rem; }
+.order-delivery svg {
+  width: 1.35rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.order-delivery input {
+  order: 1;
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0 0 0 auto;
+  accent-color: #174533;
+  cursor: pointer;
+}
+@media (max-width: 355px) {
+  .order-delivery svg { display: none; }
+}
 .room-order small { color: #55675b; font-size: .8rem; font-weight: 400; }
 .room-order textarea, #order-meal {
   display: block;
@@ -216,9 +270,16 @@
 @media (max-height: 740px), (max-width: 355px) {
   .room-order header { padding-block: .7rem; }
   #order-form { padding: .75rem; }
-  .order-items { gap: .45rem; }
+  .order-items, .order-delivery > div { gap: .45rem; }
   .order-item { padding-block: .45rem; gap: .25rem; --photo-height: 3.6rem; }
   .order-summary, #order-error { margin: .5rem 0; }
+}
+@media (max-width: 480px) and (min-height: 741px) {
+  .room-order header { padding-block: .7rem; }
+  #order-form { padding-block: .75rem; }
+  #order-form > label, .order-delivery { margin-top: .6rem; }
+  .order-item { --photo-height: clamp(3.8rem, 8svh, 5rem); padding-block: .5rem; gap: .25rem; }
+  .order-summary, #order-error { margin: .55rem 0; }
 }
 @media (max-height: 610px) and (orientation: portrait) {
   .room-order { max-height: 97dvh; }

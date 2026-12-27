@@ -14,7 +14,7 @@
     <!-- Sin los estilos de los regalos, sus fotos a tamaño original tapan el árbol. -->
     <style>.christmas__gifts { display: none; }</style>
     <link rel="stylesheet" href="navidad.css?v=sala-5">
-    <link rel="stylesheet" href="pedido.css?v=1">
+    <link rel="stylesheet" href="pedido.css?v=2">
     <script src="navidad.js?v=sala-3" defer></script>
     <title>Para Ingrid</title>
 </head>
@@ -225,6 +225,26 @@
                                 <label hidden>¿Qué quieres comer?
                                     <input id="order-meal" type="text" maxlength="180" placeholder="Por ejemplo, sushi de salmón" disabled required>
                                 </label>
+                                <fieldset class="order-delivery">
+                                    <legend>¿Dónde te dejo el pedido?</legend>
+                                    <div>
+                                        <label>
+                                            <input type="radio" name="ubicacion" value="Casa de la Gerente" required>
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/>
+                                            </svg>
+                                            <span><strong>Casa</strong> de la Gerente</span>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="ubicacion" value="Trabajo de la Gerente" required>
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                                                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"/>
+                                            </svg>
+                                            <span><strong>Trabajo</strong> de la Gerente</span>
+                                        </label>
+                                    </div>
+                                </fieldset>
                                 <label>Nota para Alejandro <small>(opcional)</small>
                                     <textarea id="order-note" rows="2" maxlength="400" placeholder="Sabores, colores, detalles…"></textarea>
                                 </label>
@@ -241,6 +261,7 @@
                             </form>
                             <div id="order-receipt" hidden>
                                 <p>Le mandamos tu pedido a Alejandro por correo.</p>
+                                <p>Entrega en <strong id="order-destination"></strong></p>
                                 <ul></ul>
                                 <button type="button" class="order-send">Volver a la sala</button>
                             </div>
@@ -2241,7 +2262,7 @@
         </style>
     </noscript>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js?v=pedido-1"></script>
+    <script src="script.js?v=pedido-2"></script>
 </body>
 
 </html>

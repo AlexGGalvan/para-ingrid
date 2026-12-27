@@ -2392,6 +2392,7 @@
     const summary = dialog.querySelector("#order-summary");
     const receipt = dialog.querySelector("#order-receipt");
     const meal = dialog.querySelector("#order-meal");
+    const delivery = form.querySelector(".order-delivery");
     const note = dialog.querySelector("#order-note");
     const error = dialog.querySelector("#order-error");
     const send = dialog.querySelector("#order-send");
@@ -2442,7 +2443,7 @@
       }
       meal.parentElement.hidden = !food.count;
       meal.disabled = sending || !food.count;
-      note.disabled = close.disabled = sending;
+      delivery.disabled = note.disabled = close.disabled = sending;
       send.disabled = sending || !total;
       send.querySelector("span").textContent = sending ? "Enviando…" : "Enviar pedido a Alejandro";
       dialog.setAttribute("aria-busy", String(sending));
@@ -2480,7 +2481,11 @@
         return item.count + " × " + label;
       });
       if (!lines.length) return;
-      const fields = { _subject: "Pedido de Ingrid · Sala", pedido: lines.join("\n") };
+      const fields = {
+        _subject: "Pedido de Ingrid · Sala",
+        ubicacion: form.elements.ubicacion.value,
+        pedido: lines.join("\n")
+      };
       if (note.value.trim()) fields.nota = note.value.trim();
       sending = true;
       update();
@@ -2500,6 +2505,7 @@
       items.forEach(item => { item.count = 0; });
       update();
       title.textContent = "¡Pedido enviado!";
+      receipt.querySelector("#order-destination").textContent = fields.ubicacion;
       receipt.querySelector("ul").replaceChildren(...lines.map(line => {
         const row = document.createElement("li");
         row.textContent = line;
