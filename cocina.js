@@ -90,7 +90,7 @@
 
   function updateCount() {
     counter.dataset.count = dinner.size;
-    tip.textContent = dinner.size ? 'Barra compartida. Toca un plato para quitarlo.' : 'La barra se comparte con quien tenga el enlace.';
+    tip.textContent = dinner.size ? 'Toca un plato para quitarlo.' : '';
   }
 
   function choose(id) {
