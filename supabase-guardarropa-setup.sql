@@ -38,7 +38,9 @@ insert into public.wardrobe_garments (id, plush_id, slot, name, asset) values
   ('ethan-invierno','ethan','conjunto','Copos de cielo','assets/guardarropa/ethan-invierno.webp'),
   ('ingrid-invierno','ingrid','conjunto','Invierno de fresa','assets/guardarropa/ingrid-invierno.webp'),
   ('alejandro-invierno','alejandro','conjunto','Canela y miel','assets/guardarropa/alejandro-invierno.webp'),
-  ('ringo-invierno','ringo','conjunto','Copo de arándano','assets/guardarropa/ringo-invierno.webp')
+  ('ringo-invierno','ringo','conjunto','Copo de arándano','assets/guardarropa/ringo-invierno.webp'),
+  ('ingrid-zafiro','ingrid','conjunto','Flores de zafiro','assets/guardarropa/ingrid-zafiro.webp'),
+  ('ethan-cuadros','ethan','conjunto','Cuadritos de invierno','assets/guardarropa/ethan-cuadros.webp')
 on conflict (id) do nothing;
 
 create table public.wardrobe_outfits (

@@ -11,7 +11,7 @@ El catálogo de peluches y prendas es público. La tabla `wardrobe_members` se m
 ## Conjuntos
 
 - Cada fila de `wardrobe_plushies` tiene una imagen base. Cada fila de `wardrobe_garments` corresponde a un peluche y una categoría. Las rutas se resuelven desde la raíz del proyecto para respetar el prefijo `/para-ingrid/`.
-- Hay ocho conjuntos completos, uno de gala y uno de invierno por peluche. Al elegir `conjunto`, esa imagen sustituye a la base. Las prendas individuales se pueden solicitar como referencia. Todavía no se pueden mezclar partes de distintos conjuntos.
+- Hay diez conjuntos completos. Los cuatro peluches tienen opciones de gala e invierno. Ingrid también tiene «Flores de zafiro» y Ethan «Cuadritos de invierno». Al elegir `conjunto`, esa imagen sustituye a la base. Las prendas individuales se pueden solicitar como referencia. Todavía no se pueden mezclar partes de distintos conjuntos.
 - `wardrobe_outfits` guarda los conjuntos de cada usuario. Solo puede haber uno con `worn = true` por peluche. `wardrobe_items` impide mezclar prendas de distintos peluches y usar una pieza superior o inferior sobre un conjunto completo. Se admiten accesorios y calzado.
 - `wardrobe_dinners` conserva una cena por usuario, las listas de identificadores de decoraciones y platos, y la fase de la celebración. `wardrobe_seats` asigna cuatro lugares sin duplicar peluches.
 
@@ -26,7 +26,9 @@ El catálogo de peluches y prendas es público. La tabla `wardrobe_members` se m
 
 `guardarropa.html` es una página estática con rutas relativas. En `index.html`, «Ir al Armario» abre el vestidor desde la sala navideña. «Volver a la sala» regresa al árbol. Ambos enlaces funcionan desde los archivos locales y bajo `/para-ingrid/` en HTTPS.
 
-Al tocar un peluche se abre su armario. El probador usa los recursos locales de gala e invierno y permite añadir un moño, una estrella o una flor. Al guardar el conjunto, se conservan el adorno, su tamaño y posición y el accesorio personal en el navegador y en Supabase. Las ilustraciones deben publicarse junto con el HTML, el CSS y el JS para que se vean en GitHub Pages.
+Al tocar un peluche se abre su armario. El probador muestra los conjuntos disponibles para ese peluche y permite añadir un moño, una estrella o una flor. Al guardar el conjunto, se conservan el adorno, su tamaño y posición y el accesorio personal en el navegador y en Supabase. Las ilustraciones deben publicarse junto con el HTML, el CSS y el JS para que se vean en GitHub Pages.
+
+Para actualizar un proyecto existente con estos dos pedidos, ejecuta solo el bloque de inserción de `wardrobe_garments` que termina en `on conflict (id) do nothing` y el bloque de la vista `public.nochevieja` al final de `supabase-nochevieja-setup.sql`. Despliega la función `nochevieja` actualizada antes de publicar el armario para que acepte `zafiro` solo para Ingrid y `cuadros` solo para Ethan.
 
 Ingrid tiene una pulsera de corazones ajustada a cada conjunto y Alejandro un sombrero vaquero. Cada accesorio se puede poner y quitar con el interruptor junto a «Accesorios». Los cambios se guardan al elegirlos y al soltar un adorno. «Listo» cierra el probador. «Restablecer» quita todos los accesorios.
 

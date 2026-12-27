@@ -4,12 +4,15 @@
   const asset = path => window.wardrobeAssets?.[path] || path;
   const item = id => asset('assets/guardarropa/' + id + '.webp');
   const toys = {
-    ethan: { name:'Ethan', base:'elefante', gala:'Tirantes de bosque', invierno:'Copos de cielo', x:73, y:17 },
-    ingrid: { name:'Ingrid', base:'panda', gala:'Medianoche de terciopelo', invierno:'Invierno de fresa', x:72, y:16 },
+    ethan: { name:'Ethan', base:'elefante', gala:'Tirantes de bosque', invierno:'Copos de cielo', cuadros:'Cuadritos de invierno', x:73, y:17 },
+    ingrid: { name:'Ingrid', base:'panda', gala:'Medianoche de terciopelo', invierno:'Invierno de fresa', zafiro:'Flores de zafiro', x:72, y:16 },
     alejandro: { name:'Alejandro', base:'perezoso', gala:'Un minuto antes de las doce', invierno:'Canela y miel', x:32, y:18 },
     ringo: { name:'Ringo', base:'ringo', gala:'Brindis de invierno', invierno:'Copo de arándano', x:32, y:16 }
   };
-  const sets = { base:'Original', gala:'De gala', invierno:'Invierno' };
+  const sets = { base:'Original', gala:'De gala', invierno:'Invierno', zafiro:'Zafiro', cuadros:'Cuadros' };
+  function hasSet(id, key) {
+    return key === 'base' || (Object.hasOwn(sets, key) && Object.hasOwn(toys[id], key));
+  }
   const pins = { none:'Ninguno', lazo:'Moño', estrella:'Estrella', flor:'Flor' };
   const personal = {
     ingrid: { asset:'pulsera', name:'Pulsera', description:'Pulsera de corazones de plata' },
@@ -31,7 +34,7 @@
     try {
       const value = JSON.parse(localStorage.getItem(storageKey + id));
       if (!value) return initial(id);
-      if (Object.hasOwn(sets, value.set) && Object.hasOwn(pins, value.pin) &&
+      if (hasSet(id, value.set) && Object.hasOwn(pins, value.pin) &&
           [value.x, value.y, value.size].every(Number.isFinite)) return { ...initial(id), ...value };
     } catch { /* Storage is optional for trying on outfits. */ }
     return initial(id);
@@ -171,7 +174,8 @@
       $('personal').querySelector('span').textContent = accessory.name;
       $('personal').setAttribute('aria-label', accessory.description);
     }
-    choices('sets', sets, key => src(selected, key), key => editing.set = key);
+    const available = Object.fromEntries(Object.entries(sets).filter(([key]) => hasSet(selected, key)));
+    choices('sets', available, key => src(selected, key), key => editing.set = key);
     choices('pins', pins, item, key => {
       if (editing.pin === 'none') Object.assign(editing, { x:toys[selected].x, y:toys[selected].y });
       editing.pin = key;
@@ -253,7 +257,7 @@
     } else if (phase === 'pending') notice('Falta sincronizar el conjunto de ' + toys[target].name + '.');
   });
   Nochevieja.restore((id, look) => {
-    if (!Object.hasOwn(toys,id)) return;
+    if (!Object.hasOwn(toys,id) || !hasSet(id, look?.set)) return;
     if (Object.keys(look).every(key => looks[id][key] === look[key])) return;
     setLook(id,look);
     if (inCloset(id)) {

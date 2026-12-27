@@ -45,7 +45,7 @@ revoke all on function public.guardar_eleccion(text,text,jsonb,bigint) from publ
 grant execute on function public.guardar_eleccion(text,text,jsonb,bigint) to service_role;
 
 -- Resumen legible desde Table Editor. No se expone al sitio de invitados.
-create view public.nochevieja with (security_invoker = true) as
+create or replace view public.nochevieja with (security_invoker = true) as
 with resumen as (
   select guest_hash, actualizado, destino,
     case when destino = 'cena' then
@@ -54,7 +54,8 @@ with resumen as (
         when 'caprese' then 'Ensalada caprese' else initcap(d) end, ', ' order by pos)
         from jsonb_array_elements_text(seleccion) with ordinality as menu(d,pos)), 'Barra vacía')
     else concat_ws(' · ',
-      case seleccion->>'set' when 'base' then 'Original' when 'gala' then 'De gala' else 'Invierno' end,
+      case seleccion->>'set' when 'base' then 'Original' when 'gala' then 'De gala' when 'invierno' then 'Invierno'
+        else (select g.name from public.wardrobe_garments g where g.id = destino || '-' || (seleccion->>'set')) end,
       case when seleccion->>'personal' = 'true' then case destino when 'ingrid' then 'Pulsera' when 'alejandro' then 'Sombrero' end end,
       case seleccion->>'pin' when 'lazo' then 'Moño' when 'flor' then 'Flor' when 'estrella' then 'Estrella' end)
     end as detalle

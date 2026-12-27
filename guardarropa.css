@@ -78,6 +78,9 @@ h1 i { color:var(--gold) }
 [data-set="invierno"] .pulsera {
   left:42%; top:83.1%; width:14.1%; transform:translate(-50%,-50%) rotate(-30deg);
 }
+[data-set="zafiro"] .pulsera {
+  left:38.1%; top:73.2%; width:11.7%; transform:translate(-50%,-50%) rotate(-17deg);
+}
 .outfit[data-accessory="sombrero"] { transform:scale(.825) }
 .sombrero {
   width:86%; left:7.5%; top:-23%; transform:rotate(-3deg);
@@ -133,7 +136,7 @@ h2 { font-size:clamp(1.75rem,3.2vw,2.4rem) }
 h3 { font-size:1.28rem; font-weight:normal }
 .labelRow, #adjust, .actions, .entry { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px }
 .link { color:#80401d; font-size:.83rem; text-decoration:underline; text-underline-offset:3px; min-height:32px }
-.choices { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; font-size:.85rem; font-weight:500 }
+.choices { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:9px; font-size:.85rem; font-weight:500 }
 .choices button, .reference, .secondary, .upload {
   padding:9px 5px; border-radius:13px; border:1px solid var(--line); background:#ffffff78;
 }
@@ -143,7 +146,6 @@ h3 { font-size:1.28rem; font-weight:normal }
 .choices [aria-pressed="true"]::after {
   content:"✓"; position:absolute; top:-5px; right:-5px; background:var(--ink); color:white; width:19px; line-height:19px; border-radius:50%;
 }
-#pins { grid-template-columns:repeat(4,1fr) }
 #pins img, #pins svg { height:34px }
 #pins svg { width:28px }
 #personal {
