@@ -2974,6 +2974,36 @@
     }
   })();
 
+  (function setupWelcomeLetter() {
+    const letter = document.getElementById("welcome-letter");
+    if (!letter || window.PARA_INGRID_MAINTENANCE) return;
+
+    function readLetter() {
+      letter.showModal();
+      letter.querySelector("article").scrollTop = 0;
+    }
+
+    document.getElementById("open-welcome-letter").addEventListener("click", readLetter);
+    document.getElementById("welcome-order").addEventListener("click", () => {
+      letter.close();
+      // Al releerla desde Cartas, el carrito está en una pestaña oculta.
+      document.querySelector('[data-target="cap-hero"]').click();
+      const order = document.getElementById("order-open");
+      order.focus({ preventScroll: true });
+      order.click();
+    });
+
+    // Volver del armario o de la cocina no debe interrumpir la visita.
+    const dismissed = "para-ingrid:carta-de-la-sala";
+    try {
+      if (sessionStorage.getItem(dismissed)) return;
+    } catch { /* La carta también funciona con el almacenamiento bloqueado. */ }
+    letter.addEventListener("close", () => {
+      try { sessionStorage.setItem(dismissed, "1"); } catch { /* Sin persistencia. */ }
+    }, { once: true });
+    readLetter();
+  })();
+
   (function setupPhotoMemories() {
     var toggleBtn = document.getElementById("photo-memory-toggle");
     var formShell = document.getElementById("photo-memory-form-shell");

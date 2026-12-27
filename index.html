@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="styles.css">
     <!-- Sin los estilos de los regalos, sus fotos a tamaño original tapan el árbol. -->
     <style>.christmas__gifts { display: none; }</style>
-    <link rel="stylesheet" href="navidad.css?v=sala-5">
+    <link rel="stylesheet" href="navidad.css?v=sala-6">
     <link rel="stylesheet" href="pedido.css?v=2">
     <script src="navidad.js?v=sala-3" defer></script>
     <title>Para Ingrid</title>
@@ -192,7 +192,7 @@
                         </div>
                         <button type="button" class="order-open" id="order-open" aria-haspopup="dialog" aria-controls="room-order">
                             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 10h18l-2 9a2 2 0 0 1-2 1.5H7A2 2 0 0 1 5 19zM2 10h20M6 10l4-6m8 6-4-6M9 14l.5 3m5.5-3-.5 3"/>
+                                <path id="order-basket" d="M3 10h18l-2 9a2 2 0 0 1-2 1.5H7A2 2 0 0 1 5 19zM2 10h20M6 10l4-6m8 6-4-6M9 14l.5 3m5.5-3-.5 3"/>
                             </svg>
                             Pedir algo
                             <span id="order-count" hidden></span>
@@ -444,6 +444,15 @@
                         <h2 class="menu-chapter__title" id="cap-cartas-title">Cartas y palabras largas</h2>
                         <p class="menu-chapter__epigraph">Lo que se siente cuando uno se sienta despacio a escribirte.</p>
                     </header>
+
+                <div class="menu-letter-slot">
+                    <button type="button" class="letter-card letter-card--soul" id="open-welcome-letter"
+                        aria-haspopup="dialog" aria-controls="welcome-letter">
+                        <span class="letter-card__kicker">Carta de la sala</span>
+                        <span class="letter-card__title">Para Ingrid</span>
+                        <span class="letter-card__cta">Leer la carta</span>
+                    </button>
+                </div>
 
                 <section class="menu-presentation-slot" aria-labelledby="presentation-heading">
                     <h2 class="menu-presentation-title" id="presentation-heading">Por qué me gustas, Ingrid</h2>
@@ -1165,6 +1174,36 @@
                 </section>
             </div>
         </section>
+
+        <dialog class="christmas-letter welcome-letter" id="welcome-letter" aria-labelledby="welcome-title">
+            <form method="dialog">
+                <button type="submit" aria-label="Cerrar carta">×</button>
+            </form>
+            <svg class="christmas-letter__sprig" viewBox="-2 -2 68 50" aria-hidden="true" focusable="false">
+                <use href="#letter-sprig"/>
+            </svg>
+            <h2 id="welcome-title" tabindex="-1" autofocus>Para Ingrid</h2>
+            <article tabindex="0" aria-labelledby="welcome-title">
+                <p>Créeme, Ingrid, que a nadie en esta vida terrenal he amado más que a ti. Y entiendo que alguien quisiera recibir el cariño, la atención y el cuidado que yo procuraba darte, porque ¿quién no quisiera sentirse amado de esa manera? Pero cada detalle que tuve contigo nacía de lo que tú despertabas en mí. Me hacía feliz cuidarte, conocerte, aprender de ti y encontrar maneras de hacerte sonreír.</p>
+                <p>Y me duele saber que fui yo mismo quien te hizo cuestionar la autenticidad de todo eso. Porque, así como fue real lo mucho que te amé, también fue real el daño que te causé al mentirte. Una verdad no borra la otra, y sería injusto utilizar todo lo bonito que hice por ti para justificar aquello en lo que te fallé.</p>
+                <p>Tú no tenías que darme más tiempo, ni ser más atenta, ni hacer nada diferente. Nunca te faltó nada para que yo te amara. Era yo quien debía tener el valor de ser honesto contigo.</p>
+                <p>Perdóname por haberte dado motivos para dudar hasta de nuestros recuerdos más bonitos. Si de algo me arrepiento profundamente, es de haber hecho desconfiar de mi amor a la mujer que más he amado.</p>
+                <p>Sé que mis palabras no son suficientes para devolverte esa confianza, y tampoco pretendo que sientas lo mismo que yo. Respeto lo que hoy sientes y el lugar que decidas darme en tu vida.</p>
+                <p>Hace tiempo dejé escrita una historia en esta página cuyo título es una pregunta: «¿Ya le pongo punto?». Sé que la conoces. Si algún día tu respuesta es que ha llegado el momento de ponerle un punto final a esta historia, sabré respetarlo.</p>
+                <div class="christmas-letter__end">.</div>
+                <footer>
+                    <span>P. D.</span>
+                    <p>Te dejé un carrito por si algún día quieres pedir lo que sea, es el Uber Eats de Ingrid</p>
+                    <button type="button" id="welcome-order" aria-haspopup="dialog" aria-controls="room-order">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                            stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                            <use href="#order-basket"/>
+                        </svg>
+                        Abrir el carrito
+                    </button>
+                </footer>
+            </article>
+        </dialog>
 
         <section id="story-view" hidden aria-label="Historia: ¿Ya le pongo punto?">
             <button type="button" class="extra-cta is-visible" id="btn-back-story">Volver al menú</button>
@@ -2262,7 +2301,7 @@
         </style>
     </noscript>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js?v=pedido-2"></script>
+    <script src="script.js?v=carta-1"></script>
 </body>
 
 </html>

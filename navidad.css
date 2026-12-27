@@ -426,7 +426,7 @@ img[src$="gachapon.webp"] {
   }
 }
 
-html:has(.christmas dialog[open]) {
+html:has(.christmas dialog[open], .welcome-letter[open]) {
   overflow: hidden;
 }
 
@@ -444,12 +444,14 @@ html:has(.christmas dialog[open]) {
   cursor: default;
 }
 
-.christmas dialog::backdrop {
+.christmas dialog::backdrop,
+.welcome-letter::backdrop {
   background: #03150fb8;
   backdrop-filter: blur(6px);
 }
 
-.christmas dialog form[method="dialog"] button {
+.christmas dialog form[method="dialog"] button,
+.welcome-letter form button {
   position: absolute;
   right: .55rem;
   top: .55rem;
@@ -724,7 +726,8 @@ html:has(.christmas dialog[open]) {
   background: linear-gradient(to right, transparent, #bf9654 34%, transparent 34% 66%, #bf9654 66%, transparent) center / 100% 1px no-repeat;
 }
 
-.christmas .christmas-letter form button {
+.christmas .christmas-letter form button,
+.welcome-letter form button {
   top: .75rem;
   right: .75rem;
   color: #783728;
@@ -733,10 +736,78 @@ html:has(.christmas dialog[open]) {
   box-shadow: 0 2px 4px #87591d10;
 }
 
-.christmas .christmas-letter button:focus-visible {
+.christmas .christmas-letter button:focus-visible,
+.welcome-letter button:focus-visible {
   outline-color: #82332c;
   outline-offset: 1px;
 }
+
+.welcome-letter {
+  max-height: min(92dvh, 100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1.5rem);
+}
+
+.welcome-letter button {
+  border-radius: 2rem;
+  padding: 0;
+  cursor: pointer;
+}
+
+.welcome-letter h2 {
+  margin: 1.25rem 4rem .45rem;
+  font-size: clamp(2rem, 11vw, 3.2rem);
+  outline: none;
+}
+
+.welcome-letter article {
+  padding-block: .85rem 1.35rem;
+  line-height: 1.5;
+  mask-image: linear-gradient(transparent, black .85rem, black calc(100% - 1rem), transparent);
+}
+
+.welcome-letter article > p:first-child::first-letter {
+  float: left;
+  margin: .07em .04em 0 0;
+  color: #82332c;
+  font-size: 3em;
+  line-height: .85;
+}
+
+.welcome-letter .christmas-letter__end {
+  margin: .45em auto .8em;
+  color: #82332c;
+  font: 600 1.7rem/.55 Georgia, serif;
+  background-position: center 85%;
+}
+
+.welcome-letter footer {
+  color: #1d4638;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.welcome-letter footer span {
+  font: 400 1.9rem/1.2 "Allura", Georgia, serif;
+}
+
+.welcome-letter footer p {
+  margin: .2em auto 1em;
+  max-width: 23rem;
+  font-style: italic;
+}
+
+.welcome-letter footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem 1.5rem;
+  background: #174533;
+  border: 1px solid #123b2e;
+  box-shadow: inset 0 0 0 2px #174533, inset 0 0 0 3px #d3b47c;
+  color: #fff9e7;
+  font: 650 .95rem/1.4 system-ui, sans-serif;
+}
+
+.welcome-letter footer svg { width: 1.4rem; color: #ffe49e; }
 
 @media (prefers-reduced-motion: no-preference) {
   .christmas-letter[open] {
