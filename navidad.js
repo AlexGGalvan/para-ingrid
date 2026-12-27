@@ -103,6 +103,7 @@
 
   viewer.addEventListener("close", finishIfReady);
   letter.addEventListener("close", finishIfReady);
+  scene.querySelector("#room-order").addEventListener("close", finishIfReady);
 
   // Reina-Valera 1909, con acentuación actual.
   const verses = [
@@ -178,7 +179,7 @@
 
   scene.querySelectorAll("dialog").forEach(dialog => {
     dialog.addEventListener("click", event => {
-      if (event.target !== dialog) return;
+      if (event.target !== dialog || dialog.getAttribute("aria-busy") === "true") return;
       const box = dialog.getBoundingClientRect();
       if (event.clientX < box.left || event.clientX > box.right ||
           event.clientY < box.top || event.clientY > box.bottom) dialog.close();

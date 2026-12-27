@@ -13,8 +13,9 @@
     <link rel="stylesheet" href="styles.css">
     <!-- Sin los estilos de los regalos, sus fotos a tamaño original tapan el árbol. -->
     <style>.christmas__gifts { display: none; }</style>
-    <link rel="stylesheet" href="navidad.css?v=sala-4">
-    <script src="navidad.js?v=sala-2" defer></script>
+    <link rel="stylesheet" href="navidad.css?v=sala-5">
+    <link rel="stylesheet" href="pedido.css?v=1">
+    <script src="navidad.js?v=sala-3" defer></script>
     <title>Para Ingrid</title>
 </head>
 
@@ -189,6 +190,61 @@
                                         data-note="Aunque la sorpresa estaba dentro de la cajita, para mí lo bonito empezaba desde que empezabas a abrirla.">
                                 </button>
                         </div>
+                        <button type="button" class="order-open" id="order-open" aria-haspopup="dialog" aria-controls="room-order">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 10h18l-2 9a2 2 0 0 1-2 1.5H7A2 2 0 0 1 5 19zM2 10h20M6 10l4-6m8 6-4-6M9 14l.5 3m5.5-3-.5 3"/>
+                            </svg>
+                            Pedir algo
+                            <span id="order-count" hidden></span>
+                        </button>
+                        <dialog id="room-order" class="room-order" aria-labelledby="order-title">
+                            <header>
+                                <button type="button" id="order-close" aria-label="Cerrar carrito" autofocus>×</button>
+                                <p>Tu carrito</p>
+                                <h2 id="order-title">¿Qué se te antoja?</h2>
+                            </header>
+                            <form id="order-form">
+                                <div class="order-items">
+                                    <div class="order-item" data-item="ice">
+                                        <img src="assets/santa-clara.webp" alt="">
+                                        <span>Helado Santa Clara</span>
+                                    </div>
+                                    <div class="order-item" data-item="gacha">
+                                        <img src="assets/gachapon.webp" alt="">
+                                        <span>Gachapón</span>
+                                    </div>
+                                    <div class="order-item" data-item="flowers">
+                                        <img src="assets/ramo-rosas.webp" alt="">
+                                        <span>Ramo de flores</span>
+                                    </div>
+                                    <div class="order-item" data-item="meal">
+                                        <div class="order-plate" aria-hidden="true"></div>
+                                        <span>Pedir comida</span>
+                                    </div>
+                                </div>
+                                <label hidden>¿Qué quieres comer?
+                                    <input id="order-meal" type="text" maxlength="180" placeholder="Por ejemplo, sushi de salmón" disabled required>
+                                </label>
+                                <label>Nota para Alejandro <small>(opcional)</small>
+                                    <textarea id="order-note" rows="2" maxlength="400" placeholder="Sabores, colores, detalles…"></textarea>
+                                </label>
+                                <input type="text" name="_gotcha" class="story-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                                <p class="order-summary" id="order-summary" role="status">Tu carrito está vacío.</p>
+                                <p id="order-error" role="alert" hidden></p>
+                                <button class="order-send" id="order-send" type="submit" disabled>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                        <path d="m3 6 9 7 9-7"/>
+                                    </svg>
+                                    <span>Enviar pedido a Alejandro</span>
+                                </button>
+                            </form>
+                            <div id="order-receipt" hidden>
+                                <p>Le mandamos tu pedido a Alejandro por correo.</p>
+                                <ul></ul>
+                                <button type="button" class="order-send">Volver a la sala</button>
+                            </div>
+                        </dialog>
                         <div class="christmas__actions">
                             <button class="christmas__hint" type="button" hidden>
                                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
@@ -2185,7 +2241,7 @@
         </style>
     </noscript>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=pedido-1"></script>
 </body>
 
 </html>

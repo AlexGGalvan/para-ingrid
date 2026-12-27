@@ -263,12 +263,16 @@
   var hesedFlowers = document.getElementById("hesed-flowers");
   var hesedPager = document.getElementById("pager-hesed");
 
-  /**
-   * Respuestas a «¿Ya le pongo punto?» · regístrate en https://formspree.io ,
-   * crea un formulario y pega aquí la URL (ejemplo: https://formspree.io/f/abcdefgh).
-   * Las respuestas llegan al correo de esa cuenta. Déjalo en "" hasta configurarlo.
-   */
-  var STORY_RESPONSE_FORM_URL = "https://formspree.io/f/xkoypgpl";
+  // La carta y el carrito de la sala llegan al mismo buzón de Formspree.
+  var inboxUrl = "https://formspree.io/f/xkoypgpl";
+  function sendToInbox(fields, signal) {
+    return fetch(inboxUrl, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(fields),
+      signal: signal
+    });
+  }
 
   /**
    * Recuerdos con fotos · crea un proyecto en Supabase, ejecuta
@@ -2377,6 +2381,137 @@
     });
   }
 
+  (function setupRoomOrder() {
+    const dialog = document.getElementById("room-order");
+    if (!dialog) return;
+    const open = document.getElementById("order-open");
+    const badge = document.getElementById("order-count");
+    const form = dialog.querySelector("#order-form");
+    const close = dialog.querySelector("#order-close");
+    const title = dialog.querySelector("#order-title");
+    const summary = dialog.querySelector("#order-summary");
+    const receipt = dialog.querySelector("#order-receipt");
+    const meal = dialog.querySelector("#order-meal");
+    const note = dialog.querySelector("#order-note");
+    const error = dialog.querySelector("#order-error");
+    const send = dialog.querySelector("#order-send");
+    let sending = false;
+
+    // Cada foto sirve también para agregar la primera unidad.
+    const items = Array.from(form.querySelectorAll(".order-item"), card => {
+      const name = card.dataset.item === "meal" ? "Comida" : card.querySelector("span").textContent;
+      const item = { card, name, count: 0 };
+      const controls = document.createElement("div");
+      controls.className = "order-quantity";
+      function step(delta, label) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-label", label + " " + name);
+        button.addEventListener("click", () => {
+          if (sending) return;
+          item.count += delta;
+          update();
+          if (button.hidden || button.disabled) {
+            (delta < 0 ? item.plus : item.minus).focus({ preventScroll: true });
+          }
+          if (card.dataset.item === "meal" && item.count === 1 && delta > 0) meal.focus();
+        });
+        return button;
+      }
+      item.minus = step(-1, "Quitar");
+      item.minus.textContent = "−";
+      item.number = document.createElement("span");
+      item.plus = step(1, "Agregar");
+      controls.append(item.minus, item.number, item.plus);
+      card.append(controls);
+      return item;
+    });
+    const food = items.find(item => item.card.dataset.item === "meal");
+
+    function update() {
+      let total = 0;
+      for (const item of items) {
+        const { card, count, minus, plus, number } = item;
+        total += count;
+        card.classList.toggle("has-items", count > 0);
+        minus.hidden = number.hidden = count === 0;
+        minus.disabled = sending || count === 0;
+        number.textContent = count;
+        plus.textContent = count ? "+" : "+ Agregar";
+        plus.disabled = sending || count >= 99;
+      }
+      meal.parentElement.hidden = !food.count;
+      meal.disabled = sending || !food.count;
+      note.disabled = close.disabled = sending;
+      send.disabled = sending || !total;
+      send.querySelector("span").textContent = sending ? "Enviando…" : "Enviar pedido a Alejandro";
+      dialog.setAttribute("aria-busy", String(sending));
+      badge.hidden = !total;
+      badge.textContent = total;
+      summary.textContent = total
+        ? items.filter(i => i.count).map(i => i.count + " × " + i.name).join(" · ")
+        : "Tu carrito está vacío.";
+      error.hidden = true;
+    }
+    update();
+    open.addEventListener("click", () => {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+    close.addEventListener("click", () => dialog.close());
+    receipt.querySelector("button").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("cancel", event => { if (sending) event.preventDefault(); });
+    dialog.addEventListener("close", () => {
+      title.textContent = "¿Qué se te antoja?";
+      receipt.hidden = true;
+      form.hidden = false;
+    });
+    meal.addEventListener("input", () => meal.setCustomValidity(""));
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (sending || form.elements._gotcha.value) return;
+      if (food.count && !meal.value.trim()) {
+        meal.setCustomValidity("Escribe qué te gustaría comer.");
+        meal.reportValidity();
+        return;
+      }
+      const lines = items.filter(i => i.count).map(item => {
+        const label = item === food ? "Comida — " + meal.value.trim() : item.name;
+        return item.count + " × " + label;
+      });
+      if (!lines.length) return;
+      const fields = { _subject: "Pedido de Ingrid · Sala", pedido: lines.join("\n") };
+      if (note.value.trim()) fields.nota = note.value.trim();
+      sending = true;
+      update();
+      try {
+        const result = await sendToInbox(fields, AbortSignal.timeout(20000));
+        if (!result.ok) throw new Error();
+      } catch {
+        sending = false;
+        update();
+        error.textContent = "No pudimos confirmar el envío. Tu carrito sigue aquí para que puedas volver a intentarlo.";
+        error.hidden = false;
+        error.scrollIntoView({ block: "nearest" });
+        return;
+      }
+      sending = false;
+      form.reset();
+      items.forEach(item => { item.count = 0; });
+      update();
+      title.textContent = "¡Pedido enviado!";
+      receipt.querySelector("ul").replaceChildren(...lines.map(line => {
+        const row = document.createElement("li");
+        row.textContent = line;
+        return row;
+      }));
+      form.hidden = true;
+      receipt.hidden = false;
+      dialog.scrollTop = 0;
+      receipt.querySelector("button").focus({ preventScroll: true });
+    });
+  })();
+
   (function setupStoryFollowup() {
     var form = document.getElementById("story-followup-form");
     var text = document.getElementById("story-response-text");
@@ -2387,9 +2522,9 @@
 
     var Honey = form.querySelector('input[name="_gotcha"]');
     var endpointOk =
-      typeof STORY_RESPONSE_FORM_URL === "string" &&
-      STORY_RESPONSE_FORM_URL.indexOf("https://") === 0 &&
-      STORY_RESPONSE_FORM_URL.length > 12;
+      typeof inboxUrl === "string" &&
+      inboxUrl.indexOf("https://") === 0 &&
+      inboxUrl.length > 12;
 
     function configureNote() {
       if (endpointOk) {
@@ -2435,16 +2570,9 @@
       submitBtn.disabled = true;
       submitBtn.setAttribute("aria-busy", "true");
 
-      fetch(STORY_RESPONSE_FORM_URL, {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          respuesta: body,
-          _subject: "Historia · ¿Ya le pongo punto?"
-        })
+      sendToInbox({
+        respuesta: body,
+        _subject: "Historia · ¿Ya le pongo punto?"
       })
         .then(function (res) {
           if (res.ok) {

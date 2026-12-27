@@ -449,7 +449,7 @@ html:has(.christmas dialog[open]) {
   backdrop-filter: blur(6px);
 }
 
-.christmas dialog form button {
+.christmas dialog form[method="dialog"] button {
   position: absolute;
   right: .55rem;
   top: .55rem;
@@ -529,7 +529,7 @@ html:has(.christmas dialog[open]) {
 
 /* La estrella cruza el cielo antes de que se lea la despedida. */
 #menu-view:has(.christmas-farewell[open]) .menu-nav,
-.christmas:has(.christmas-farewell[open]) :is(h1, .christmas__verse, .christmas__actions, .christmas__prayer, .christmas__snow-switch) {
+.christmas:has(.christmas-farewell[open]) :is(h1, .christmas__verse, .christmas__actions, .christmas__prayer, .christmas__snow-switch, .order-open) {
   visibility: hidden;
 }
 
