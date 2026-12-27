@@ -10,11 +10,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="cocina.css?v=cena-1">
+  <link rel="stylesheet" href="cocina.css?v=casa-2">
+  <script async id="realtime" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
   <link rel="preload" as="image" href="assets/cocina/platos.webp">
   <link rel="preload" as="image" href="assets/cocina/refri.webp">
-  <script defer src="nochevieja.js?v=1"></script>
-  <script defer src="cocina.js?v=cena-1"></script>
+  <script defer src="nochevieja.js?v=casa-2"></script>
+  <script defer src="cocina.js?v=casa-2"></script>
 </head>
 <body>
   <main class="kitchen">
@@ -56,7 +57,7 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10h20l-3 10H5L2 10Zm3 0 5-7m9 7-5-7m-6 11 1 3m3-3v3m4-3-1 3"/></svg>
         <span>Mandar a Alejandro por los ingredientes para hacer:</span>
       </button>
-      <p id="tip" role="status">Alejandro podrá ver los platos que pongas en la barra.</p>
+      <p id="tip" role="status">La barra se comparte con quien tenga el enlace.</p>
     </div>
     <span id="notice" role="status"></span>
   </main>
@@ -66,6 +67,7 @@
       <h2 id="requestTitle">¿Se te antoja otra cosa?</h2>
       <label for="dish">Mandar a Alejandro por los ingredientes para hacer:</label>
       <textarea id="dish" maxlength="500" required autofocus rows="4" placeholder="Por ejemplo, lasaña con mucho queso…"></textarea>
+      <p class="sharing">Quien tenga el enlace podrá ver los antojos enviados.</p>
       <p id="problem" role="alert" hidden></p>
       <button class="pill" type="submit" id="send">Enviar a Alejandro</button>
     </form>
@@ -76,6 +78,10 @@
       <strong id="sentDish"></strong>
       <button type="button" class="pill" id="done">Volver a la cocina</button>
     </div>
+    <section id="wishlist" aria-labelledby="wishlist-title">
+      <h3 id="wishlist-title">Nuestros antojos</h3>
+      <ul id="requests" aria-live="polite"></ul>
+    </section>
   </dialog>
 </body>
 </html>

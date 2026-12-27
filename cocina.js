@@ -90,7 +90,7 @@
 
   function updateCount() {
     counter.dataset.count = dinner.size;
-    tip.textContent = dinner.size ? 'Alejandro podrá ver tu cena. Toca un plato para quitarlo.' : 'Alejandro podrá ver los platos que pongas en la barra.';
+    tip.textContent = dinner.size ? 'Barra compartida. Toca un plato para quitarlo.' : 'La barra se comparte con quien tenga el enlace.';
   }
 
   function choose(id) {
@@ -116,13 +116,15 @@
   dinner.forEach(putOnCounter);
   updateCount();
   window.addEventListener('nochevieja', ({detail:{target,phase}}) => {
+    if (target === 'antojos' && shopping.open) loadRequests();
     if (target !== 'cena') return;
     if (phase === 'saving') tip.textContent = 'Guardando tu selección…';
-    if (phase === 'saved') tip.textContent = dinner.size ? 'Alejandro ya puede ver tu cena. Toca un plato para quitarlo.' : 'Barra vacía. Cambio guardado.';
+    if (phase === 'saved') updateCount();
     if (phase === 'pending') tip.textContent = 'Sin confirmar. Se reintentará al recuperar la conexión.';
   });
   Nochevieja.restore((target, value) => {
     if (target !== 'cena' || !Array.isArray(value)) return;
+    if (JSON.stringify([...dinner]) === JSON.stringify(value)) return;
     dinner.clear();
     counter.replaceChildren();
     choices.forEach(choice => choice.setAttribute('aria-pressed','false'));
@@ -133,11 +135,29 @@
   });
 
   let requestId;
+  let listVersion = 0;
+  async function loadRequests() {
+    const version = ++listVersion;
+    const list = document.getElementById('requests');
+    try {
+      const rows = await Nochevieja.requests();
+      if (version !== listVersion) return;
+      list.replaceChildren(...rows.map(row => {
+        const item = document.createElement('li');
+        item.textContent = row.platillo;
+        return item;
+      }));
+      if (!rows.length) list.textContent = 'La lista todavía está vacía.';
+    } catch {
+      if (version === listVersion) list.textContent = 'No se pudo actualizar la lista.';
+    }
+  }
   document.getElementById('craving').onclick = () => {
     form.hidden = false;
     receipt.hidden = true;
     shopping.setAttribute('aria-labelledby','requestTitle');
     shopping.showModal();
+    loadRequests();
   };
   const dismiss = document.getElementById('dismiss');
   const done = document.getElementById('done');
@@ -168,6 +188,7 @@
       form.reset();
       form.hidden = true;
       receipt.hidden = false;
+      loadRequests();
       shopping.setAttribute('aria-labelledby','receiptTitle');
       done.focus();
     } catch (error) {

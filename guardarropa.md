@@ -18,7 +18,7 @@ El catálogo de peluches y prendas es público. La tabla `wardrobe_members` se m
 ## Pedidos del tianguis
 
 1. «Hacer pedido» envía la foto y los detalles directamente desde el armario. La confirmación se muestra al recibir el identificador del pedido. Los reintentos conservan el mismo identificador. No se hacen compras reales.
-2. El navegador genera un identificador aleatorio y lo conserva en el almacenamiento local. La función almacena su resumen SHA-256 y solo devuelve el estado, el peluche y la categoría de los últimos 100 pedidos asociados. Si se borran los datos del navegador o se cambia de dispositivo, se pierde el acceso al historial anterior. La función limita los envíos a 12 pedidos por navegador y 30 en total durante una hora.
+2. El navegador conserva una clave aleatoria para los reintentos y límites de envío. «Pedidos» muestra los últimos 100 pedidos compartidos, con la foto, los detalles y el estado. La función genera enlaces de 15 minutos para abrir las fotos. Para renovarlos, vuelve a abrir «Pedidos». Tianguis limita los envíos a 12 pedidos por navegador y 30 en total durante una hora.
 3. Para revisar las referencias, entra al panel de Supabase y consulta `public.wardrobe_orders`. Usa el valor de `image_path` para abrir el archivo en el bucket privado `wardrobe-requests`. Las imágenes del tianguis se guardan bajo `tianguis/<UUID de pedido>.<extensión>`. Las instrucciones admiten hasta 500 caracteres.
 4. Los estados previstos son `recibido`, `preparando`, `en_camino` y `entregado`. Para entregar, asigna `garment_id` y `status = 'entregado'` en la misma actualización. La base comprueba el peluche y la categoría. Publica solo la ilustración final aprobada.
 
@@ -28,9 +28,9 @@ El catálogo de peluches y prendas es público. La tabla `wardrobe_members` se m
 
 Al tocar un peluche se abre su armario. El probador usa los recursos locales de gala e invierno y permite añadir un moño, una estrella o una flor. Al guardar el conjunto, se conservan el adorno, su tamaño y posición y el accesorio personal en el navegador y en Supabase. Las ilustraciones deben publicarse junto con el HTML, el CSS y el JS para que se vean en GitHub Pages.
 
-Ingrid tiene una pulsera de corazones ajustada a cada conjunto y Alejandro un sombrero vaquero. Cada accesorio se puede poner y quitar con el interruptor junto a «Accesorios». Se combina con los adornos móviles y se guarda en el mismo navegador con «Guardar conjunto». «Restablecer» quita todos los accesorios.
+Ingrid tiene una pulsera de corazones ajustada a cada conjunto y Alejandro un sombrero vaquero. Cada accesorio se puede poner y quitar con el interruptor junto a «Accesorios». Los cambios se guardan al elegirlos y al soltar un adorno. «Listo» cierra el probador. «Restablecer» quita todos los accesorios.
 
-En «Pedir una prenda con foto» se admite una referencia JPG, PNG o WebP de hasta 8 MiB. La imagen no se viste automáticamente. «Guardar borrador» conserva los datos en IndexedDB, en el perfil de navegador actual. Cualquier persona que lo use puede abrirlos en «Mis pedidos». Ahí se pueden volver a editar o eliminar. Borrar los datos del navegador elimina también los borradores.
+En «Pedir una prenda con foto» se admite una referencia JPG, PNG o WebP de hasta 8 MiB. La imagen no se viste automáticamente. «Guardar borrador» conserva los datos en IndexedDB, en el perfil de navegador actual. Cualquier persona que lo use puede abrirlos en «Pedidos». Ahí se pueden volver a editar o eliminar. Borrar los datos del navegador elimina también los borradores.
 
 El envío guarda automáticamente un borrador local y lo elimina al confirmar el pedido.
 
@@ -38,8 +38,12 @@ El envío guarda automáticamente un borrador local y lo elimina al confirmar el
 
 En el editor de tablas de Supabase, abre la vista `public.nochevieja`. Cada fila resume un navegador. Las columnas de los peluches muestran su último conjunto guardado. La columna `cena` muestra lo que sigue en la barra, y `antojos` reúne los pedidos de ingredientes, del más nuevo al más antiguo. Si un campo está vacío todavía no hay una elección guardada. La tabla `public.elecciones` incluye las coordenadas y el tamaño del adorno. En `public.antojos` se puede consultar la hora de cada mensaje.
 
-El armario y la cocina usan `nochevieja.js` y la misma clave por navegador que Tianguis. La función `nochevieja` valida los datos y permite recuperar exclusivamente las elecciones asociadas a la clave recibida. Cada navegador tiene su propio identificador, que no acredita quién está usando la página. Si se borran los datos del sitio, la siguiente elección comienza otra fila. No se envían pruebas de ropa sin guardar ni el texto de un antojo antes de pulsar «Enviar a Alejandro».
+## Casa compartida
+
+Todos los visitantes del mismo sitio ven y pueden cambiar los conjuntos y los platos. El estado común está en `public.casa_compartida`. La vista administrativa por navegador conserva los cambios individuales. No hay inicio de sesión. Cualquiera con el enlace puede ver los antojos enviados y los pedidos de ropa compartidos, incluidas las fotos. Los borradores y el texto que aún se está escribiendo se quedan en el dispositivo.
+
+Supabase Realtime difunde la versión y el estado de cada peluche y de la barra. Para pedidos y antojos difunde solo la versión. Al actualizarse, la página consulta la lista correspondiente en la función de Supabase. Se comparten los envíos marcados por el formulario nuevo. Los envíos antiguos conservan sus permisos originales. Si se pierde el canal, la página consulta el estado cada cuatro segundos y al volver a la pestaña.
 
 Los cambios de menú y los conjuntos se vuelven a intentar al recuperar la conexión o al volver al armario o a la cocina si hay almacenamiento local disponible. Cuando el envío de un antojo falla, se conserva el texto en el formulario abierto para que se pueda reintentar. El formulario no hace compras ni envía notificaciones externas.
 
-En el proyecto actual ya están instalados el esquema de `supabase-nochevieja-setup.sql` y la función `supabase/functions/nochevieja/index.ts`. En un nuevo proyecto, instala el esquema una sola vez y despliega la función con `verify_jwt = false` para la clave de invitado. Mantén las claves de servidor solo en el entorno de Supabase.
+En el proyecto actual ya están instalados los esquemas y las funciones. En un proyecto nuevo, después de instalar el armario, aplica `supabase-nochevieja-setup.sql` y después `supabase-casa-setup.sql` una sola vez. Despliega las funciones `nochevieja` y `tianguis` con `verify_jwt = false` para la clave de invitado. Actualiza la URL y la clave publicable del cliente. Mantén las claves de servidor solo en el entorno de Supabase.

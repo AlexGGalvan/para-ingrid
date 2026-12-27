@@ -1,12 +1,17 @@
 (() => {
   'use strict';
-  const endpoint = 'https://ewmvgauuvppjosthllrr.supabase.co/functions/v1/nochevieja';
+  const url = 'https://ewmvgauuvppjosthllrr.supabase.co';
+  const endpoint = url + '/functions/v1/nochevieja';
+  const publishableKey = 'sb_publishable_-oCMCeTdP9uJNw9uuZWnUg_gHtS6nJN';
   const keyName = 'vestidor.v1.pedidos';
   const prefix = 'nochevieja.v1.';
   const targets = ['ingrid','alejandro','ethan','ringo','cena'];
   const pending = new Map();
   const active = new Map();
   const revisions = new Map();
+  const shared = new Map();
+  const rendered = new Map();
+  let apply, channel, refreshTimer, connected = false, loading = false, catchUp = false;
   let sessionKey;
 
   function browserKey(create) {
@@ -42,6 +47,19 @@
   function state(target, phase) {
     window.dispatchEvent(new CustomEvent('nochevieja', {detail:{target,phase}}));
   }
+
+  // Las versiones las asigna Postgres. No se comparan los relojes de dos teléfonos.
+  function receive(row) {
+    if (!row) return;
+    const {destino,version} = row;
+    if (version > (shared.get(destino)?.version || 0)) shared.set(destino,row);
+    const latest = shared.get(destino);
+    if (!latest || pending.has(destino) || rendered.get(destino) === latest.version) return;
+    rendered.set(destino,latest.version);
+    if (targets.includes(destino)) apply(destino,latest.seleccion);
+    else state(destino,'changed');
+  }
+
   async function flush(target) {
     if (active.has(target)) return;
     while (pending.has(target)) {
@@ -53,10 +71,13 @@
         if (change !== pending.get(target)) continue;
         pending.delete(target);
         if (!(cached(target)?.revision > change.revision)) persist(target, change.revision);
+        receive(result.current || shared.get(target));
         state(target,'saved');
       } catch {
         if (change !== pending.get(target)) continue;
         state(target,'pending');
+        clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(refresh,4000);
         break;
       }
     }
@@ -71,29 +92,51 @@
     flush(target);
   }
 
-  async function restore(apply) {
-    if (!browserKey(false)) return;
+  async function refresh() {
+    if (document.hidden || !navigator.onLine) return;
+    if (loading) { catchUp = true; return; }
+    loading = true;
+    clearTimeout(refreshTimer);
+    try {
+      const rows = await send({action:'load'});
+      rows.forEach(receive);
+      retry();
+    } catch { /* Conservar la última vista durante una desconexión. */ }
+    finally {
+      loading = false;
+      refreshTimer = setTimeout(refresh, catchUp ? 0 : pending.size || !connected ? 4000 : 60000);
+      catchUp = false;
+    }
+  }
+  function subscribe() {
+    if (!window.supabase?.createClient || channel) return;
+    const client = window.supabase.createClient(url,publishableKey,{
+      auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}
+    });
+    channel = client.channel('casa-nochevieja')
+      .on('postgres_changes',{event:'*',schema:'public',table:'casa_compartida'}, event => receive(event.new))
+      .subscribe(status => {
+        connected = status === 'SUBSCRIBED';
+        refresh();
+      });
+  }
+  function restore(render) {
+    apply = render;
     for (const target of targets) {
       const saved = cached(target);
       if (saved?.value && !pending.has(target)) {
         pending.set(target,{action:'save', target, revision:saved.revision, value:saved.value});
         apply(target,saved.value);
-        flush(target);
       }
     }
-    try {
-      const rows = await send({action:'load'});
-      for (const {destino, seleccion, revision} of rows) {
-        if (!targets.includes(destino) || pending.has(destino) ||
-            revision < Math.max(revisions.get(destino) || 0, cached(destino)?.revision || 0)) continue;
-        persist(destino,revision);
-        apply(destino,seleccion);
-      }
-    } catch { /* Conservar la copia local para leer sin conexión. */ }
+    refresh();
+    subscribe();
+    document.getElementById('realtime')?.addEventListener('load',subscribe);
+    window.addEventListener('online',refresh);
+    window.addEventListener('pageshow',refresh);
+    document.addEventListener('visibilitychange',refresh);
   }
   function retry() { for (const target of pending.keys()) flush(target); }
-  window.addEventListener('online', retry);
-  window.addEventListener('pageshow', retry);
   // Al cambiar de habitación no esperar la respuesta de una selección anterior.
   window.addEventListener('pagehide', () => {
     for (const [target,change] of pending) {
@@ -102,8 +145,9 @@
   });
   window.Nochevieja = {
     save, restore, browserKey,
+    requests: () => send({action:'requests'}),
     async request(id,text) {
-      const result = await send({action:'request',id,text});
+      const result = await send({action:'request',id,text,shared:true});
       if (result.id !== id) throw new Error('No se recibió confirmación.');
     }
   };

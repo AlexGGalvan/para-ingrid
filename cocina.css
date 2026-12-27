@@ -124,6 +124,13 @@ h1 {
 #shopping::backdrop { background: #081912b5; backdrop-filter: blur(4px) }
 #shopping h2 { font-size: clamp(1.5rem, 6vw, 2rem); margin-bottom: .85rem }
 #shopping .pill { color: #fff2d1 }
+#shopping .sharing { font: .83rem/1.35 system-ui,sans-serif; margin: 0 0 .9rem; text-wrap: balance }
+#wishlist { border-top: 1px solid #c9a975; margin-top: 1.1rem; padding-top: 1rem }
+#wishlist h3 { font: italic 1.36rem Georgia,serif; margin: 0 }
+#requests { list-style: none; padding: 0; margin: .5rem 0 0; text-align: left }
+#requests li { padding: .6rem .5rem; font: .94rem/1.4 system-ui,sans-serif; white-space: pre-wrap; overflow-wrap: anywhere }
+#requests li + li { border-top: 1px dotted #bca073 }
+#requests li::before { content: '✦'; margin-right: .5rem; color: #905916 }
 #shopping label, #receipt p { display: block; font: 500 .98rem/1.4 system-ui, sans-serif; text-wrap: balance }
 #dish {
   resize: vertical;

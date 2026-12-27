@@ -42,13 +42,18 @@ Deno.serve(async req => {
   try { body = JSON.parse(raw); } catch { return reply(400); }
   if (!body || typeof body !== 'object') return reply(400);
 
-  // La misma clave opaca que usa tianguis. No aceptar un hash ni un destinatario ajeno.
+  // La clave identifica reintentos y límites de envío, no una sala distinta.
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
   const guest = Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2, '0')).join('');
   const since = new Date(Date.now() - 3600000).toISOString();
   try {
     if (body.action === 'load') {
-      const {data,error} = await db.from('elecciones').select('destino,seleccion,revision').eq('guest_hash',guest);
+      const {data,error} = await db.from('casa_compartida').select('destino,seleccion,version');
+      return error ? reply(503) : reply(200,data);
+    }
+    if (body.action === 'requests') {
+      const {data,error} = await db.from('antojos').select('id,platillo,enviado')
+        .eq('compartido',true).order('enviado',{ascending:false}).limit(100);
       return error ? reply(503) : reply(200,data);
     }
     if (body.action === 'request') {
@@ -63,7 +68,9 @@ Deno.serve(async req => {
       const [all, mine] = await Promise.all([recent(),recent().eq('guest_hash',guest)]);
       if (all.error || mine.error) return reply(503);
       if ((all.count || 0) >= 60 || (mine.count || 0) >= 12) return reply(429);
-      const {error} = await db.from('antojos').insert({id,guest_hash:guest,platillo:text.trim()});
+      const {error} = await db.from('antojos').insert({
+        id,guest_hash:guest,platillo:text.trim(),compartido:body.shared === true
+      });
       return error ? reply(503) : reply(201,{id});
     }
     const {target, value, revision} = body;
@@ -78,7 +85,10 @@ Deno.serve(async req => {
     const result = await db.rpc('guardar_eleccion',{
       p_guest:guest,p_destino:target,p_seleccion:value,p_revision:revision
     });
-    return result.error ? reply(503) : reply(200,{target,revision});
+    if (result.error) return reply(503);
+    const {data:current,error:readError} = await db.from('casa_compartida')
+      .select('destino,seleccion,version').eq('destino',target).single();
+    return readError ? reply(503) : reply(200,{target,revision,current});
   } catch {
     return reply(503);
   }

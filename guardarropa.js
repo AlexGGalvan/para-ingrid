@@ -156,12 +156,14 @@
         button.append(thumb);
       }
       button.append(label);
-      button.onclick = () => { action(key); renderModel(); };
+      button.onclick = () => { action(key); renderModel(); shareLook(); };
       $(parent).append(button);
     }
   }
   function showCloset() {
+    editing = { ...looks[selected] };
     page('closet', 'El armario de', toys[selected].name);
+    $('sync').textContent = 'Los cambios se comparten al instante con quien tenga el enlace.';
     const accessory = personal[selected];
     $('personal').hidden = !accessory;
     if (accessory) {
@@ -206,43 +208,61 @@
           place(x + (point.clientX - event.clientX) * 100 / area.width, y + (point.clientY - event.clientY) * 100 / area.height);
         }
       };
-      pin.onlostpointercapture = () => pin.onpointermove = null;
+      pin.onlostpointercapture = () => {
+        pin.onpointermove = null;
+        shareLook();
+      };
     };
     pin.onkeydown = event => {
       const step = { ArrowUp:[0,-2], ArrowDown:[0,2], ArrowLeft:[-2,0], ArrowRight:[2,0] }[event.key];
-      if (step) { event.preventDefault(); place(editing.x + step[0], editing.y + step[1]); }
+      if (step) { event.preventDefault(); place(editing.x + step[0], editing.y + step[1]); shareLook(); }
     };
   }
-  $('move').onclick = () => { editing.x = 100 - editing.x; renderModel(); };
+  $('move').onclick = () => { editing.x = 100 - editing.x; renderModel(); shareLook(); };
   $('size').oninput = () => {
     editing.size = Number($('size').value);
     position($('model').querySelector('.pin'), editing);
   };
-  $('personal').onclick = () => { editing.personal = !editing.personal; renderModel(); };
-  $('reset').onclick = () => { editing = { ...initial(selected), set:'base', personal:false }; renderModel(); };
+  $('size').onchange = shareLook;
+  $('personal').onclick = () => { editing.personal = !editing.personal; renderModel(); shareLook(); };
+  $('reset').onclick = () => { editing = { ...initial(selected), set:'base', personal:false }; renderModel(); shareLook(); };
+  function setLook(id,look) {
+    looks[id] = { ...look };
+    renderFriend(id);
+    try { localStorage.setItem(storageKey + id, JSON.stringify(look)); } catch { /* Solo esta visita. */ }
+  }
+  function shareLook() {
+    if (!selected || !editing) return;
+    const {set,pin,x,y,size,personal} = editing;
+    const look = {set,pin,x,y,size,personal};
+    if (Object.keys(look).every(key => looks[selected][key] === look[key])) return;
+    setLook(selected,look);
+    Nochevieja.save(selected,look);
+  }
+  function inCloset(id) {
+    return modal.open && modal.dataset.page === 'closet' && selected === id;
+  }
   window.addEventListener('nochevieja', ({detail:{target,phase}}) => {
+    if (target === 'pedidos' && modal.open && modal.dataset.page === 'history') loadOrders();
     if (!Object.hasOwn(toys,target)) return;
-    const name = toys[target].name;
-    if (phase === 'saving') notice('Guardando el conjunto de ' + name + '…');
-    if (phase === 'saved') notice('¡Listo! Alejandro ya puede ver el conjunto de ' + name + '.');
-    if (phase === 'pending') notice('Conjunto aplicado. Falta confirmar el envío a Alejandro.');
+    if (inCloset(target)) {
+      $('sync').textContent = {
+        saving:'Sincronizando…',saved:'Conjunto compartido con quien tenga el enlace.',
+        pending:'Sin conexión. Falta sincronizar este conjunto.'
+      }[phase];
+    } else if (phase === 'pending') notice('Falta sincronizar el conjunto de ' + toys[target].name + '.');
   });
   Nochevieja.restore((id, look) => {
     if (!Object.hasOwn(toys,id)) return;
-    looks[id] = look;
-    renderFriend(id);
-    try { localStorage.setItem(storageKey + id, JSON.stringify(look)); } catch { /* Solo esta visita. */ }
+    if (Object.keys(look).every(key => looks[id][key] === look[key])) return;
+    setLook(id,look);
+    if (inCloset(id)) {
+      editing = { ...look };
+      renderModel();
+      $('sync').textContent = 'Conjunto actualizado desde otro dispositivo.';
+    }
   });
-  $('wear').onclick = () => {
-    const {set, pin, x, y, size, personal} = editing;
-    looks[selected] = { set, pin, x, y, size, personal };
-    renderFriend(selected);
-    modal.close();
-    try {
-      localStorage.setItem(storageKey + selected, JSON.stringify(looks[selected]));
-    } catch { /* Se intenta guardar en Supabase de todos modos. */ }
-    Nochevieja.save(selected,looks[selected]);
-  };
+  $('wear').onclick = () => { shareLook(); modal.close(); };
 
   // Photos stay on this device until the visitor chooses to send one.
   let db;
@@ -366,11 +386,11 @@
     });
   };
 
-  // This random key stays in the browser. The endpoint only returns order status.
+  // Los envíos comparten foto y detalles. Los borradores se quedan en IndexedDB.
   const endpoint = 'https://ewmvgauuvppjosthllrr.supabase.co/functions/v1/tianguis';
   const browserKey = Nochevieja.browserKey;
   async function send(key, form) {
-    const response = await fetch(endpoint + (form ? '' : '?action=history'), {
+    const response = await fetch(endpoint + (form ? '' : '?action=shared'), {
       method:'POST', headers:{ 'x-wardrobe-key':key },
       body:form, signal:AbortSignal.timeout(45000)
     });
@@ -387,6 +407,7 @@
     await saveDraft(order);
     const form = new FormData();
     form.append('id', order.requestId);
+    form.append('shared', 'true');
     form.append('plush_id', order.plush_id);
     form.append('slot', order.slot);
     form.append('instructions', order.instructions);
@@ -398,7 +419,7 @@
     order = null;
     $('courier').src = item('alejandro-invierno');
     page('receipt', 'Pedido recibido', '¡Al tianguis!');
-    if (!cleared) warn('Se envió el pedido, pero debes eliminar el borrador local en Mis pedidos.');
+    if (!cleared) warn('Se envió el pedido, pero debes eliminar el borrador local en Pedidos.');
   }
   $('request').onsubmit = event => {
     event.preventDefault();
@@ -424,6 +445,23 @@
     if (!local) {
       const status = document.createElement('b');
       status.textContent = stages[row.status];
+      if (row.photo) {
+        const link = document.createElement('a');
+        link.href = row.photo;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        const photo = new Image();
+        photo.alt = 'Ver prenda de ' + toys[row.plush_id].name;
+        photo.loading = 'lazy';
+        photo.src = row.photo;
+        link.append(photo);
+        el.append(link);
+      }
+      if (row.instructions) {
+        const details = document.createElement('p');
+        details.textContent = row.instructions;
+        title.append(details);
+      }
       el.append(title, status);
       return el;
     }
@@ -447,7 +485,7 @@
   }
   async function history() {
     clearPreview();
-    page('history', 'El vestidor', 'Mis pedidos');
+    page('history', 'El vestidor', 'Pedidos');
     const version = historyVersion;
     $('drafts').textContent = 'Buscando borradores…';
     $('sent').textContent = 'Buscando pedidos…';
@@ -458,15 +496,19 @@
         entry({ ...row, photo:new Blob([data], { type }) }, true)));
       if (!drafts.length) $('drafts').textContent = 'Todavía no hay borradores.';
     } catch { if (version === historyVersion) $('drafts').textContent = 'El navegador no permite acceder a los borradores.'; }
-    if (version !== historyVersion) return;
+    if (version === historyVersion) loadOrders();
+  }
+  let ordersVersion = 0;
+  async function loadOrders() {
+    const version = ++ordersVersion;
+    const visible = () => version === ordersVersion && modal.open && modal.dataset.page === 'history';
     try {
-      const key = browserKey(false);
-      const rows = key ? await send(key) : [];
-      if (version !== historyVersion) return;
+      const rows = await send(browserKey(true));
+      if (!visible()) return;
       $('sent').replaceChildren(...rows.map(row => entry(row, false)));
-      if (!rows.length) $('sent').textContent = 'Aún no has pedido ninguna prenda.';
+      if (!rows.length) $('sent').textContent = 'Aún no hay pedidos compartidos.';
     } catch {
-      if (version === historyVersion) $('sent').textContent = 'No se pudieron consultar los pedidos. Vuelve a intentarlo en un momento.';
+      if (visible()) $('sent').textContent = 'No se pudieron consultar los pedidos. Vuelve a intentarlo en un momento.';
     }
   }
   $('orders').onclick = $('seeOrders').onclick = history;

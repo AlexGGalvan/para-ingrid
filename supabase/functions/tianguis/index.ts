@@ -37,11 +37,23 @@ Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response(null, { status:204, headers });
   if (req.method !== 'POST') return reply(405);
 
-  // An opaque browser key authorizes status lookups only. Never return photos or notes.
+  // Los límites y la detección de reintentos siguen siendo por navegador.
   const key = req.headers.get('x-wardrobe-key');
   if (!key || !uuid.test(key)) return reply(400);
   const guest_hash = await digest(key);
   try {
+    if (new URL(req.url).searchParams.get('action') === 'shared') {
+      const { data, error } = await db.from('wardrobe_orders')
+        .select('id,plush_id,slot,status,instructions,image_path')
+        .eq('compartido',true).not('guest_hash','is',null)
+        .order('created_at',{ascending:false}).limit(100);
+      if (error) return reply(503);
+      if (!data.length) return reply(200,[]);
+      const photos = await bucket.createSignedUrls(data.map(row => row.image_path), 900);
+      if (photos.error) return reply(503);
+      const urls = new Map(photos.data.map(item => [item.path,item.signedUrl]));
+      return reply(200,data.map(({image_path,...row}) => ({...row,photo:urls.get(image_path)})));
+    }
     if (new URL(req.url).searchParams.get('action') === 'history') {
       const { data, error } = await db.from('wardrobe_orders').select('plush_id,slot,status')
         .eq('guest_hash', guest_hash).order('created_at', { ascending:false }).limit(100);
@@ -88,7 +100,8 @@ Deno.serve(async req => {
       return reply(503);
     }
     const { error } = await db.from('wardrobe_orders').insert({
-      id, user_id:null, guest_hash, image_path, plush_id, slot, instructions
+      id, user_id:null, guest_hash, image_path, plush_id, slot, instructions,
+      compartido:form.get('shared') === 'true'
     });
     if (error) {
       const check = await findOrder();
