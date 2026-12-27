@@ -1,24 +1,40 @@
-/* En pantallas estrechas el centro de la alfombra queda libre bajo el árbol. */
-.christmas .order-open {
+/* Accesos de la alfombra, bajo los regalos. */
+.christmas__shortcuts {
   position: absolute;
   left: 50%;
   top: 81%;
   translate: -50% -50%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .65rem;
+  width: min(92vw, 22rem);
+}
+.christmas__shortcuts button {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: .65rem;
+  justify-content: center;
+  gap: .5rem;
   min-height: 48px;
-  padding: .7rem 1.55rem;
+  padding: .5rem;
   border: 1px solid #fff0bf;
   border-radius: 3rem;
   white-space: nowrap;
   background: linear-gradient(#a93639, #741923);
   color: #fff5d9;
-  box-shadow: inset 0 0 0 3px #81232b, inset 0 0 0 4px #e6ac6f, 0 5px 15px #2606088f;
-  font: 700 1rem/1.3 system-ui, sans-serif;
+  box-shadow: inset 0 0 0 3px var(--rim, #81232b), inset 0 0 0 4px #e6ac6f, 0 5px 15px #2606088f;
+  font: 700 clamp(.85rem, 4vw, 1rem)/1.3 system-ui, sans-serif;
 }
+.christmas__shortcuts .christmas__read {
+  --rim: #133d30;
+  background: linear-gradient(#295c46, #0e3026);
+}
+.christmas__read svg { width: 1.65rem; rotate: -7deg; }
 .order-open svg { width: 1.5rem; color: #ffe49e; }
 #order-count {
+  position: absolute;
+  top: -.35rem;
+  right: .2rem;
   min-width: 1.4rem;
   padding: 0 .3rem;
   border-radius: 1rem;
@@ -28,26 +44,29 @@
   line-height: 1.4rem;
 }
 @media (min-aspect-ratio: 5/3) and (min-height: 591px) and (min-width: 1200px) {
-  .christmas .order-open { top: 50%; }
+  .christmas__shortcuts { top: 50%; }
 }
 @media (max-width: 850px) and (min-height: 591px), (max-width: 600px) and (orientation: portrait) {
-  .christmas .order-open {
+  .christmas__shortcuts {
     top: calc(86% - 3.2rem - env(safe-area-inset-bottom) / 2);
-    min-height: 44px;
-    padding-block: .5rem;
   }
+  .christmas__shortcuts button { min-height: 44px; }
 }
 @media (max-height: 680px) and (orientation: portrait) {
   .christmas { --tree-bottom: 33%; }
   .christmas__fir { width: min(62vw, 29cqh); }
-  .christmas .order-open { top: calc(85% - 3.2rem - env(safe-area-inset-bottom) / 2); }
+  .christmas__shortcuts { top: calc(85% - 3.2rem - env(safe-area-inset-bottom) / 2); }
 }
 @media (max-height: 590px) and (orientation: landscape) {
-  .christmas .order-open {
-    top: 51%;
+  .christmas__shortcuts {
+    top: 46%;
     left: 81%;
+    grid-template-columns: 1fr;
+    width: min(28vw, 10rem);
+    gap: .45rem;
+  }
+  .christmas__shortcuts button {
     gap: .4rem;
-    padding: .5rem .9rem;
     min-height: 44px;
     font-size: clamp(.78rem, 2.3vw, 1rem);
   }
@@ -264,7 +283,7 @@
 #order-receipt li { padding: .4rem 0; }
 #order-receipt li::before { content: "✓"; margin-right: .65rem; color: #287043; }
 @media (hover: hover) {
-  .order-open:hover, .room-order button:enabled:hover { filter: brightness(1.12); }
+  .christmas__shortcuts button:hover, .room-order button:enabled:hover { filter: brightness(1.12); }
   .order-item:not(.has-items):has(button:hover) { border-color: #2a6449; background: #f6f6e8; }
 }
 @media (max-height: 740px), (max-width: 355px) {

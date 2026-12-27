@@ -2983,7 +2983,9 @@
       letter.querySelector("article").scrollTop = 0;
     }
 
-    document.getElementById("open-welcome-letter").addEventListener("click", readLetter);
+    document.querySelectorAll('button[aria-controls="welcome-letter"]').forEach(button => {
+      button.addEventListener("click", readLetter);
+    });
     document.getElementById("welcome-order").addEventListener("click", () => {
       letter.close();
       // Al releerla desde Cartas, el carrito está en una pestaña oculta.

@@ -97,12 +97,13 @@
 
   // Espera a que termine el último mensaje o se cierre la última nota.
   function finishIfReady() {
-    if (finished || suggested || scene.querySelector("dialog[open]") || verse.hasChildNodes()) return;
+    if (finished || suggested || document.querySelector("dialog[open]") || verse.hasChildNodes()) return;
     if (scene.getClientRects().length && !document.hidden) showFarewell();
   }
 
   viewer.addEventListener("close", finishIfReady);
   letter.addEventListener("close", finishIfReady);
+  document.getElementById("welcome-letter").addEventListener("close", finishIfReady);
   scene.querySelector("#room-order").addEventListener("close", finishIfReady);
 
   // Reina-Valera 1909, con acentuación actual.

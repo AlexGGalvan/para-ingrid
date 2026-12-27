@@ -13,9 +13,9 @@
     <link rel="stylesheet" href="styles.css">
     <!-- Sin los estilos de los regalos, sus fotos a tamaño original tapan el árbol. -->
     <style>.christmas__gifts { display: none; }</style>
-    <link rel="stylesheet" href="navidad.css?v=sala-6">
-    <link rel="stylesheet" href="pedido.css?v=2">
-    <script src="navidad.js?v=sala-3" defer></script>
+    <link rel="stylesheet" href="navidad.css?v=sala-7">
+    <link rel="stylesheet" href="pedido.css?v=3">
+    <script src="navidad.js?v=sala-4" defer></script>
     <title>Para Ingrid</title>
 </head>
 
@@ -190,13 +190,25 @@
                                         data-note="Aunque la sorpresa estaba dentro de la cajita, para mí lo bonito empezaba desde que empezabas a abrirla.">
                                 </button>
                         </div>
-                        <button type="button" class="order-open" id="order-open" aria-haspopup="dialog" aria-controls="room-order">
-                            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-                                <path id="order-basket" d="M3 10h18l-2 9a2 2 0 0 1-2 1.5H7A2 2 0 0 1 5 19zM2 10h20M6 10l4-6m8 6-4-6M9 14l.5 3m5.5-3-.5 3"/>
-                            </svg>
-                            Pedir algo
-                            <span id="order-count" hidden></span>
-                        </button>
+                        <div class="christmas__shortcuts">
+                            <button type="button" class="christmas__read" aria-haspopup="dialog" aria-controls="welcome-letter"
+                                aria-label="Leer carta de la sala para Ingrid">
+                                <svg viewBox="0 0 32 24" aria-hidden="true" focusable="false">
+                                    <rect x="1" y="2" width="30" height="20" rx="2" fill="#f4d495"/>
+                                    <path d="M2 21 16 10 30 21M2 3 16 14 30 3" fill="#fff1c8" stroke="#bc8849"/>
+                                    <circle cx="16" cy="13" r="4.5" fill="#a32c36"/>
+                                    <path d="M16 15.5c-6-4-1.4-6 0-3.5 1.4-2.5 6-.5 0 3.5" fill="#ffe4a2"/>
+                                </svg>
+                                Leer carta
+                            </button>
+                            <button type="button" class="order-open" id="order-open" aria-haspopup="dialog" aria-controls="room-order">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                                    <path id="order-basket" d="M3 10h18l-2 9a2 2 0 0 1-2 1.5H7A2 2 0 0 1 5 19zM2 10h20M6 10l4-6m8 6-4-6M9 14l.5 3m5.5-3-.5 3"/>
+                                </svg>
+                                Pedir algo
+                                <span id="order-count" hidden></span>
+                            </button>
+                        </div>
                         <dialog id="room-order" class="room-order" aria-labelledby="order-title">
                             <header>
                                 <button type="button" id="order-close" aria-label="Cerrar carrito" autofocus>×</button>
@@ -2301,7 +2313,7 @@
         </style>
     </noscript>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js?v=carta-1"></script>
+    <script src="script.js?v=carta-2"></script>
 </body>
 
 </html>
