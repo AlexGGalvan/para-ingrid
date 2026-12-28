@@ -6,10 +6,10 @@
   const toys = {
     ethan: { name:'Ethan', base:'elefante', gala:'Tirantes de bosque', invierno:'Copos de cielo', cuadros:'Cuadritos de invierno', x:73, y:17 },
     ingrid: { name:'Ingrid', base:'panda', gala:'Medianoche de terciopelo', invierno:'Invierno de fresa', zafiro:'Flores de zafiro', x:72, y:16 },
-    alejandro: { name:'Alejandro', base:'perezoso', gala:'Un minuto antes de las doce', invierno:'Canela y miel', x:32, y:18 },
+    alejandro: { name:'Alejandro', base:'perezoso', gala:'Un minuto antes de las doce', invierno:'Canela y miel', celeste:'Royal Blue', x:32, y:18 },
     ringo: { name:'Ringo', base:'ringo', gala:'Brindis de invierno', invierno:'Copo de arándano', x:32, y:16 }
   };
-  const sets = { base:'Original', gala:'De gala', invierno:'Invierno', zafiro:'Zafiro', cuadros:'Cuadros' };
+  const sets = { base:'Original', gala:'De gala', invierno:'Invierno', zafiro:'Zafiro', cuadros:'Cuadros', celeste:'Celeste' };
   function hasSet(id, key) {
     return key === 'base' || (Object.hasOwn(sets, key) && Object.hasOwn(toys[id], key));
   }

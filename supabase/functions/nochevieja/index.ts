@@ -15,7 +15,9 @@ function valid(target: string, value: unknown) {
   const look = value as Record<string, unknown>;
   const between = (n: unknown, lo: number, hi: number) => typeof n === 'number' && n >= lo && n <= hi;
   const validSet = ['base','gala','invierno'].includes(look.set as string) ||
-    (target === 'ingrid' && look.set === 'zafiro') || (target === 'ethan' && look.set === 'cuadros');
+    (target === 'ingrid' && look.set === 'zafiro') ||
+    (target === 'ethan' && look.set === 'cuadros') ||
+    (target === 'alejandro' && look.set === 'celeste');
   return Object.keys(look).length === 6 && validSet &&
     ['none','lazo','flor','estrella'].includes(look.pin as string) &&
     between(look.x,10,90) && between(look.y,8,92) && between(look.size,11,42) &&
