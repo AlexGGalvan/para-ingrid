@@ -2391,17 +2391,20 @@
     const title = dialog.querySelector("#order-title");
     const summary = dialog.querySelector("#order-summary");
     const receipt = dialog.querySelector("#order-receipt");
-    const meal = dialog.querySelector("#order-meal");
     const delivery = form.querySelector(".order-delivery");
     const note = dialog.querySelector("#order-note");
     const error = dialog.querySelector("#order-error");
     const send = dialog.querySelector("#order-send");
     let sending = false;
 
-    // Cada foto sirve también para agregar la primera unidad.
+    // Las opciones con descripción tienen un campo order-<item>.
     const items = Array.from(form.querySelectorAll(".order-item"), card => {
       const name = card.dataset.item === "meal" ? "Comida" : card.querySelector("span").textContent;
-      const item = { card, name, count: 0 };
+      const description = form.querySelector("#order-" + card.dataset.item);
+      const item = { card, name, description, count: 0 };
+      if (description) {
+        description.addEventListener("input", () => description.setCustomValidity(""));
+      }
       const controls = document.createElement("div");
       controls.className = "order-quantity";
       function step(delta, label) {
@@ -2415,7 +2418,7 @@
           if (button.hidden || button.disabled) {
             (delta < 0 ? item.plus : item.minus).focus({ preventScroll: true });
           }
-          if (card.dataset.item === "meal" && item.count === 1 && delta > 0) meal.focus();
+          if (description && item.count === 1 && delta > 0) description.focus();
         });
         return button;
       }
@@ -2427,12 +2430,11 @@
       card.append(controls);
       return item;
     });
-    const food = items.find(item => item.card.dataset.item === "meal");
 
     function update() {
       let total = 0;
       for (const item of items) {
-        const { card, count, minus, plus, number } = item;
+        const { card, count, minus, plus, number, description } = item;
         total += count;
         card.classList.toggle("has-items", count > 0);
         minus.hidden = number.hidden = count === 0;
@@ -2440,9 +2442,12 @@
         number.textContent = count;
         plus.textContent = count ? "+" : "+ Agregar";
         plus.disabled = sending || count >= 99;
+        if (description) {
+          description.parentElement.hidden = !count;
+          description.disabled = sending || !count;
+          if (!count) description.setCustomValidity("");
+        }
       }
-      meal.parentElement.hidden = !food.count;
-      meal.disabled = sending || !food.count;
       delivery.disabled = note.disabled = close.disabled = sending;
       send.disabled = sending || !total;
       send.querySelector("span").textContent = sending ? "Enviando…" : "Enviar pedido a Alejandro";
@@ -2467,19 +2472,20 @@
       receipt.hidden = true;
       form.hidden = false;
     });
-    meal.addEventListener("input", () => meal.setCustomValidity(""));
     form.addEventListener("submit", async event => {
       event.preventDefault();
       if (sending || form.elements._gotcha.value) return;
-      if (food.count && !meal.value.trim()) {
-        meal.setCustomValidity("Escribe qué te gustaría comer.");
-        meal.reportValidity();
-        return;
+      const lines = [];
+      for (const { count, name, description } of items) {
+        if (!count) continue;
+        const detail = description?.value.trim();
+        if (description && !detail) {
+          description.setCustomValidity("Escribe qué te gustaría pedir.");
+          description.reportValidity();
+          return;
+        }
+        lines.push(count + " × " + name + (detail ? " — " + detail : ""));
       }
-      const lines = items.filter(i => i.count).map(item => {
-        const label = item === food ? "Comida — " + meal.value.trim() : item.name;
-        return item.count + " × " + label;
-      });
       if (!lines.length) return;
       const fields = {
         _subject: "Pedido de Ingrid · Sala",

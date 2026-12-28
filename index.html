@@ -14,7 +14,7 @@
     <!-- Sin los estilos de los regalos, sus fotos a tamaño original tapan el árbol. -->
     <style>.christmas__gifts { display: none; }</style>
     <link rel="stylesheet" href="navidad.css?v=sala-7">
-    <link rel="stylesheet" href="pedido.css?v=3">
+    <link rel="stylesheet" href="pedido.css?v=4">
     <script src="navidad.js?v=sala-4" defer></script>
     <title>Para Ingrid</title>
 </head>
@@ -233,10 +233,25 @@
                                         <div class="order-plate" aria-hidden="true"></div>
                                         <span>Pedir comida</span>
                                     </div>
+                                    <label hidden>¿Qué quieres comer?
+                                        <input id="order-meal" type="text" maxlength="180" placeholder="Por ejemplo, sushi de salmón" disabled required>
+                                    </label>
+                                    <div class="order-item order-item--custom" data-item="custom">
+                                        <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                                            <path d="M7 13h23l2 20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#fae4ae"/>
+                                            <path d="M13 16v-6a5.5 5.5 0 0 1 11 0v6"/>
+                                            <path d="M18.5 19q1 5 5.5 6-4.5 1-5.5 6-1-5-5.5-6 4.5-1 5.5-6" fill="currentColor"/>
+                                            <path d="M32 3q1 5 5 6-4 1-5 6-1-5-5-6 4-1 5-6" fill="#ffdc82" stroke="#96611c"/>
+                                        </svg>
+                                        <div>
+                                            <span>Pedido especial</span>
+                                            <small>¿No está en la lista?</small>
+                                        </div>
+                                    </div>
+                                    <label hidden>¿Qué te gustaría pedir?
+                                        <input id="order-custom" type="text" maxlength="180" placeholder="Ej. Una libreta de cuadros" disabled required>
+                                    </label>
                                 </div>
-                                <label hidden>¿Qué quieres comer?
-                                    <input id="order-meal" type="text" maxlength="180" placeholder="Por ejemplo, sushi de salmón" disabled required>
-                                </label>
                                 <fieldset class="order-delivery">
                                     <legend>¿Dónde te dejo el pedido?</legend>
                                     <div>
@@ -258,7 +273,7 @@
                                     </div>
                                 </fieldset>
                                 <label>Nota para Alejandro <small>(opcional)</small>
-                                    <textarea id="order-note" rows="2" maxlength="400" placeholder="Sabores, colores, detalles…"></textarea>
+                                    <textarea id="order-note" rows="2" maxlength="400" placeholder="Sabor, color, marca, tienda o enlace…"></textarea>
                                 </label>
                                 <input type="text" name="_gotcha" class="story-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
                                 <p class="order-summary" id="order-summary" role="status">Tu carrito está vacío.</p>
@@ -2313,7 +2328,7 @@
         </style>
     </noscript>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js?v=carta-3"></script>
+    <script src="script.js?v=pedido-4"></script>
 </body>
 
 </html>

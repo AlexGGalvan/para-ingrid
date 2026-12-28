@@ -191,6 +191,27 @@
 }
 .order-item:not(.has-items) button::before { content: ""; position: absolute; inset: 0; }
 .room-order label { display: block; margin-top: .8rem; font-weight: 650; }
+.order-items > label {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.order-item.order-item--custom {
+  grid-column: 1 / -1;
+  grid-template: auto / auto minmax(0, 1fr) auto;
+  gap: .55rem;
+  padding: .55rem .7rem;
+  text-align: left;
+  justify-items: start;
+  font-size: .91rem;
+  line-height: 1.25;
+}
+.order-item--custom:not(.has-items) { border: 1px dashed #af8648; }
+.order-item--custom svg { width: 2.2rem; }
+.order-item--custom small { display: block; margin-top: .12rem; }
+@media (max-width: 380px) {
+  .order-item.order-item--custom { grid-template-columns: 1fr auto; gap: .3rem; }
+  .order-item--custom svg { display: none; }
+}
 .order-delivery {
   margin: .8rem 0 0;
   min-width: 0;
@@ -246,7 +267,7 @@
   .order-delivery svg { display: none; }
 }
 .room-order small { color: #55675b; font-size: .8rem; font-weight: 400; }
-.room-order textarea, #order-meal {
+.room-order textarea, .order-items input {
   display: block;
   width: 100%;
   margin-top: .3rem;
@@ -294,10 +315,12 @@
   .order-summary, #order-error { margin: .5rem 0; }
 }
 @media (max-width: 480px) and (min-height: 741px) {
+  .room-order { max-height: 96dvh; }
   .room-order header { padding-block: .7rem; }
-  #order-form { padding-block: .75rem; }
+  #order-form { padding-block: .65rem; }
   #order-form > label, .order-delivery { margin-top: .6rem; }
-  .order-item { --photo-height: clamp(3.8rem, 8svh, 5rem); padding-block: .5rem; gap: .25rem; }
+  .order-items { gap: .5rem; }
+  .order-item { --photo-height: clamp(3.25rem, 6.5svh, 5rem); padding-block: .35rem; gap: .25rem; }
   .order-summary, #order-error { margin: .55rem 0; }
 }
 @media (max-height: 610px) and (orientation: portrait) {
