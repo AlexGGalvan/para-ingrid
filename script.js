@@ -2994,16 +2994,6 @@
       order.focus({ preventScroll: true });
       order.click();
     });
-
-    // Volver del armario o de la cocina no debe interrumpir la visita.
-    const dismissed = "para-ingrid:carta-de-la-sala";
-    try {
-      if (sessionStorage.getItem(dismissed)) return;
-    } catch { /* La carta también funciona con el almacenamiento bloqueado. */ }
-    letter.addEventListener("close", () => {
-      try { sessionStorage.setItem(dismissed, "1"); } catch { /* Sin persistencia. */ }
-    }, { once: true });
-    readLetter();
   })();
 
   (function setupPhotoMemories() {
