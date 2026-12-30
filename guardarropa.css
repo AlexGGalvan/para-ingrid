@@ -52,45 +52,6 @@ h1 i { color:var(--gold) }
 }
 .friend { position:relative; display:grid; justify-items:center; align-content:end; gap:.6rem }
 .name { padding:.35em 1.05em; font-size:clamp(1.05rem,1.55vw,1.65rem); min-height:41px }
-.toy { display:block; position:relative; width:100%; aspect-ratio:1; isolation:isolate }
-.toy::before {
-  content:""; position:absolute; inset:85% 0 -5%; z-index:-1;
-  background:radial-gradient(ellipse,#260e06a8 0%,#250b063b 43%,transparent 70%);
-}
-.outfit { position:absolute; inset:0; display:block; transform-origin:50% 100% }
-.plush { width:100%; height:100%; object-fit:contain; filter:drop-shadow(1px 6px 5px #1f090947) }
-.pulsera, .sombrero { position:absolute; pointer-events:none }
-.pulsera img, .sombrero img { width:100% }
-/* Each outfit illustration has a slightly different wrist position. */
-.pulsera {
-  left:39.5%; top:84%; width:19.5%; transform:translate(-50%,-50%) rotate(-18deg);
-  filter:drop-shadow(0 1px 1px #160d09c9);
-}
-.pulsera img { filter:contrast(1.3) brightness(1.13) }
-.pulsera::after {
-  content:""; position:absolute; top:29%; left:65%; width:22%; aspect-ratio:1;
-  background:#fff; transform:translate(-50%,-50%) rotate(20deg);
-  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
-}
-[data-set="gala"] .pulsera {
-  left:35.2%; top:77%; width:13.6%; transform:translate(-50%,-50%) rotate(-26deg);
-}
-[data-set="invierno"] .pulsera {
-  left:42%; top:83.1%; width:14.1%; transform:translate(-50%,-50%) rotate(-30deg);
-}
-[data-set="zafiro"] .pulsera {
-  left:38.1%; top:73.2%; width:11.7%; transform:translate(-50%,-50%) rotate(-17deg);
-}
-.outfit[data-accessory="sombrero"] { transform:scale(.825) }
-.sombrero {
-  width:86%; left:7.5%; top:-23%; transform:rotate(-3deg);
-  filter:drop-shadow(0 3px 2px #341a0c5c);
-}
-[data-set="celeste"] .sombrero { width:80%; left:10% }
-.pin {
-  position:absolute; transform:translate(-50%,-50%) rotate(var(--angle,-12deg));
-  filter:drop-shadow(1px 3px 2px #210f1266);
-}
 .friend .toy { transition:transform .28s ease; transform-origin:50% 90% }
 @media (hover:hover) {
   .friend:hover .toy, .friend:focus-visible .toy { transform:translateY(-3%) scale(1.04) }

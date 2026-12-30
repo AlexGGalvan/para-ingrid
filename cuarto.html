@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d2030">
+  <title>El cuarto de los peluches · Para Ingrid</title>
+  <script src="maintenance.js"></script>
+  <link rel="preload" as="image" href="assets/cuarto/fondo.webp?v=cuna">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="peluches.css?v=1">
+  <link rel="stylesheet" href="cuarto.css?v=3">
+  <script async id="realtime" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
+  <script defer src="nochevieja.js?v=cuarto-2"></script>
+  <script defer src="peluches.js?v=1"></script>
+  <script defer src="cuarto.js?v=2"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="moon" viewBox="0 0 32 32">
+      <path d="M27 19A12 12 0 0 1 13 5 12 12 0 1 0 27 19Z"/>
+      <path d="M22 3q0 5 4.5 5-4.5 0-4.5 5 0-5-4.5-5Q22 8 22 3Z" fill="currentColor"/>
+      <path d="M29 12v4m2-2h-4"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="7"/>
+      <path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/>
+    </symbol>
+    <symbol id="shirt" viewBox="0 0 32 32">
+      <path d="m11 4-6 3-3 11 5 2 2-5-1 13h16l-1-13 2 5 5-2-3-11-6-3Zm0 0 5 10 5-10M16 14v14M8 9l2 5 6-2 6 2 2-5M19 18h3v4h-3Z"/>
+    </symbol>
+    <symbol id="bible" viewBox="0 0 32 32">
+      <path d="M7 26V7a3 3 0 0 1 3-3h16v19H10a3 3 0 0 0 0 6h16M24 23v6M16.5 8v11m-4-7.5h8"/>
+    </symbol>
+    <symbol id="hanger" viewBox="0 0 24 24">
+      <path d="M9 6a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2.2m0 0L2.6 17a1 1 0 0 0 .5 2h17.8a1 1 0 0 0 .5-2Z"/>
+    </symbol>
+    <symbol id="chat" viewBox="0 0 24 24">
+      <path d="M6 18 3 21v-5a8.5 8.5 0 0 1-1-4C2 6.8 6.5 3 12 3s10 3.8 10 9-4.5 8.5-10 8.5A11 11 0 0 1 6 18Z"/>
+      <path d="M7.5 12h.2m4.2 0h.2m4.2 0h.2" stroke-width="2.7"/>
+    </symbol>
+  </svg>
+  <main>
+    <div class="scene">
+      <header>
+        <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>Sala</a>
+        <h1>El cuarto</h1>
+        <a href="guardarropa.html"><svg aria-hidden="true"><use href="#hanger"/></svg>Armario</a>
+      </header>
+      <div class="bubbles" aria-live="polite"></div>
+      <div class="beds" role="group" aria-label="Elige un peluche">
+        <button type="button" data-id="ingrid"></button>
+        <button type="button" data-id="ethan"></button>
+        <button type="button" data-id="alejandro"></button>
+      </div>
+      <template id="bed">
+        <span class="bed-space" aria-hidden="true">
+          <span class="figure">
+            <span class="day"></span>
+            <span class="pajamas"></span>
+            <span class="sleeping"></span>
+          </span>
+        </span>
+        <span class="dream" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
+        <span class="prayer" aria-hidden="true"><svg><use href="#bible"/></svg></span>
+        <span class="name"></span>
+        <span class="status"></span>
+      </template>
+    </div>
+    <section class="controls" aria-labelledby="selected">
+      <p class="hint">Toca un peluche para cuidarlo</p>
+      <div class="look">
+        <div id="portrait" aria-hidden="true"></div>
+        <div>
+          <h2 id="selected"></h2>
+          <p id="clothes"></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="rest" disabled>
+          <svg aria-hidden="true"><use href="#moon"/></svg><span>Dormir</span>
+        </button>
+        <button type="button" id="change" disabled>
+          <svg aria-hidden="true"><use href="#shirt"/></svg><span>Poner pijama</span>
+        </button>
+        <button type="button" id="pray" disabled>
+          <svg aria-hidden="true"><use href="#bible"/></svg><span>Orar</span>
+        </button>
+      </div>
+      <div class="extras">
+        <button id="write" type="button" aria-haspopup="dialog" disabled>
+          <svg aria-hidden="true"><use href="#chat"/></svg><span>Escribir mensaje</span>
+        </button>
+        <a id="closet" href="guardarropa.html"><svg aria-hidden="true"><use href="#hanger"/></svg>Cambiar ropa</a>
+      </div>
+      <p id="sync" role="status"></p>
+      <p id="reflection" aria-live="polite"></p>
+    </section>
+  </main>
+  <dialog id="letter" aria-labelledby="speaker">
+    <form id="speech">
+      <button type="button" id="close" aria-label="Cerrar mensaje" autofocus>×</button>
+      <h2 id="speaker"></h2>
+      <p id="full-message" dir="auto"></p>
+      <div id="editor">
+        <textarea id="draft" rows="4" maxlength="120" aria-label="Mensaje" aria-describedby="lifetime"
+          placeholder="Buenas noches a ambos" dir="auto"></textarea>
+        <div class="guide">
+          <span id="lifetime">Se borrará al despertar.</span>
+          <span id="count"></span>
+        </div>
+      </div>
+      <p id="send-error" role="alert"></p>
+      <div class="buttons">
+        <button type="button" id="erase">Borrar</button>
+        <button type="submit" id="save">Dejar mensaje</button>
+        <button type="button" id="edit">Editar mensaje</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

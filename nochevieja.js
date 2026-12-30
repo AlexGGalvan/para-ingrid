@@ -3,6 +3,7 @@
   const url = 'https://ewmvgauuvppjosthllrr.supabase.co';
   const endpoint = url + '/functions/v1/nochevieja';
   const publishableKey = 'sb_publishable_-oCMCeTdP9uJNw9uuZWnUg_gHtS6nJN';
+  const beds = url + '/rest/v1/cuarto_peluches?select=peluche,actividad,pijama,mensaje,version';
   const keyName = 'vestidor.v1.pedidos';
   const prefix = 'nochevieja.v1.';
   const targets = ['ingrid','alejandro','ethan','ringo','cena'];
@@ -12,7 +13,22 @@
   const shared = new Map();
   const rendered = new Map();
   let apply, channel, refreshTimer, connected = false, loading = false, catchUp = false;
-  let sessionKey;
+  let sessionKey, renderBed;
+
+  // Dormir y cambiarse de pijama nunca escriben sobre el conjunto del armario.
+  async function bedroom(id, change, version) {
+    const filter = id ? '&peluche=eq.' + encodeURIComponent(id) : '';
+    const response = await fetch(beds + filter + (version ? '&version=eq.' + version : ''), {
+      headers: {apikey:publishableKey, ...(id && {'Content-Type':'application/json', Prefer:'return=representation'})},
+      method:id ? 'PATCH' : 'GET', body:JSON.stringify(change),
+      cache:'no-store', keepalive:!!id, signal:AbortSignal.timeout(10000)
+    });
+    if (!response.ok) throw new Error('No se pudo actualizar el cuarto.');
+    const rows = await response.json();
+    if (version && !rows.length) throw new Error('El peluche cambió.', { cause:'conflict' });
+    if (rows.length !== (id ? 1 : 3)) throw new Error('Faltan peluches.');
+    rows.forEach(renderBed);
+  }
 
   function browserKey(create) {
     if (sessionKey) return sessionKey;
@@ -97,16 +113,17 @@
     if (loading) { catchUp = true; return; }
     loading = true;
     clearTimeout(refreshTimer);
-    try {
-      const rows = await send({action:'load'});
+    const requests = [send({action:'load'}).then(rows => {
       rows.forEach(receive);
       retry();
-    } catch { /* Conservar la última vista durante una desconexión. */ }
-    finally {
-      loading = false;
-      refreshTimer = setTimeout(refresh, catchUp ? 0 : pending.size || !connected ? 4000 : 60000);
-      catchUp = false;
-    }
+    })];
+    if (renderBed) requests.push(bedroom());
+    const results = await Promise.allSettled(requests);
+    const failed = results.some(result => result.status === 'rejected');
+    loading = false;
+    refreshTimer = setTimeout(refresh, catchUp ? 0 : failed || pending.size || !connected ? 4000 : 60000);
+    catchUp = false;
+    if (renderBed) state('cuarto',failed ? 'offline' : 'ready');
   }
   function subscribe() {
     if (!window.supabase?.createClient || channel) return;
@@ -114,14 +131,18 @@
       auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}
     });
     channel = client.channel('casa-nochevieja')
-      .on('postgres_changes',{event:'*',schema:'public',table:'casa_compartida'}, event => receive(event.new))
-      .subscribe(status => {
-        connected = status === 'SUBSCRIBED';
-        refresh();
-      });
+      .on('postgres_changes',{event:'*',schema:'public',table:'casa_compartida'}, event => receive(event.new));
+    if (renderBed) {
+      channel.on('postgres_changes',{event:'UPDATE',schema:'public',table:'cuarto_peluches'}, event => renderBed(event.new));
+    }
+    channel.subscribe(status => {
+      connected = status === 'SUBSCRIBED';
+      refresh();
+    });
   }
-  function restore(render) {
+  function restore(render, onBed) {
     apply = render;
+    renderBed = onBed;
     for (const target of targets) {
       const saved = cached(target);
       if (saved?.value && !pending.has(target)) {
@@ -144,7 +165,7 @@
     }
   });
   window.Nochevieja = {
-    save, restore, browserKey,
+    save, restore, browserKey, changeBed:bedroom, refresh,
     requests: () => send({action:'requests'}),
     async request(id,text) {
       const result = await send({action:'request',id,text,shared:true});
