@@ -6,13 +6,13 @@
   <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#fffcf7">
-  <title>Ver celular · Para Ingrid</title>
+  <title>Instagram · Para Ingrid</title>
   <script src="maintenance.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="entre-dos.css?v=celular-1">
-  <script defer src="entre-dos.js?v=celular-1"></script>
+  <link rel="stylesheet" href="entre-dos.css?v=historias-2">
+  <script defer src="entre-dos.js?v=historias-2"></script>
 </head>
 <body>
   <svg width="0" height="0" class="symbols" aria-hidden="true">
@@ -32,13 +32,15 @@
   <main>
     <header class="top">
       <a id="leave" href="index.html"><svg aria-hidden="true"><use href="#back"/></svg><span>Sala</span></a>
-      <h1>Ver celular<svg viewBox="0 0 40 45" aria-hidden="true"><path d="M7 32C-5 1 15 3 16 20 33-13 47 9 7 32Zm-2 6q10-6 21-8"/></svg></h1>
-      <span id="identity"></span>
+      <h1>Instagram<svg viewBox="0 0 40 45" aria-hidden="true"><path d="M7 32C-5 1 15 3 16 20 33-13 47 9 7 32Zm-2 6q10-6 21-8"/></svg></h1>
+      <button id="identity" type="button" aria-label="Ver mis publicaciones"></button>
     </header>
     <section id="stories" aria-label="Historias de 24 horas">
-      <button data-new="historia"><span class="ring create"><svg><use href="#camera"/></svg><b>+</b></span>Tu historia</button>
-      <button data-profile="panda"><span class="ring"><img alt="" src="assets/panda.webp"></span>Panda</button>
-      <button data-profile="perezoso"><span class="ring"><img alt="" src="assets/perezoso.webp"></span>Perezoso</button>
+      <div class="own-story">
+        <button id="mine" type="button"><span class="ring"></span>Tu historia</button>
+        <button data-new="historia" type="button" aria-label="Añadir historia"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+      </div>
+      <button id="other" type="button"><span class="ring"></span></button>
     </section>
     <div id="notice" role="status">Abriendo el álbum…</div>
     <section id="filter" hidden><button id="clear" class="icon" aria-label="Ver ambos perfiles"><svg><use href="#back"/></svg></button><h2></h2></section>

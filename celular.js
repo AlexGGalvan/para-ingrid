@@ -26,7 +26,7 @@
   function open() {
     if (phone.open) return;
     const screen = document.createElement('iframe');
-    screen.title = 'Ver celular';
+    screen.title = 'Instagram';
     screen.referrerPolicy = 'no-referrer';
     screen.src = link.href;
     phone.prepend(screen);

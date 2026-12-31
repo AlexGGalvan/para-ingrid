@@ -41,6 +41,7 @@
     }
   }
   const me = token ? 'perezoso' : 'panda';
+  const other = me === 'panda' ? 'perezoso' : 'panda';
   const day = 86400000;
   let posts = [], stories = [], more = false, view = 'timeline', filter = '', opened = '', commenting = '';
   let busy = false, sequence = 0, ready = false, offset = 0, refreshAt = 0, lastFeed = '';
@@ -88,7 +89,8 @@
   }
   function who(post, link = false) {
     const node = link ? button('Ver publicaciones de '+names[post.autor],null,() => go('album',post.autor),'who') : el('div','who');
-    const info = el('span','',names[post.autor]);
+    const ownStory = post.tipo === 'historia' && post.autor === me;
+    const info = el('span','',ownStory ? 'Tu historia' : names[post.autor]);
     info.append(time(post.creado));
     node.append(avatar(post.autor),info);
     return node;
@@ -118,12 +120,12 @@
   }
 
   function render() {
-    document.querySelectorAll('[data-profile]').forEach(b => {
-      const author = b.dataset.profile;
-      const count = storyOf(author).length;
-      b.classList.toggle('live',!!count);
-      b.setAttribute('aria-label',names[author]+(count ? ', ver historias' : ', ver publicaciones'));
-    });
+    const mine = storyOf(me).length > 0;
+    const theirs = storyOf(other).length > 0;
+    $('mine').classList.toggle('live',mine);
+    $('mine').setAttribute('aria-label',mine ? 'Tu historia, ver historias' : 'Tu historia, crear historia');
+    $('other').classList.toggle('live',theirs);
+    $('other').setAttribute('aria-label',names[other]+(theirs ? ', ver historias' : ', ver publicaciones'));
     const visible = posts.filter(p => !filter || p.autor === filter);
     $('filter').hidden = !filter;
     if (filter) $('filter').querySelector('h2').textContent = 'Álbum de '+names[filter];
@@ -223,11 +225,20 @@
     await refresh({append:true});
     $('more').disabled = false;
   };
-  document.querySelectorAll('[data-profile]').forEach(b => b.onclick = () => {
-    const author = b.dataset.profile, first = storyOf(author)[0];
+  $('identity').onclick = () => go('album',me);
+  $('mine').querySelector('.ring').append(avatar(me));
+  $('other').querySelector('.ring').append(avatar(other));
+  $('other').append(names[other]);
+  $('mine').onclick = () => {
+    const first = storyOf(me)[0];
     if (first) show(first.id);
-    else go('album',author);
-  });
+    else compose('historia');
+  };
+  $('other').onclick = () => {
+    const first = storyOf(other)[0];
+    if (first) show(first.id);
+    else go('album',other);
+  };
   function reactions(post) {
     const liked = post.corazones.some(h => h.autor === me);
     const actions = el('div','actions');
@@ -237,7 +248,8 @@
     const chat = button('Comentar','bubble',() => comments(post.id),'');
     if (post.corazones.length) like.append(String(post.corazones.length));
     if (post.comentarios.length) chat.append(String(post.comentarios.length));
-    actions.append(like,chat);
+    if (post.tipo !== 'historia' || post.autor !== me) actions.append(like);
+    actions.append(chat);
     const result = document.createDocumentFragment();
     result.append(actions);
     if (post.corazones.length) result.append(el('p','hearts','Le gusta a '+post.corazones.map(h => names[h.autor]).join(' y a ')));
@@ -401,14 +413,15 @@
       throw Error('large');
     } finally { URL.revokeObjectURL(url); }
   }
-  document.querySelectorAll('[data-new]').forEach(b => b.onclick = () => {
+  function compose(kind) {
     if (!ready || busy) return notify(ready ? 'Guardando…' : 'Espera a que abra el álbum.');
     draft = crypto.randomUUID();
     $('editor').reset();
     preview(null);
-    setType(b.dataset.new);
+    setType(kind);
     $('compose').showModal();
-  });
+  }
+  document.querySelectorAll('[data-new]').forEach(b => b.onclick = () => compose(b.dataset.new));
   document.querySelectorAll('[data-type]').forEach(b => b.onclick = () => setType(b.dataset.type));
   $('choose').onclick = () => $('file').click();
   $('remove').onclick = () => preview(null);

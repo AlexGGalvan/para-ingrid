@@ -34,16 +34,16 @@ main { margin: auto; max-width: 560px; min-height: 100svh; background: var(--pap
 #identity, #by { justify-self: end; display: grid; justify-items: center; gap: 2px; font-size: .7rem; font-weight: 600; }
 .avatar, .ring img { border-radius: 50%; background: #f9d8d6; object-fit: cover; object-position: 50% 0; width: 100%; height: 100%; }
 .avatar { width: 36px; height: 36px; flex: none; }
-img.sloth, [data-profile=perezoso] img { background: #f8dfb8; }
-#stories { display: flex; padding: 8px 4% 17px; justify-content: space-evenly; gap: 4%; border-bottom: 1px solid var(--line); }
+img.sloth { background: #f8dfb8; }
+#stories { display: flex; padding: 8px 4% 17px; justify-content: center; gap: 14%; border-bottom: 1px solid var(--line); }
 #stories button { flex-direction: column; font-size: .8rem; gap: 5px; }
 .ring { width: clamp(64px,18vw,81px); height: clamp(64px,18vw,81px); position: relative; border-radius: 50%;
   padding: 2px; background: #e7d5cb; }
 .ring img { display: block; border: 3px solid var(--paper); }
-.ring.create { background: var(--tint); display: grid; place-items: center; color: var(--berry); border: 1.5px dashed #ce8393; }
-.create svg { width: 31px; height: 31px; stroke-width: 1.55; }
-.create b { position: absolute; right: -2px; bottom: 0; background: var(--berry); border-radius: 50%; font-size: 1.2rem;
-  border: 2px solid var(--paper); width: 26px; height: 26px; color: white; line-height: 22px; }
+.own-story { position: relative; display: flex; }
+.own-story [data-new] { position: absolute; right: -11px; bottom: 10px; width: 44px; border-radius: 50%; }
+.own-story svg { width: 28px; height: 28px; padding: 3px; color: white; background: var(--berry);
+  border: 2px solid var(--paper); border-radius: 50%; stroke-width: 2.5; }
 .live .ring { background: linear-gradient(45deg,#faaf38,#f2365c,#974495); padding: 3px; }
 .live { color: var(--berry); }
 #notice:not(:empty) { padding: 15px; text-align: center; background: #fcf1ed; font-size: .9rem; }
