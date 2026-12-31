@@ -965,13 +965,6 @@ html:has(.christmas dialog[open], .welcome-letter[open]) {
   box-shadow: 0 4px 14px #341b0999, inset 0 0 0 3px #142d46, inset 0 0 0 4px #edc07699;
 }
 .christmas__room.christmas__bedroom svg { width: 1.3rem; }
-.christmas__room.christmas__album {
-  background: linear-gradient(#883956, #57182f);
-  color: #fff2cf;
-  box-shadow: 0 4px 14px #341b0999, inset 0 0 0 3px #68203d, inset 0 0 0 4px #edc07699;
-  white-space: nowrap;
-}
-.christmas__room.christmas__album svg { width: 1.35rem; }
 .christmas__room:focus-visible { outline: 2px solid ivory; outline-offset: 4px; }
 .christmas__room:is(:hover, :focus-visible) { filter: brightness(1.1); }
 .christmas .christmas__hint[hidden] { display: none; }

@@ -4,10 +4,23 @@
   const endpoint = 'https://ewmvgauuvppjosthllrr.supabase.co/functions/v1/entre-dos';
   const headers = { apikey:'sb_publishable_-oCMCeTdP9uJNw9uuZWnUg_gHtS6nJN' };
   const names = { panda:'Panda', perezoso:'Perezoso' };
-  // La clave solo viaja a la función. Recargar conserva este acceso, abrir el enlace normal no.
+  // Solo las visitas con perfil explícito usan la clave de esta pestaña.
   const special = new URLSearchParams(location.search).get('perfil') === 'perezoso';
+  const roomKey = 'para-ingrid.celular.perezoso';
+  function roomToken() {
+    try { return sessionStorage.getItem(roomKey); } catch { return null; }
+  }
+  const leave = $('leave');
+  if (window !== window.parent) {
+    leave.querySelector('span').textContent = 'Cerrar';
+    leave.setAttribute('aria-label','Guardar celular');
+    leave.onclick = event => {
+      event.preventDefault();
+      window.parent.postMessage('guardar-celular',location.origin);
+    };
+  }
   const token = special && (location.hash ? new URLSearchParams(location.hash.slice(1)).get('perezoso')
-    : history.state?.perezoso);
+    : history.state?.perezoso || roomToken());
   if (special && (!token || !/^[a-f0-9]{64}$/.test(token))) {
     $('notice').textContent = 'Abre el enlace completo de Perezoso para entrar.';
     document.querySelectorAll('button').forEach(b => b.disabled = true);
@@ -18,6 +31,14 @@
     headers['x-perezoso'] = token;
     history.replaceState({perezoso:token},'',location.pathname+location.search);
     window.addEventListener('hashchange',() => location.reload());
+    if (window === window.parent) {
+      leave.addEventListener('click', () => {
+        try {
+          sessionStorage.setItem(roomKey,token);
+          leave.href = 'index.html?perfil=perezoso';
+        } catch { /* Sin almacenamiento, el enlace especial sigue abriendo el celular. */ }
+      });
+    }
   }
   const me = token ? 'perezoso' : 'panda';
   const day = 86400000;

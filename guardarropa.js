@@ -206,7 +206,12 @@
   $('wear').onclick = () => {
     shareLook();
     modal.close();
-    if (fromRoom) location.href = 'cuarto.html#' + (selected === 'ringo' ? fromRoom : selected);
+    if (fromRoom) {
+      const destination = new URL('cuarto.html',location.href);
+      if (new URLSearchParams(location.search).get('perfil') === 'perezoso') destination.searchParams.set('perfil','perezoso');
+      destination.hash = selected === 'ringo' ? fromRoom : selected;
+      location.href = destination.href;
+    }
   };
 
   // Photos stay on this device until the visitor chooses to send one.
