@@ -965,6 +965,13 @@ html:has(.christmas dialog[open], .welcome-letter[open]) {
   box-shadow: 0 4px 14px #341b0999, inset 0 0 0 3px #142d46, inset 0 0 0 4px #edc07699;
 }
 .christmas__room.christmas__bedroom svg { width: 1.3rem; }
+.christmas__room.christmas__album {
+  background: linear-gradient(#883956, #57182f);
+  color: #fff2cf;
+  box-shadow: 0 4px 14px #341b0999, inset 0 0 0 3px #68203d, inset 0 0 0 4px #edc07699;
+  white-space: nowrap;
+}
+.christmas__room.christmas__album svg { width: 1.35rem; }
 .christmas__room:focus-visible { outline: 2px solid ivory; outline-offset: 4px; }
 .christmas__room:is(:hover, :focus-visible) { filter: brightness(1.1); }
 .christmas .christmas__hint[hidden] { display: none; }
@@ -1106,8 +1113,8 @@ html:has(.christmas dialog[open], .welcome-letter[open]) {
   .christmas__actions {
     bottom: calc(.65rem + env(safe-area-inset-bottom));
     display: grid;
-    grid-template-columns: repeat(3, min(30vw, 10rem));
-    gap: .35rem .5rem;
+    grid-template-columns: repeat(4, min(22.8vw, 10rem));
+    gap: .35rem 1vw;
   }
   .christmas .christmas__hint {
     grid-column: 1 / -1;
@@ -1119,9 +1126,10 @@ html:has(.christmas dialog[open], .welcome-letter[open]) {
   }
   .christmas__room {
     min-height: 46px;
-    padding-inline: .35rem;
-    gap: .35rem;
-    font-size: clamp(.76rem, 3.5vw, .92rem);
+    flex-direction: column;
+    padding: .4rem .1rem;
+    gap: .1rem;
+    font-size: clamp(.71rem, 3vw, .88rem);
   }
   .christmas__room svg + svg { display: none; }
 }
@@ -1177,7 +1185,9 @@ html:has(.christmas dialog[open], .welcome-letter[open]) {
     padding: .4rem;
     gap: .35rem;
   }
-  .christmas .christmas__hint { width: 32%; }
+  .christmas .christmas__hint { width: 30%; }
+  .christmas__room { width: 17%; padding-inline: .15rem; }
+  .christmas__room svg:first-child { width: 1rem; }
   .christmas__snow-switch { left: .75rem; top: .75rem; right: auto; bottom: auto; }
 }
 
