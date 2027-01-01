@@ -170,7 +170,10 @@
   width: min(62vw, 31svh);
   width: min(62vw, 31cqh);
   aspect-ratio: 3 / 4;
+  pointer-events: none;
 }
+
+.christmas__fir button { pointer-events: auto; }
 
 .christmas__fir::before {
   content: "";
@@ -204,6 +207,115 @@
 .christmas button:focus-visible {
   outline: 2px solid ivory;
   outline-offset: 5px;
+}
+
+.wall-photos {
+  --frame: min(6.8cqw, 9cqh);
+  position: absolute;
+  top: 26%;
+  right: 27%;
+  display: grid;
+  grid-template-columns: repeat(3, var(--frame));
+  gap: min(1.5cqw, 1cqh);
+}
+
+.wall-photos button {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid #54290e;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #c58b4c, #602f14 40%, #935227 74%, #e6ad63);
+  box-shadow: inset 0 0 0 1px #f1bb6d, 0 2px 2px #030b08a6, 1px 5px 9px #0008;
+  cursor: zoom-in;
+}
+
+/* Ventanas de 480 × 480 sobre la tira original de 600 × 1800, en y = 98, 588 y 1078. */
+.wall-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #f8edce url("assets/fotos-sala.png") center var(--photo-y) / 125% 375% no-repeat;
+}
+
+.wall-photo--first  { --photo-y: 7.424242%; }
+.wall-photo--second { --photo-y: 44.545455%; }
+.wall-photo--third  { --photo-y: 81.666667%; }
+
+.wall-photos .wall-photo {
+  width: 81%;
+  box-shadow: 0 0 0 calc(var(--frame) * .045) #ffe4b4, inset 0 1px 3px #39180780;
+  filter: sepia(.15) brightness(.92);
+}
+
+.wall-photos button:is(:hover, :focus-visible) .wall-photo { filter: none; }
+
+@media (max-aspect-ratio: 2/3) {
+  .wall-photos {
+    --frame: min(14.5cqw, 6.35cqh);
+    top: 21.5%;
+    right: 20%;
+    grid-template-columns: repeat(2, var(--frame));
+  }
+
+  .wall-photos button:last-child {
+    grid-column: 1 / -1;
+    width: var(--frame);
+    justify-self: center;
+  }
+}
+
+@media (max-height: 680px) and (max-aspect-ratio: 2/3) {
+  .wall-photos {
+    --frame: min(13.3cqw, 7.5cqh);
+    top: 22.5%;
+  }
+  .wall-photos button:last-child { justify-self: end; margin-right: 2.4cqw; }
+}
+
+@media (orientation: landscape) and (max-height: 590px) {
+  .wall-photos {
+    --frame: min(6.5cqw, 12cqh);
+    top: 12%;
+    right: 25%;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 590px) and (min-width: 761px) {
+  .wall-photos { top: max(4.25rem, 18%); }
+}
+
+.photo-view {
+  width: min(94vw, 100svh - 8rem, 32rem);
+  background: transparent;
+  color: #fff4cf;
+  padding: 3.75rem .5rem 0;
+  border: 0;
+}
+
+.photo-view__print {
+  border: .5rem solid #fff4de;
+  outline: 1px solid #cf9154;
+  box-shadow: 0 .4rem 1rem #0006;
+}
+
+.christmas .photo-view::backdrop { background: #03150fdf; }
+.christmas .photo-view button:focus-visible { outline-offset: 1px; }
+
+.photo-view__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 3.75rem;
+  font: 600 .9rem system-ui, sans-serif;
+}
+
+.photo-view__controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffeabb77;
+  background: #112f23bb;
+  font: 2rem/1 Georgia, serif;
 }
 
 .christmas__star {

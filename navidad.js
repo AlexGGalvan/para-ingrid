@@ -71,6 +71,32 @@
     gift.addEventListener("click", () => showGift(gift.querySelector("img")));
   });
 
+  const frames = scene.querySelectorAll(".wall-photos button");
+  const photoView = scene.querySelector(".photo-view");
+  const print = photoView.querySelector(".photo-view__print");
+  const counter = photoView.querySelector('[role="status"]');
+  const [previous, next] = photoView.querySelectorAll(".photo-view__controls button");
+  let photoIndex = 0;
+
+  function showPhoto(index) {
+    photoIndex = (index + frames.length) % frames.length;
+    print.replaceChildren(frames[photoIndex].querySelector(".wall-photo").cloneNode());
+    counter.textContent = `${photoIndex + 1} de ${frames.length}`;
+  }
+
+  frames.forEach((frame, index) => {
+    frame.addEventListener("click", () => {
+      showPhoto(index);
+      photoView.showModal();
+    });
+  });
+  previous.addEventListener("click", () => showPhoto(photoIndex - 1));
+  next.addEventListener("click", () => showPhoto(photoIndex + 1));
+  photoView.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") previous.click();
+    if (event.key === "ArrowRight") next.click();
+  });
+
   envelope.addEventListener("click", () => {
     letter.showModal();
     letter.querySelector("article").scrollTop = 0;
@@ -102,6 +128,7 @@
   }
 
   viewer.addEventListener("close", finishIfReady);
+  photoView.addEventListener("close", finishIfReady);
   letter.addEventListener("close", finishIfReady);
   document.getElementById("welcome-letter").addEventListener("close", finishIfReady);
   scene.querySelector("#room-order").addEventListener("close", finishIfReady);

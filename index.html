@@ -13,11 +13,11 @@
     <link rel="stylesheet" href="styles.css">
     <!-- Sin los estilos de los regalos, sus fotos a tamaño original tapan el árbol. -->
     <style>.christmas__gifts { display: none; }</style>
-    <link rel="stylesheet" href="navidad.css?v=sala-10">
+    <link rel="stylesheet" href="navidad.css?v=sala-11">
     <link rel="stylesheet" href="pedido.css?v=4">
     <link rel="stylesheet" href="celular.css">
     <script defer src="celular.js"></script>
-    <script src="navidad.js?v=sala-4" defer></script>
+    <script src="navidad.js?v=sala-5" defer></script>
     <title>Para Ingrid</title>
 </head>
 
@@ -115,6 +115,28 @@
                         <div class="christmas__snow" aria-hidden="true"></div>
                         <div class="christmas__verse" role="status" aria-atomic="true"></div>
                         <h1 id="cap-hero-title">Ahora prepárate para Año Nuevo</h1>
+                        <div class="wall-photos" role="group" aria-label="Fotos de la sala">
+                            <button type="button" aria-haspopup="dialog" aria-label="Ampliar foto 1 de 3">
+                                <span class="wall-photo wall-photo--first" role="img" aria-label="Alejandro e Ingrid sonríen mientras Ethan mira hacia atrás."></span>
+                            </button>
+                            <button type="button" aria-haspopup="dialog" aria-label="Ampliar foto 2 de 3">
+                                <span class="wall-photo wall-photo--second" role="img" aria-label="Ingrid le da un beso a Ethan junto a Alejandro."></span>
+                            </button>
+                            <button type="button" aria-haspopup="dialog" aria-label="Ampliar foto 3 de 3">
+                                <span class="wall-photo wall-photo--third" role="img" aria-label="Los tres sonríen mirando a la cámara."></span>
+                            </button>
+                        </div>
+                        <dialog class="photo-view" aria-label="Fotos de la sala">
+                            <form method="dialog">
+                                <button type="submit" aria-label="Cerrar foto" autofocus>×</button>
+                            </form>
+                            <div class="photo-view__print"></div>
+                            <div class="photo-view__controls">
+                                <button type="button" aria-label="Foto anterior">‹</button>
+                                <span role="status"></span>
+                                <button type="button" aria-label="Foto siguiente">›</button>
+                            </div>
+                        </dialog>
                         <div class="christmas__fir">
                             <img src="assets/abeto.webp?v=2" width="1086" height="1448" fetchpriority="high"
                                 alt="Un abeto con lazos rojos y luces doradas al fondo de la sala.">
