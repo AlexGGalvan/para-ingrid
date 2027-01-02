@@ -1,7 +1,7 @@
 -- Tres peluches compartidos. El conjunto de día sigue en casa_compartida.
 create table public.cuarto_peluches (
   peluche text primary key check (peluche in ('ingrid','ethan','alejandro')),
-  actividad text not null default 'despierto' check (actividad in ('despierto','dormido','orando')),
+  actividad text not null default 'despierto' check (actividad in ('despierto','dormido','orando','trabajando')),
   pijama boolean not null default false,
   mensaje text check (char_length(mensaje) <= 120 and mensaje ~ '[^[:space:]]'),
   version bigint not null default 1

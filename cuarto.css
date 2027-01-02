@@ -29,7 +29,7 @@ main { margin:auto; width:min(100%,max(26rem,58svh)); max-width:40rem; text-alig
   mask-image:linear-gradient(black 72%,transparent 88%);
   transition:opacity 1.5s ease;
 }
-.scene:not(:has(.beds button:not([data-activity="dormido"])))::before { opacity:1 }
+.scene:not(:has(.beds button:not([data-activity="dormido"],[data-activity="trabajando"])))::before { opacity:1 }
 header {
   position:relative;
   padding:max(.65rem,env(safe-area-inset-top)) .7rem 0;
@@ -85,6 +85,7 @@ header svg, #closet svg { color:var(--gold) }
   filter:drop-shadow(0 3px 2px #29150475);
 }
 .bed-space { position:absolute; inset:0 }
+[data-activity="trabajando"] .bed-space, [data-activity="cargando"] .bed-space { display:none }
 /* El barandal empieza al 54.3% del área táctil de Ethan. */
 [data-id="ethan"] .bed-space { clip-path:inset(0 0 45.7%) }
 .beds [data-id="ethan"] .figure { width:67%; left:16.5%; bottom:43.5% }
@@ -127,6 +128,9 @@ header svg, #closet svg { color:var(--gold) }
   text-shadow:0 0 6px #e9a842,0 2px 3px #342a16; color:#fff5c3;
 }
 .status { top:86%; font-size:clamp(.7rem,10cqw,.86rem); font-weight:550; text-shadow:0 1px 4px black,0 0 6px black }
+.status svg { display:none }
+[data-activity="trabajando"] .status { display:flex; align-items:center; gap:.28em; color:var(--gold) }
+[data-activity="trabajando"] .status svg { display:block; width:1.15em; height:1.15em }
 .controls {
   position:relative; margin-top:-17%; padding:0 4% max(.9rem,env(safe-area-inset-bottom));
   background:linear-gradient(transparent,#0a1c2b 14%,#0b2030 55%,#091a28);
@@ -136,6 +140,7 @@ header svg, #closet svg { color:var(--gold) }
 .look { margin:.6rem auto .75rem; display:flex; align-items:center; justify-content:center; gap:.7rem; text-align:left }
 #portrait { width:clamp(3.7rem,8svh,5rem); flex:none; border-radius:50%; background:#224458; border:1px solid #ddb77795 }
 #portrait > span { width:94%; margin:3% }
+#portrait > svg { display:block; width:56%; height:auto; aspect-ratio:1; margin:22%; color:var(--gold) }
 h2 { font:600 clamp(1.8rem,4svh,2.25rem)/1.06 var(--book); color:#fff1d1 }
 #clothes { margin-top:.23rem; font-size:.8rem; color:#c9dce1; text-wrap:balance }
 .actions { display:flex; gap:.5rem; max-width:29rem; margin:auto }
@@ -146,8 +151,13 @@ h2 { font:600 clamp(1.8rem,4svh,2.25rem)/1.06 var(--book); color:#fff1d1 }
   border-radius:1rem; color:#fff2d8; box-shadow:0 4px 9px #04111a70,inset 0 1px #ffffff20;
 }
 .actions svg { width:2rem; height:2rem; color:var(--gold) }
-.actions button:first-child { color:#192c3d; background:linear-gradient(#ffedc0,#ecbe76); border-color:#fff1bc }
-.actions button:first-child svg { color:inherit }
+.actions button span { text-wrap:balance }
+.actions:not(:has(#rest[hidden])) button span {
+  display:grid; place-items:center; min-height:2.4em;
+}
+.actions button:first-child, #rest[hidden] ~ #work { color:#192c3d; background:linear-gradient(#ffedc0,#ecbe76); border-color:#fff1bc }
+.actions button:first-child svg, #rest[hidden] ~ #work svg { color:inherit }
+#rest[hidden] ~ #work { flex-direction:row; gap:.7rem; font-size:1rem }
 .actions button:active { transform:scale(.97) }
 .actions button:disabled { opacity:.65; cursor:wait }
 .extras { display:flex; justify-content:center; align-items:center; gap:.5rem; margin-top:.55rem }

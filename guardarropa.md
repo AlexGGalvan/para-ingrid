@@ -19,7 +19,9 @@ El catálogo de peluches y prendas es público. La tabla `wardrobe_members` se m
 
 En la sala, «Cuarto» abre `cuarto.html`. Ethan tiene una cuna entre las camas de Ingrid y Alejandro. En una instalación nueva, aplica `supabase-cuarto-setup.sql` una vez después de instalar la casa compartida. La tabla `cuarto_peluches` contiene tres filas fijas. Cualquier visitante con el enlace puede leer y cambiar la actividad, la pijama y el mensaje de cada peluche. La versión la asigna el servidor. No se registran visitas ni se envían avisos.
 
-Cada peluche admite un mensaje de hasta 120 caracteres. Al tocar la burbuja se lee completo. Se puede reemplazar o borrar sin guardar historial. Al pasar de dormido a despierto, la base de datos quita el mensaje en la misma operación. Editar, borrar y despertar requieren la versión de la fila que se está viendo, para conservar cambios más recientes de otro teléfono.
+«En el Trabajo» cambia la actividad a `trabajando` y oculta el peluche y su burbuja. Su nombre sigue debajo de la cama o la cuna. Al seleccionarlo y tocar «Volver al cuarto», vuelve despierto con la misma ropa y recupera su mensaje.
+
+Cada peluche admite un mensaje de hasta 120 caracteres. Al tocar la burbuja se lee completo. Se puede reemplazar o borrar sin guardar historial. Al pasar de dormido a despierto, la base de datos quita el mensaje en la misma operación. Cada cambio requiere la versión de la fila que se está viendo, para conservar cambios más recientes de otro teléfono.
 
 Los cambios llegan por Realtime y se vuelven a consultar al abrir la página o recuperar la conexión. Si falla una acción, se avisa para volver a intentarlo. La pijama solo cubre la ropa de día en el cuarto. El armario y el cuarto usan `peluches.js` y `peluches.css` para mostrar el conjunto compartido y sus accesorios.
 

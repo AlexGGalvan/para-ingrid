@@ -11,6 +11,7 @@
 
   function status(bed) {
     if (!bed.version) return '…';
+    if (bed.actividad === 'trabajando') return 'En el Trabajo';
     if (bed.actividad === 'orando') return 'Orando';
     const asleep = bed.actividad === 'dormido';
     return bed.id === 'ingrid' ? (asleep ? 'Dormida' : 'Despierta') : (asleep ? 'Dormido' : 'Despierto');
@@ -18,11 +19,12 @@
 
   function showBed(bed) {
     const { id, node, actividad, pijama } = bed;
-    node.dataset.activity = actividad;
+    node.dataset.activity = bed.version ? actividad : 'cargando';
     node.classList.toggle('nightwear', pijama);
-    node.querySelector('.status').textContent = status(bed);
-    node.setAttribute('aria-label', toys[id].name + ', ' + status(bed) + (pijama ? ', en pijama' : ''));
-    bed.bubble.hidden = !bed.mensaje;
+    node.querySelector('.status span').textContent = status(bed);
+    const away = actividad === 'trabajando';
+    node.setAttribute('aria-label', toys[id].name + ', ' + status(bed) + (pijama && !away ? ', en pijama' : ''));
+    bed.bubble.hidden = away || !bed.mensaje;
     if (bed.bubble.textContent !== (bed.mensaje || '')) {
       bed.bubble.firstElementChild.textContent = bed.mensaje || '';
       bed.bubble.setAttribute('aria-label', toys[id].name + ' dice ' + (bed.mensaje || ''));
@@ -49,15 +51,20 @@
     const { id, node, actividad, pijama, look, saving, version } = selected;
     const asleep = actividad === 'dormido';
     const praying = actividad === 'orando';
+    const away = actividad === 'trabajando';
     $('selected').textContent = toys[id].name;
-    $('clothes').textContent = pijama ? pajamas[id] : look.set === 'base' ? 'Al natural' : toys[id][look.set];
+    $('clothes').textContent = away ? status(selected) : pijama ? pajamas[id] : look.set === 'base' ? 'Al natural' : toys[id][look.set];
     $('portrait').dataset.id = id;
-    $('portrait').replaceChildren(node.querySelector(pijama ? '.pajamas' : '.day').cloneNode(true));
+    const portrait = away ? '.status svg' : pijama ? '.pajamas' : '.day';
+    $('portrait').replaceChildren(node.querySelector(portrait).cloneNode(true));
+    $('work').querySelector('use').setAttribute('href', away ? '#home' : '#briefcase');
+    $('work').querySelector('span').textContent = away ? 'Volver al cuarto' : 'En el Trabajo';
+    $('rest').hidden = $('change').hidden = $('write').hidden = $('closet').hidden = away;
     $('rest').querySelector('use').setAttribute('href', asleep ? '#sun' : '#moon');
     $('rest').querySelector('span').textContent = asleep ? 'Despertar' : 'Dormir';
     $('change').querySelector('span').textContent = pijama ? 'Quitar pijama' : 'Poner pijama';
     $('pray').querySelector('span').textContent = praying ? 'Amén' : 'Orar';
-    $('pray').hidden = asleep;
+    $('pray').hidden = asleep || away;
     $('write').querySelector('span').textContent = selected.mensaje ? 'Editar mensaje' : 'Escribir mensaje';
     for (const button of document.querySelectorAll('.actions button, #write')) {
       button.disabled = !version || saving || !navigator.onLine;
@@ -85,15 +92,14 @@
     controls();
   }
 
-  // Al editar o despertar, evita pisar un mensaje nuevo que acaba de dejar el otro teléfono.
+  // No sobrescribir una acción más reciente del otro teléfono.
   async function change(patch, bed = selected) {
     if (bed.saving || !bed.version) return false;
     message = '';
     bed.saving = true;
     controls();
     try {
-      const protect = 'mensaje' in patch || bed.actividad === 'dormido' && patch.actividad === 'despierto';
-      await Nochevieja.changeBed(bed.id, patch, protect ? bed.version : null);
+      await Nochevieja.changeBed(bed.id, patch, bed.version);
       return true;
     } catch (error) {
       message = error.cause === 'conflict'
@@ -110,6 +116,7 @@
   $('rest').onclick = () => change({ actividad:selected.actividad === 'dormido' ? 'despierto' : 'dormido' });
   $('change').onclick = () => change({ pijama:!selected.pijama });
   $('pray').onclick = () => change({ actividad:selected.actividad === 'orando' ? 'despierto' : 'orando' });
+  $('work').onclick = () => change({ actividad:selected.actividad === 'trabajando' ? 'despierto' : 'trabajando' });
 
   function updateDraft() {
     $('count').textContent = draft.value.length + ' / ' + draft.maxLength;
@@ -181,8 +188,8 @@
     node.querySelector('.name').textContent = toys[id].name;
     node.onclick = () => {
       select(bed);
-      if ($('rest').getBoundingClientRect().bottom > window.innerHeight) {
-        $('rest').scrollIntoView({ block:'nearest' });
+      if ($('work').getBoundingClientRect().bottom > window.innerHeight) {
+        $('work').scrollIntoView({ block:'nearest' });
       }
     };
     showLook(bed, readLook(id));

@@ -12,13 +12,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="peluches.css?v=1">
-  <link rel="stylesheet" href="cuarto.css?v=3">
+  <link rel="stylesheet" href="cuarto.css?v=4">
   <link rel="stylesheet" href="celular.css">
   <script defer src="celular.js"></script>
   <script async id="realtime" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
   <script defer src="nochevieja.js?v=cuarto-2"></script>
   <script defer src="peluches.js?v=1"></script>
-  <script defer src="cuarto.js?v=2"></script>
+  <script defer src="cuarto.js?v=3"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true">
@@ -36,6 +36,14 @@
     </symbol>
     <symbol id="bible" viewBox="0 0 32 32">
       <path d="M7 26V7a3 3 0 0 1 3-3h16v19H10a3 3 0 0 0 0 6h16M24 23v6M16.5 8v11m-4-7.5h8"/>
+    </symbol>
+    <symbol id="briefcase" viewBox="0 0 32 32">
+      <rect x="3" y="9" width="26" height="18" rx="3"/>
+      <path d="M11 9V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3M3 15q5 3 11 3m4 0q6 0 11-3"/>
+      <rect x="14" y="16" width="4" height="5" rx="1"/>
+    </symbol>
+    <symbol id="home" viewBox="0 0 32 32">
+      <path d="M2 15 16 3l14 12M6 12v16h7V18h6v10h7V12"/>
     </symbol>
     <symbol id="hanger" viewBox="0 0 24 24">
       <path d="M9 6a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2.2m0 0L2.6 17a1 1 0 0 0 .5 2h17.8a1 1 0 0 0 .5-2Z"/>
@@ -69,11 +77,11 @@
         <span class="dream" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
         <span class="prayer" aria-hidden="true"><svg><use href="#bible"/></svg></span>
         <span class="name"></span>
-        <span class="status"></span>
+        <span class="status"><svg aria-hidden="true"><use href="#briefcase"/></svg><span></span></span>
       </template>
     </div>
     <section class="controls" aria-labelledby="selected">
-      <p class="hint">Toca un peluche para cuidarlo</p>
+      <p class="hint">Toca un peluche o su nombre</p>
       <div class="look">
         <div id="portrait" aria-hidden="true"></div>
         <div>
@@ -90,6 +98,9 @@
         </button>
         <button type="button" id="pray" disabled>
           <svg aria-hidden="true"><use href="#bible"/></svg><span>Orar</span>
+        </button>
+        <button type="button" id="work" disabled>
+          <svg aria-hidden="true"><use href="#briefcase"/></svg><span>En el Trabajo</span>
         </button>
       </div>
       <div class="extras">
